@@ -1,0 +1,6 @@
+{
+  "name": "VeloReels",
+  "description": "Short-form video reels, camera editing studio, virtual coins rewards, referrals, and creator moderation platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

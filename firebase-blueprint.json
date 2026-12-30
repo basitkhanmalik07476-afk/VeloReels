@@ -1,0 +1,439 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible non-PII profile information for a creator or viewer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "referralCode": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[A-Z0-9]+$" },
+        "isPrivate": { "type": "boolean" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "postsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "role": { "type": "string", "enum": ["user", "moderator", "admin", "super_admin"] },
+        "usernameChangedAt": { "type": "string", "format": "date-time" },
+        "usernameNextChangeAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "referralCode", "isPrivate", "followersCount", "followingCount", "postsCount", "likesCount", "role", "createdAt", "updatedAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private PII user account record isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "emailVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "suspended", "blocked"] },
+        "referredByCode": { "type": "string", "maxLength": 16 },
+        "referredByUid": { "type": "string", "maxLength": 128 },
+        "dailyLoginLastClaim": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "status", "createdAt", "updatedAt"]
+    },
+    "UsernameLock": {
+      "title": "UsernameLock",
+      "description": "Unique lowercase username reservation record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "UsernameHistory": {
+      "title": "UsernameHistory",
+      "description": "Previous username redirect lookup mapping old handles to owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "ReferralCodeLock": {
+      "title": "ReferralCodeLock",
+      "description": "Unique referral code mapping to owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Short-form video reel, photo, or image post with moderation workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["reel", "photo", "post"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "thumbnailUrl": { "type": "string", "maxLength": 180000 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "hashtags": { "type": "array" },
+        "durationSec": { "type": "number" },
+        "filterPreset": { "type": "string", "maxLength": 32 },
+        "playbackSpeed": { "type": "number" },
+        "overlayText": { "type": "string", "maxLength": 120 },
+        "aspectRatio": { "type": "string", "maxLength": 16 },
+        "moderationStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "removed"] },
+        "moderationNote": { "type": "string", "maxLength": 300 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "fileHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorUsername", "authorDisplayName", "mediaType", "mediaUrl", "caption", "hashtags", "durationSec", "filterPreset", "playbackSpeed", "moderationStatus", "likesCount", "commentsCount", "viewsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "Deterministic per-user like record on a post.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "postId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment on a post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorUid", "authorUsername", "authorDisplayName", "body", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Deterministic follower-to-following edge.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "followingUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "followingUid", "createdAt"]
+    },
+    "VideoView": {
+      "title": "VideoView",
+      "description": "Daily deduplicated view record per user per post.",
+      "type": "object",
+      "properties": {
+        "viewerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dayKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "watchSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["viewerUid", "postId", "dayKey", "watchSeconds", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Virtual coins balance record paired atomically with append-only ledger entries.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "totalEarned": { "type": "number" },
+        "availableCoins": { "type": "number" },
+        "pendingCoins": { "type": "number" },
+        "dailyEarnedToday": { "type": "number" },
+        "dailyEarnedDate": { "type": "string", "maxLength": 10 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "totalEarned", "availableCoins", "pendingCoins", "dailyEarnedToday", "dailyEarnedDate", "updatedAt"]
+    },
+    "CoinTransaction": {
+      "title": "CoinTransaction",
+      "description": "Append-only virtual coin ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["welcome", "daily_login", "watch_video", "like_reward", "comment_reward", "task_reward", "referral_bonus", "admin_adjustment"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "pending"] },
+        "referenceId": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "dayKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "type", "amount", "status", "referenceId", "description", "dayKey", "createdAt"]
+    },
+    "RewardRules": {
+      "title": "RewardRules",
+      "description": "Admin-configurable rewards amounts and anti-fraud daily limits.",
+      "type": "object",
+      "properties": {
+        "signupReward": { "type": "number" },
+        "dailyLoginReward": { "type": "number" },
+        "videoWatchReward": { "type": "number" },
+        "likeReward": { "type": "number" },
+        "commentReward": { "type": "number" },
+        "referralReward": { "type": "number" },
+        "dailyEarnLimit": { "type": "number" },
+        "minVideoDurationSec": { "type": "number" },
+        "maxVideoDurationSec": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["signupReward", "dailyLoginReward", "videoWatchReward", "likeReward", "commentReward", "referralReward", "dailyEarnLimit", "minVideoDurationSec", "maxVideoDurationSec", "updatedAt", "updatedByUid"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Dynamic challenge or task managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "category": { "type": "string", "enum": ["profile", "watch", "like", "comment", "follow", "referral", "daily"] },
+        "targetCount": { "type": "number" },
+        "rewardCoins": { "type": "number" },
+        "dailyLimit": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "category", "targetCount", "rewardCoins", "dailyLimit", "isActive", "startDate", "endDate", "createdAt", "updatedAt"]
+    },
+    "TaskCompletion": {
+      "title": "TaskCompletion",
+      "description": "Claimed task completion record preventing duplicate claims.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dayKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "rewardCoins": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "taskId", "uid", "dayKey", "rewardCoins", "completedAt"]
+    },
+    "Referral": {
+      "title": "Referral",
+      "description": "Verified referral link between referrer and newly registered user.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "referredUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "referredUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "referralCode": { "type": "string", "minLength": 6, "maxLength": 16 },
+        "status": { "type": "string", "enum": ["pending", "rewarded", "rejected"] },
+        "rewardCoins": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "referredUsername", "referralCode", "status", "rewardCoins", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Content or user abuse report submitted for moderation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["post", "user", "comment"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "reason", "details", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUsername": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "reward", "moderation", "referral"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "actorUid", "type", "message", "isRead", "createdAt"]
+    },
+    "ModerationAction": {
+      "title": "ModerationAction",
+      "description": "Immutable moderation audit entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "targetType": { "type": "string", "maxLength": 32 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 64 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "targetType", "targetId", "action", "reason", "createdAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable admin action audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "action": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "details", "createdAt"]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "Deterministic user block relationship.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Private user bookmark referencing a post ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "postId", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral 24-hour image or video story shared by a creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "caption": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorUsername", "authorDisplayName", "mediaType", "mediaUrl", "caption", "createdAt", "expiresAt"]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Deduplicated real viewer record for a 24-hour story.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "storyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storyAuthorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "viewerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "viewerUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "viewerDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "viewerAvatarUrl": { "type": "string", "maxLength": 500 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storyId", "storyAuthorUid", "viewerUid", "viewerUsername", "viewerDisplayName", "viewedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-on-1 direct message conversation between two authenticated users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "participantUids": { "type": "array" },
+        "lastMessageText": { "type": "string", "maxLength": 220 },
+        "lastMessageSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadForUidA": { "type": "number" },
+        "unreadForUidB": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantUids", "lastMessageText", "lastMessageSenderUid", "lastMessageAt", "unreadForUidA", "unreadForUidB", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual direct message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["sent", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderUid", "recipientUid", "body", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{uid}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Non-PII public creator profiles." },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/PrivateUser" }, "description": "Private user account records isolated from public reads." },
+    "/usernames/{username}": { "schema": { "$ref": "#/entities/UsernameLock" }, "description": "Unique username locks." },
+    "/usernameHistory/{username}": { "schema": { "$ref": "#/entities/UsernameHistory" }, "description": "Previous username redirect mappings." },
+    "/referralCodes/{code}": { "schema": { "$ref": "#/entities/ReferralCodeLock" }, "description": "Unique referral code mapping." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Reels, photos, and image posts." },
+    "/posts/{postId}/likes/{uid}": { "schema": { "$ref": "#/entities/Like" }, "description": "Post likes." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Post comments." },
+    "/follows/{followId}": { "schema": { "$ref": "#/entities/Follow" }, "description": "Follow relationships." },
+    "/videoViews/{viewId}": { "schema": { "$ref": "#/entities/VideoView" }, "description": "Deduplicated daily video views." },
+    "/wallets/{uid}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "User virtual coins wallet." },
+    "/coinTransactions/{txId}": { "schema": { "$ref": "#/entities/CoinTransaction" }, "description": "Append-only virtual coins transaction ledger." },
+    "/rewardRules/{ruleId}": { "schema": { "$ref": "#/entities/RewardRules" }, "description": "Configurable reward rules." },
+    "/tasks/{taskId}": { "schema": { "$ref": "#/entities/Task" }, "description": "Dynamic tasks and challenges." },
+    "/taskCompletions/{completionId}": { "schema": { "$ref": "#/entities/TaskCompletion" }, "description": "Task completion claims." },
+    "/referrals/{referredUid}": { "schema": { "$ref": "#/entities/Referral" }, "description": "Referral attribution records." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications." },
+    "/moderationActions/{actionId}": { "schema": { "$ref": "#/entities/ModerationAction" }, "description": "Moderation audit logs." },
+    "/adminActivityLogs/{logId}": { "schema": { "$ref": "#/entities/AdminActivityLog" }, "description": "Admin activity audit logs." },
+    "/blocks/{blockId}": { "schema": { "$ref": "#/entities/Block" }, "description": "User block list." },
+    "/savedPosts/{saveId}": { "schema": { "$ref": "#/entities/SavedPost" }, "description": "Private bookmarked posts owned by each user." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "24-hour creator stories." },
+    "/storyViews/{viewId}": { "schema": { "$ref": "#/entities/StoryView" }, "description": "Deduplicated story view records." },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Private 1-on-1 direct message conversations." },
+    "/conversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Individual direct messages inside a conversation." }
+  }
+}

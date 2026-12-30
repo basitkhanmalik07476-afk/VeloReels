@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* VeloReels Emerald Green + Champagne Gold + Electric Blue Design Tokens */
+  --color-vr-emerald: #123C32;
+  --color-vr-emerald-deep: #164B3D;
+  --color-vr-green: #26845F;
+  --color-vr-green-soft: #EAF2ED;
+  --color-vr-mint: #D8EAE0;
+
+  --color-vr-gold: #D6B76A;
+  --color-vr-gold-deep: #B89446;
+  --color-vr-gold-soft: #F5F0E4;
+
+  --color-vr-blue: #1769E8;
+  --color-vr-blue-deep: #124DAA;
+  --color-vr-blue-soft: #EAF1FF;
+
+  /* Semantic Neutral Tokens */
+  --color-vr-bg: #F5F7F5;
+  --color-vr-surface: #FFFFFF;
+  --color-vr-ivory: #FAF9F5;
+  --color-vr-muted-surface: #EEF2EF;
+  --color-vr-border: #DCE5DF;
+  --color-vr-border-strong: #C3D4CA;
+  --color-vr-text: #17251F;
+  --color-vr-secondary: #68756E;
+  --color-vr-muted: #84928B;
+}
+
+:root {
+  --vr-bg: #F5F7F5;
+  --vr-surface: #FFFFFF;
+  --vr-elevated: #EAF2ED;
+  --vr-ivory: #FAF9F5;
+  --vr-muted-surface: #EEF2EF;
+  --vr-border: #DCE5DF;
+  --vr-border-strong: #C3D4CA;
+  --vr-text: #17251F;
+  --vr-secondary: #68756E;
+  --vr-muted: #84928B;
+  --vr-emerald: #123C32;
+  --vr-emerald-deep: #164B3D;
+  --vr-green: #26845F;
+  --vr-mint: #D8EAE0;
+  --vr-gold: #D6B76A;
+  --vr-gold-deep: #B89446;
+  --vr-gold-soft: #F5F0E4;
+  --vr-blue: #1769E8;
+  --vr-blue-deep: #124DAA;
+  --vr-blue-soft: #EAF1FF;
+  --vr-shadow: 0 1px 2px rgba(18, 60, 50, 0.04), 0 4px 16px rgba(18, 60, 50, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--vr-bg);
+    color: var(--vr-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Refined emerald-tinted scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(18, 60, 50, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(18, 60, 50, 0.42);
+  }
+}
+
+/* Reusable semantic card shadow */
+.vr-shadow {
+  box-shadow: var(--vr-shadow);
+}
+
+/* Reusable VeloReels design-system component tokens */
+@layer components {
+  .vr-card {
+    background-color: var(--vr-surface);
+    border: 1px solid var(--vr-border);
+    border-radius: 1rem;
+    box-shadow: var(--vr-shadow);
+  }
+  .vr-card-ivory {
+    background-color: var(--vr-ivory);
+    border: 1px solid var(--vr-border);
+    border-radius: 1rem;
+  }
+  .vr-card-soft {
+    background-color: var(--vr-elevated);
+    border: 1px solid var(--vr-border);
+    border-radius: 1rem;
+  }
+  .vr-card-gold {
+    background-color: var(--vr-gold-soft);
+    border: 1px solid color-mix(in srgb, var(--vr-gold) 45%, transparent);
+    border-radius: 1rem;
+  }
+
+  .vr-btn-primary {
+    background-color: var(--vr-emerald);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+  .vr-btn-primary:hover:not(:disabled) {
+    background-color: var(--vr-emerald-deep);
+  }
+
+  .vr-btn-secondary {
+    background-color: var(--vr-elevated);
+    color: var(--vr-emerald);
+    border: 1px solid var(--vr-border);
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .vr-btn-secondary:hover:not(:disabled) {
+    border-color: var(--vr-border-strong);
+  }
+
+  .vr-btn-blue {
+    background-color: var(--vr-blue);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+  }
+  .vr-btn-blue:hover:not(:disabled) {
+    background-color: var(--vr-blue-deep);
+  }
+
+  .vr-btn-gold {
+    background-color: var(--vr-gold);
+    color: #123c32;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+  }
+  .vr-btn-gold:hover:not(:disabled) {
+    background-color: var(--vr-gold-deep);
+    color: #ffffff;
+  }
+
+  .vr-input {
+    background-color: var(--vr-bg);
+    color: var(--vr-text);
+    border: 1px solid var(--vr-border);
+    border-radius: 0.75rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .vr-input::placeholder {
+    color: var(--vr-muted);
+  }
+  .vr-input:focus {
+    outline: none;
+    border-color: var(--vr-green);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--vr-green) 16%, transparent);
+  }
+
+  .vr-badge-emerald {
+    background-color: var(--vr-elevated);
+    color: var(--vr-emerald);
+    border: 1px solid var(--vr-border-strong);
+  }
+
+  .vr-badge-gold {
+    background-color: var(--vr-gold-soft);
+    color: #8e6d28;
+    border: 1px solid color-mix(in srgb, var(--vr-gold) 45%, transparent);
+  }
+
+  .vr-badge-blue {
+    background-color: var(--vr-blue-soft);
+    color: var(--vr-blue);
+    border: 1px solid color-mix(in srgb, var(--vr-blue) 28%, transparent);
+  }
+}
+
+/* Editorial Emerald & Champagne cover pattern */
+.cover-diagonal-pattern {
+  background-color: #EAF2ED;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(18, 60, 50, 0.055) 0px,
+      rgba(18, 60, 50, 0.055) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(184, 148, 70, 0.05) 0px,
+      rgba(184, 148, 70, 0.05) 1px,
+      transparent 1px,
+      transparent 38px
+    );
+}
+
+/* Snap scrolling for Reels vertical feed */
+.reels-snap {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+}
+.reel-item {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Safe area padding helpers for mobile bottom navigation & sheets */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pb-safe-modal {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Hide scrollbars cleanly in carousels & vertical reels stage */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Restrained compositor-only micro-interactions (fill-mode backwards avoids transform stacking traps) */
+@keyframes vr-heart-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  28% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  68% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68%) scale(1.22);
+  }
+}
+
+.animate-heart-burst {
+  animation: vr-heart-burst 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes vr-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: vr-view-in 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes vr-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: vr-sheet-up 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes vr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: vr-fade-in 180ms ease-out backwards;
+}
+
+@keyframes vr-checkin-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-checkin-pop {
+  animation: vr-checkin-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes vr-nav-circle-pop {
+  0% {
+    transform: translateY(8px) scale(0.84);
+  }
+  65% {
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-nav-circle-pop {
+  animation: vr-nav-circle-pop 340ms cubic-bezier(0.32, 1.25, 0.52, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heart-burst,
+  .animate-view-in,
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-checkin-pop,
+  .animate-nav-circle-pop {
+    animation: none;
+  }
+}
