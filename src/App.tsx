@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext.tsx';
+import { TierCacheProvider, useTierCache } from './contexts/TierCacheContext.tsx';
 import { StoriesProvider } from './contexts/StoriesContext.tsx';
-import { ToastProvider } from './contexts/ToastContext.tsx';
+import { ToastProvider, useToast } from './contexts/ToastContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { AuthGateModal } from './components/AuthGateModal.tsx';
@@ -19,14 +20,35 @@ import { ReferralsView } from './components/ReferralsView.tsx';
 import { ProfileView } from './components/ProfileView.tsx';
 import { NotificationsView } from './components/NotificationsView.tsx';
 import { AdminDashboardView } from './components/AdminDashboardView.tsx';
+import { CommunitiesView } from './components/CommunitiesView.tsx';
+import { LiveStreamView } from './components/LiveStreamView.tsx';
 import { UsernameSetupModal } from './components/UsernameSetupModal.tsx';
+import { ModalPortal } from './components/ModalPortal.tsx';
+import { Avatar } from './components/Avatar.tsx';
+import { TipCreatorModal } from './components/TipCreatorModal.tsx';
+import { ShareSheetModal } from './components/ShareSheetModal.tsx';
+import { ReferralRewardModal } from './components/ReferralRewardModal.tsx';
+import { TierUpgradeModal } from './components/TierUpgradeModal.tsx';
+import { LiveCallModal } from './components/messages/LiveCallModal.tsx';
 import {
+  claimReferralReward,
+  getPostById,
   getPublicProfile,
-  listNotifications,
+  incrementShareCount,
   resolveUidByUsername,
   subscribeConversations,
+  subscribeNotifications,
 } from './lib/db.ts';
-import type { AppView, CreateLaunchOption } from './types.ts';
+import { subscribeIncomingCalls } from './lib/callingDb.ts';
+import {
+  isVideoPost,
+  type AppView,
+  type CallRecord,
+  type CreateLaunchOption,
+  type Post,
+} from './types.ts';
+import { formatTimestamp } from './lib/validation.ts';
+import { Coins, Share2, X } from 'lucide-react';
 
 const VIEW_TO_PATH: Record<AppView, string> = {
   feed: '/',
@@ -37,6 +59,8 @@ const VIEW_TO_PATH: Record<AppView, string> = {
   wallet: '/rewards',
   tasks: '/tasks',
   referrals: '/referrals',
+  communities: '/communities',
+  live: '/live',
   notifications: '/notifications',
   create: '/create',
   admin: '/admin',
@@ -61,6 +85,10 @@ function pathToView(pathname: string): AppView {
       return 'tasks';
     case '/referrals':
       return 'referrals';
+    case '/communities':
+      return 'communities';
+    case '/live':
+      return 'live';
     case '/notifications':
       return 'notifications';
     case '/create':
@@ -76,32 +104,60 @@ function pathToView(pathname: string): AppView {
 function getInitialRouteState(): {
   view: AppView;
   reelId: string | null;
+  postId: string | null;
   chatUid: string | null;
+  uid: string | null;
 } {
   if (typeof window === 'undefined') {
-    return { view: 'feed', reelId: null, chatUid: null };
+    return { view: 'feed', reelId: null, postId: null, chatUid: null, uid: null };
   }
   const params = new URLSearchParams(window.location.search);
   const view = pathToView(window.location.pathname);
   return {
     view,
     reelId: params.get('reel') || null,
+    postId: params.get('post') || null,
     chatUid: params.get('chat') || null,
+    uid: params.get('uid') || null,
   };
 }
 
 function VeloReelsApp() {
-  const { profile, isNewAccount, dismissNewAccountSetup, refreshProfile } = useAuth();
+  const {
+    profile,
+    isNewAccount,
+    dismissNewAccountSetup,
+    refreshProfile,
+    refreshWallet,
+    refreshGamification,
+    pendingReferralRewards,
+    unseenTierUpgrade,
+    dismissUnseenTierUpgrade,
+  } = useAuth();
+  const { tiers } = useTierCache();
+  const { showToast } = useToast();
+  const [claimingRef, setClaimingRef] = useState(false);
+  const [dismissedRefKeys, setDismissedRefKeys] = useState<Set<string>>(() => new Set());
   const [initialRoute] = useState(getInitialRouteState);
   const [activeView, setActiveView] = useState<AppView>(initialRoute.view);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [viewedCreatorUid, setViewedCreatorUid] = useState<string | null>(null);
+  const [viewedCreatorUid, setViewedCreatorUid] = useState<string | null>(initialRoute.uid);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [feedRefreshSignal, setFeedRefreshSignal] = useState(0);
+  const [incomingCall, setIncomingCall] = useState<CallRecord | null>(null);
+  const [dismissedCallIds, setDismissedCallIds] = useState<Set<string>>(() => new Set());
 
-  // Connected navigation & creation state
+  // Connected navigation & shared post modal state
   const [initialReelId, setInitialReelId] = useState<string | null>(initialRoute.reelId);
+  const [sharedPostId, setSharedPostId] = useState<string | null>(initialRoute.postId);
+  const [sharedPostState, setSharedPostState] = useState<{
+    loading: boolean;
+    post: Post | null;
+    unavailable: boolean;
+  }>({ loading: false, post: null, unavailable: false });
+  const [tipSharedPost, setTipSharedPost] = useState<Post | null>(null);
+  const [shareModalPost, setShareModalPost] = useState<Post | null>(null);
   const [targetMessageUid, setTargetMessageUid] = useState<string | null>(initialRoute.chatUid);
   const [discoverQuery, setDiscoverQuery] = useState('');
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
@@ -146,17 +202,21 @@ function VeloReelsApp() {
       const params = new URLSearchParams(window.location.search);
       setActiveView(next);
       setInitialReelId(params.get('reel') || null);
+      setSharedPostId(params.get('post') || null);
       setTargetMessageUid(params.get('chat') || null);
       if (next !== 'profile') {
         setViewedCreatorUid(null);
       } else {
+        const uidParam = params.get('uid');
         const handle = params.get('creator');
-        if (!handle) {
-          setViewedCreatorUid(null);
-        } else {
+        if (uidParam) {
+          setViewedCreatorUid(uidParam);
+        } else if (handle) {
           void resolveUidByUsername(handle).then((uid) => {
             if (uid) setViewedCreatorUid(uid);
           });
+        } else {
+          setViewedCreatorUid(null);
         }
       }
     };
@@ -164,26 +224,39 @@ function VeloReelsApp() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Load real unread notification count immediately when user signs in
+  // Real-time unread notification count synced with Firestore
   useEffect(() => {
-    let active = true;
-    async function loadUnread() {
-      if (!profile) {
-        setUnreadNotifications(0);
-        return;
-      }
-      try {
-        const list = await listNotifications(profile.uid);
-        if (active) setUnreadNotifications(list.filter((n) => !n.isRead).length);
-      } catch {
+    if (!profile?.uid) {
+      setUnreadNotifications(0);
+      return;
+    }
+    const unsub = subscribeNotifications(
+      profile.uid,
+      (list) => {
+        setUnreadNotifications(list.filter((n) => !n.isRead).length);
+      },
+      () => {
         // non-fatal
       }
+    );
+    return () => unsub();
+  }, [profile?.uid]);
+
+  // Global real-time incoming voice/video call listener across all pages
+  useEffect(() => {
+    if (!profile?.uid) {
+      setIncomingCall(null);
+      return;
     }
-    void loadUnread();
-    return () => {
-      active = false;
-    };
-  }, [profile]);
+    const unsub = subscribeIncomingCalls(profile.uid, (call) => {
+      if (!call || dismissedCallIds.has(call.id)) {
+        setIncomingCall((prev) => (prev && (!call || prev.id !== call.id) ? prev : null));
+        return;
+      }
+      setIncomingCall(call);
+    });
+    return () => unsub();
+  }, [profile?.uid, dismissedCallIds]);
 
   // Real-time unread direct messages count from Firestore conversations
   useEffect(() => {
@@ -195,6 +268,9 @@ function VeloReelsApp() {
       profile.uid,
       (list) => {
         const total = list.reduce((sum, conv) => {
+          if (conv.requestStatus === 'declined' || conv.requestStatus === 'ignored') {
+            return sum;
+          }
           const unread =
             conv.participantUids[0] === profile.uid
               ? conv.unreadForUidA
@@ -233,6 +309,36 @@ function VeloReelsApp() {
     };
   }, []);
 
+  // Resolve shared post URLs (/?post=<id>) gracefully
+  useEffect(() => {
+    if (!sharedPostId) {
+      setSharedPostState({ loading: false, post: null, unavailable: false });
+      return;
+    }
+    let active = true;
+    setSharedPostState({ loading: true, post: null, unavailable: false });
+    void getPostById(sharedPostId).then((found) => {
+      if (!active) return;
+      if (!found || (found.moderationStatus === 'private' && found.authorUid !== profile?.uid)) {
+        setSharedPostState({ loading: false, post: null, unavailable: true });
+      } else {
+        setSharedPostState({ loading: false, post: found, unavailable: false });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [sharedPostId, profile?.uid]);
+
+  const handleOpenPostById = async (postId: string) => {
+    const found = await getPostById(postId);
+    if (found && found.mediaType === 'reel') {
+      handleOpenReels(found.id);
+    } else {
+      setSharedPostId(postId);
+    }
+  };
+
   const handleNavigate = (view: AppView) => {
     if (view !== 'profile') setViewedCreatorUid(null);
     if (view !== 'reels') setInitialReelId(null);
@@ -244,7 +350,7 @@ function VeloReelsApp() {
   const handleViewCreator = (uid: string) => {
     setViewedCreatorUid(uid);
     setActiveView('profile');
-    pushRoute('profile');
+    pushRoute('profile', { uid });
   };
 
   const handleMessageCreator = (uid: string) => {
@@ -312,6 +418,8 @@ function VeloReelsApp() {
           onViewCreator={handleViewCreator}
           onSearchTag={handleSearchTag}
           onOpenRewards={() => handleNavigate('wallet')}
+          onNavigate={handleNavigate}
+          onMessageCreator={handleMessageCreator}
         />
       )}
       {activeView === 'reels' && (
@@ -321,6 +429,7 @@ function VeloReelsApp() {
           onOpenAuth={() => setAuthModalOpen(true)}
           onNavigateCreate={() => handleLaunchCreate('reel')}
           onViewCreator={handleViewCreator}
+          onOpenRewards={() => handleNavigate('wallet')}
           refreshSignal={feedRefreshSignal}
         />
       )}
@@ -360,11 +469,14 @@ function VeloReelsApp() {
           onOpenAuth={() => setAuthModalOpen(true)}
           onNavigateTasks={() => handleNavigate('tasks')}
           onNavigate={handleNavigate}
+          onViewCreator={handleViewCreator}
         />
       )}
       {activeView === 'referrals' && (
         <ReferralsView onOpenAuth={() => setAuthModalOpen(true)} />
       )}
+      {activeView === 'communities' && <CommunitiesView />}
+      {activeView === 'live' && <LiveStreamView />}
       {activeView === 'profile' && (
         <ProfileView
           targetUid={viewedCreatorUid}
@@ -375,6 +487,7 @@ function VeloReelsApp() {
           onOpenAuth={() => setAuthModalOpen(true)}
           onNavigateWallet={() => handleNavigate('wallet')}
           onMessageCreator={handleMessageCreator}
+          onViewCreator={handleViewCreator}
           onProfileUpdated={() => setFeedRefreshSignal((s) => s + 1)}
         />
       )}
@@ -382,6 +495,13 @@ function VeloReelsApp() {
         <NotificationsView
           onOpenAuth={() => setAuthModalOpen(true)}
           onReadCountChange={setUnreadNotifications}
+          onViewCreator={handleViewCreator}
+          onOpenPost={(postId) => void handleOpenPostById(postId)}
+          onOpenRewards={() => handleNavigate('wallet')}
+          onOpenMessages={(targetUid) =>
+            targetUid ? handleMessageCreator(targetUid) : handleNavigate('messages')
+          }
+          onOpenReferrals={() => handleNavigate('referrals')}
         />
       )}
       {activeView === 'admin' && <AdminDashboardView />}
@@ -416,6 +536,247 @@ function VeloReelsApp() {
         onClose={() => setAuthModalOpen(false)}
       />
 
+      <ModalPortal
+        open={Boolean(sharedPostId)}
+        onClose={() => {
+          setSharedPostId(null);
+          pushRoute(activeView);
+        }}
+        ariaLabel="Shared post"
+        align="center"
+        zIndexClass="z-[110]"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setSharedPostId(null);
+              pushRoute(activeView);
+            }}
+            aria-label="Close shared post"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1A16]/70 text-white hover:bg-[#0B1A16]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          {sharedPostState.loading ? (
+            <div className="p-12 text-center text-sm text-[#68756E]">Loading shared post...</div>
+          ) : sharedPostState.unavailable || !sharedPostState.post ? (
+            <div className="p-10 text-center">
+              <h3 className="font-display text-base font-bold text-[#123C32]">Post unavailable</h3>
+              <p className="mt-1.5 text-xs text-[#68756E]">
+                This post may have been deleted, made private, or you may not have access to view it.
+              </p>
+            </div>
+          ) : (
+            <div>
+              {sharedPostState.post.mediaUrl && (
+                <div className="max-h-[55vh] w-full bg-[#0B1A16]">
+                  {sharedPostState.post.mediaType === 'reel' ||
+                  /\.(mp4|webm|mov|ogv)(\?|$)/i.test(sharedPostState.post.mediaUrl) ? (
+                    <video
+                      src={sharedPostState.post.mediaUrl}
+                      controls
+                      playsInline
+                      className="max-h-[55vh] w-full object-contain"
+                    />
+                  ) : (
+                    <img
+                      src={sharedPostState.post.mediaUrl}
+                      alt={sharedPostState.post.overlayText || sharedPostState.post.caption || 'Shared post'}
+                      className="max-h-[55vh] w-full object-contain"
+                    />
+                  )}
+                </div>
+              )}
+              <div className="p-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const uid = sharedPostState.post!.authorUid;
+                    setSharedPostId(null);
+                    handleViewCreator(uid);
+                  }}
+                  className="flex items-center gap-2.5 text-left"
+                >
+                  <Avatar
+                    src={sharedPostState.post.authorAvatarUrl}
+                    name={sharedPostState.post.authorDisplayName}
+                    size="sm"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-[#123C32] hover:underline">
+                      {sharedPostState.post.authorDisplayName}
+                    </p>
+                    <p className="text-xs text-[#68756E]">
+                      @{sharedPostState.post.authorUsername} · {formatTimestamp(sharedPostState.post.createdAt)}
+                    </p>
+                  </div>
+                </button>
+                {sharedPostState.post.overlayText && (
+                  <h3 className="mt-3 text-sm font-semibold text-[#123C32]">
+                    {sharedPostState.post.overlayText}
+                  </h3>
+                )}
+                {sharedPostState.post.caption && (
+                  <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#46554E]">
+                    {sharedPostState.post.caption}
+                  </p>
+                )}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2EF] pt-3">
+                  <span className="font-mono text-[11px] tabular-nums text-[#84928B]">
+                    {sharedPostState.post.tipsTotalCoins
+                      ? `${sharedPostState.post.tipsTotalCoins.toLocaleString()} coins tipped`
+                      : `${(sharedPostState.post.viewsCount || 0).toLocaleString()} views · ${(sharedPostState.post.sharesCount || 0).toLocaleString()} shares`}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShareModalPost(sharedPostState.post)}
+                      className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 text-xs font-semibold text-[#1769E8] transition-colors hover:bg-[#EAF1FF]"
+                    >
+                      <Share2 className="h-3.5 w-3.5" />
+                      Share
+                    </button>
+                    {profile?.uid !== sharedPostState.post.authorUid &&
+                      isVideoPost(sharedPostState.post) && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            profile
+                              ? setTipSharedPost(sharedPostState.post)
+                              : setAuthModalOpen(true)
+                          }
+                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D6B76A]/70 bg-[#FAF7EE] px-4 text-xs font-semibold text-[#9A782C] transition-colors hover:bg-[#F5F0E4]"
+                        >
+                          <Coins className="h-3.5 w-3.5 text-[#B89446]" />
+                          Tip creator
+                        </button>
+                      )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </ModalPortal>
+
+      <ShareSheetModal
+        open={Boolean(shareModalPost)}
+        onClose={() => setShareModalPost(null)}
+        post={shareModalPost}
+        onShared={(postId) => {
+          if (sharedPostState.post && sharedPostState.post.id === postId) {
+            void incrementShareCount(sharedPostState.post).catch(() => undefined);
+            setSharedPostState((prev) =>
+              prev.post
+                ? {
+                    ...prev,
+                    post: { ...prev.post, sharesCount: (prev.post.sharesCount || 0) + 1 },
+                  }
+                : prev
+            );
+          }
+        }}
+      />
+
+      <TipCreatorModal
+        open={Boolean(tipSharedPost)}
+        onClose={() => setTipSharedPost(null)}
+        post={tipSharedPost}
+        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenRewards={() => {
+          setTipSharedPost(null);
+          setSharedPostId(null);
+          handleNavigate('wallet');
+        }}
+        onTipped={(res) => {
+          setSharedPostState((prev) =>
+            prev.post && prev.post.id === res.postId
+              ? {
+                  ...prev,
+                  post: {
+                    ...prev.post,
+                    tipsCount: res.tipsCount,
+                    tipsTotalCoins: res.tipsTotalCoins,
+                  },
+                }
+              : prev
+          );
+        }}
+      />
+
+      {(() => {
+        const activePendingRef = profile
+          ? pendingReferralRewards.find(
+              (item) => !dismissedRefKeys.has(`${item.referral.referredUid}_${item.role}`)
+            ) || null
+          : null;
+        const activeRefKey = activePendingRef
+          ? `${activePendingRef.referral.referredUid}_${activePendingRef.role}`
+          : '';
+        const showTierUpgrade = Boolean(profile && unseenTierUpgrade && !activePendingRef && !isNewAccount);
+
+        return (
+          <>
+            {activePendingRef && profile && (
+              <ReferralRewardModal
+                open
+                role={activePendingRef.role}
+                amount={activePendingRef.coins}
+                friendUsername={activePendingRef.referral.referredUsername}
+                claiming={claimingRef}
+                onClose={() => {
+                  setDismissedRefKeys((prev) => new Set(prev).add(activeRefKey));
+                }}
+                onCollect={async () => {
+                  setClaimingRef(true);
+                  try {
+                    const res = await claimReferralReward(
+                      activePendingRef.referral.referredUid,
+                      activePendingRef.role,
+                      profile.uid
+                    );
+                    if (res.claimed) {
+                      showToast(
+                        `Collected +${res.coins.toLocaleString()} coins!`,
+                        'success',
+                        'Added to your VeloReels wallet.'
+                      );
+                      await Promise.all([refreshWallet(), refreshGamification()]);
+                    } else {
+                      showToast(res.reason || 'Reward already collected', 'info');
+                      await refreshGamification();
+                    }
+                    setDismissedRefKeys((prev) => new Set(prev).add(activeRefKey));
+                  } finally {
+                    setClaimingRef(false);
+                  }
+                }}
+              />
+            )}
+
+            {showTierUpgrade && unseenTierUpgrade && (
+              <TierUpgradeModal
+                open
+                previousTier={unseenTierUpgrade.previousTier}
+                newTier={unseenTierUpgrade.newTier}
+                bonusCoins={unseenTierUpgrade.bonusCoins}
+                tierConfigs={tiers}
+                onClose={() => void dismissUnseenTierUpgrade()}
+                onContinue={() => {
+                  void dismissUnseenTierUpgrade();
+                  handleNavigate('wallet');
+                }}
+              />
+            )}
+          </>
+        );
+      })()}
+
       {profile && (
         <UsernameSetupModal
           open={isNewAccount}
@@ -428,6 +789,18 @@ function VeloReelsApp() {
           }}
         />
       )}
+      {profile && incomingCall && (
+        <LiveCallModal
+          call={incomingCall}
+          myProfile={profile}
+          role="callee"
+          onClose={() => {
+            setDismissedCallIds((prev) => new Set(prev).add(incomingCall.id));
+            setIncomingCall(null);
+          }}
+          onToast={(m, t) => showToast(m, t)}
+        />
+      )}
     </AppShell>
   );
 }
@@ -437,9 +810,11 @@ export default function App() {
     <ErrorBoundary>
       <ToastProvider>
         <AuthProvider>
-          <StoriesProvider>
-            <VeloReelsApp />
-          </StoriesProvider>
+          <TierCacheProvider>
+            <StoriesProvider>
+              <VeloReelsApp />
+            </StoriesProvider>
+          </TierCacheProvider>
         </AuthProvider>
       </ToastProvider>
     </ErrorBoundary>

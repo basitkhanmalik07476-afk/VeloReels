@@ -52,30 +52,41 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
     <section aria-label="Stories" className="py-1">
       <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1">
         {/* Create Story Card (always accessible) */}
-        <div className="group relative flex h-40 w-[104px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white text-left shadow-[var(--vr-shadow)] transition-colors hover:border-[#26845F]/50">
+        <div className="vr-card-interactive group relative flex h-40 w-[104px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-left shadow-[var(--vr-shadow)] hover:border-[#26845F]/50">
           <button
             type="button"
             onClick={() => (ownGroup ? openStoryViewer(ownGroup.authorUid) : onCreateStory())}
             aria-label={ownGroup ? 'View your story' : 'Create story'}
-            className="relative h-24 w-full overflow-hidden bg-[#EAF2ED] focus:outline-none"
+            className="vr-focus relative h-24 w-full overflow-hidden bg-[#EAF2ED]"
           >
             {ownGroup ? (
-              ownGroup.stories[ownGroup.stories.length - 1]?.mediaType === 'video' ? (
-                <video
-                  src={ownGroup.stories[ownGroup.stories.length - 1].mediaUrl}
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <img
-                  src={ownGroup.stories[ownGroup.stories.length - 1]?.mediaUrl}
-                  alt="Your story"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              )
+              (() => {
+                const ownLatest = ownGroup.stories[ownGroup.stories.length - 1];
+                const ownMediaUrl = ownLatest?.mediaUrl?.trim() || '';
+                if (!ownMediaUrl) {
+                  return (
+                    <div className="cover-diagonal-pattern flex h-full w-full items-center justify-center">
+                      <Avatar name={profile?.displayName || 'You'} size="md" />
+                    </div>
+                  );
+                }
+                return ownLatest.mediaType === 'video' ? (
+                  <video
+                    src={ownMediaUrl}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={ownMediaUrl}
+                    alt="Your story"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                );
+              })()
             ) : profile?.avatarUrl ? (
               <img
                 src={profile.avatarUrl}
@@ -122,7 +133,7 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
           [0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-40 w-[104px] shrink-0 animate-pulse rounded-xl bg-[#EEF2EF]"
+              className="vr-skeleton h-40 w-[104px] shrink-0 rounded-2xl"
             />
           ))
         ) : groups.length === 0 ? (
@@ -143,13 +154,17 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
                 key={group.authorUid}
                 type="button"
                 onClick={() => openStoryViewer(group.authorUid)}
-                className={`group relative h-40 w-[104px] shrink-0 overflow-hidden rounded-xl border bg-[#123C32] text-left shadow-[var(--vr-shadow)] transition-transform active:scale-[0.98] ${
+                className={`vr-card-interactive group relative h-40 w-[104px] shrink-0 overflow-hidden rounded-2xl border bg-[#123C32] text-left shadow-[var(--vr-shadow)] active:scale-[0.98] ${
                   group.hasUnviewed ? 'border-[#26845F]' : 'border-[#DCE5DF]'
                 }`}
               >
-                {latest.mediaType === 'video' ? (
+                {!latest.mediaUrl?.trim() ? (
+                  <div className="cover-diagonal-pattern flex h-full w-full items-center justify-center">
+                    <Avatar name={group.authorDisplayName} size="md" />
+                  </div>
+                ) : latest.mediaType === 'video' ? (
                   <video
-                    src={latest.mediaUrl}
+                    src={latest.mediaUrl.trim()}
                     muted
                     playsInline
                     preload="metadata"
@@ -157,7 +172,7 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
                   />
                 ) : (
                   <img
-                    src={latest.mediaUrl}
+                    src={latest.mediaUrl.trim()}
                     alt={group.authorDisplayName}
                     loading="lazy"
                     referrerPolicy="no-referrer"
@@ -549,11 +564,15 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
             }
           }}
         >
-          {activeStory.mediaType === 'video' ? (
+          {!activeStory.mediaUrl?.trim() ? (
+            <div className="flex h-full w-full items-center justify-center px-6 text-center text-sm text-[#D8EAE0]">
+              Story media unavailable.
+            </div>
+          ) : activeStory.mediaType === 'video' ? (
             <video
               ref={videoRef}
               key={activeStory.id}
-              src={activeStory.mediaUrl}
+              src={activeStory.mediaUrl.trim()}
               autoPlay
               playsInline
               muted={muted}
@@ -568,7 +587,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
           ) : (
             <img
               key={activeStory.id}
-              src={activeStory.mediaUrl}
+              src={activeStory.mediaUrl.trim()}
               alt={activeStory.caption || activeStory.authorDisplayName}
               referrerPolicy="no-referrer"
               draggable={false}
@@ -618,7 +637,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
         {/* Owner Story Viewers Drawer */}
         {viewersOpen && isOwner && (
           <div
-            className="absolute inset-x-0 bottom-0 z-30 flex max-h-[60%] flex-col rounded-t-2xl border-t border-[#DCE5DF] bg-white text-[#17251F] shadow-2xl"
+            className="animate-sheet-up vr-shadow-modal absolute inset-x-0 bottom-0 z-30 flex max-h-[60%] flex-col rounded-t-2xl border-t border-[#DCE5DF] bg-white text-[#17251F]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#DCE5DF] px-4 py-3">
@@ -639,7 +658,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
               {viewersLoading ? (
                 <div className="space-y-2.5">
                   {[0, 1].map((i) => (
-                    <div key={i} className="h-10 animate-pulse rounded-xl bg-[#EAF2ED]" />
+                    <div key={i} className="vr-skeleton h-10 rounded-xl" />
                   ))}
                 </div>
               ) : viewers.length === 0 ? (
@@ -827,7 +846,7 @@ export function CreateStoryModal({
       aria-label="Create story"
     >
       <div
-        className="animate-view-in w-full max-w-sm overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-[#17251F] shadow-2xl"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-[#17251F]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
@@ -903,7 +922,7 @@ export function CreateStoryModal({
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder="Optional short caption..."
-            className="mt-3.5 w-full rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
+            className="vr-input mt-3.5 w-full px-3.5 py-2 text-sm"
           />
 
           {uploading && (

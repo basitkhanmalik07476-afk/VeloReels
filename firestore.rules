@@ -14,6 +14,10 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 160 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function intOrZero(data, key) {
+      return (key in data && data[key] is int) ? data[key] : 0;
+    }
+
     function isSignedIn() {
       return request.auth != null;
     }
@@ -118,6 +122,14 @@ service cloud.firestore {
         data.postsCount is int && data.postsCount >= 0 &&
         data.likesCount is int && data.likesCount >= 0 &&
         data.role in ['user', 'moderator', 'admin', 'super_admin'] &&
+        (!('isVerified' in data) || data.isVerified is bool) &&
+        (!('activeTier' in data) || data.activeTier in ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'elite', 'legend']) &&
+        (!('profileFrame' in data) || (data.profileFrame is string && data.profileFrame.size() <= 40)) &&
+        (!('profileTheme' in data) || (data.profileTheme is string && data.profileTheme.size() <= 40)) &&
+        (!('accentColor' in data) || (data.accentColor is string && data.accentColor.size() <= 20)) &&
+        (!('profileBg' in data) || (data.profileBg is string && data.profileBg.size() <= 60)) &&
+        (!('featuredAchievements' in data) || (data.featuredAchievements is list && data.featuredAchievements.size() <= 6)) &&
+        (!('selectedBadges' in data) || (data.selectedBadges is list && data.selectedBadges.size() <= 6)) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -153,13 +165,26 @@ service cloud.firestore {
         data.playbackSpeed is number && data.playbackSpeed >= 0.5 && data.playbackSpeed <= 2.0 &&
         (!('overlayText' in data) || (data.overlayText is string && data.overlayText.size() <= 120)) &&
         (!('aspectRatio' in data) || (data.aspectRatio is string && data.aspectRatio.size() <= 16)) &&
-        data.moderationStatus in ['pending', 'approved', 'rejected', 'removed'] &&
+        (!('visibility' in data) || data.visibility in ['public', 'followers', 'private']) &&
+        data.moderationStatus in ['pending', 'approved', 'rejected', 'removed', 'followers', 'private'] &&
         (!('moderationNote' in data) || (data.moderationNote is string && data.moderationNote.size() <= 300)) &&
         data.likesCount is int && data.likesCount >= 0 &&
+        (!('reactionCounts' in data) || (data.reactionCounts is map && data.reactionCounts.size() <= 6)) &&
         data.commentsCount is int && data.commentsCount >= 0 &&
         data.viewsCount is int && data.viewsCount >= 0 &&
         data.sharesCount is int && data.sharesCount >= 0 &&
+        (!('tipsCount' in data) || (data.tipsCount is int && data.tipsCount >= 0)) &&
+        (!('tipsTotalCoins' in data) || (data.tipsTotalCoins is int && data.tipsTotalCoins >= 0)) &&
+        (!('lastTipId' in data) || (data.lastTipId is string && data.lastTipId.size() <= 160)) &&
         (!('fileHash' in data) || (data.fileHash is string && data.fileHash.size() <= 128)) &&
+        (!('pinned' in data) || data.pinned is bool) &&
+        (!('location' in data) || (data.location is string && data.location.size() <= 80)) &&
+        (!('taggedUsernames' in data) || (data.taggedUsernames is list && data.taggedUsernames.size() <= 10)) &&
+        (!('pollId' in data) || (data.pollId is string && data.pollId.size() <= 128)) &&
+        (!('originalPostId' in data) || (data.originalPostId is string && data.originalPostId.size() <= 128)) &&
+        (!('quoteText' in data) || (data.quoteText is string && data.quoteText.size() <= 300)) &&
+        (!('repostCount' in data) || (data.repostCount is int && data.repostCount >= 0)) &&
+        (!('collaboratorUids' in data) || (data.collaboratorUids is list && data.collaboratorUids.size() <= 5)) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -167,11 +192,16 @@ service cloud.firestore {
     function isValidComment(data, commentId, postId) {
       return data.id is string && data.id == commentId &&
         data.postId is string && data.postId == postId &&
-        data.authorUid is string && data.authorUid == request.auth.uid &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
         data.authorUsername is string && data.authorUsername.size() >= 3 && data.authorUsername.size() <= 24 &&
         data.authorDisplayName is string && data.authorDisplayName.size() >= 1 && data.authorDisplayName.size() <= 60 &&
         (!('authorAvatarUrl' in data) || isValidUrlOrEmpty(data.authorAvatarUrl)) &&
         data.body is string && data.body.size() >= 1 && data.body.size() <= 400 &&
+        (!('parentCommentId' in data) || (data.parentCommentId is string && data.parentCommentId.size() <= 160)) &&
+        (!('edited' in data) || data.edited is bool) &&
+        (!('likesCount' in data) || (data.likesCount is int && data.likesCount >= 0)) &&
+        (!('reactionCounts' in data) || (data.reactionCounts is map && data.reactionCounts.size() <= 6)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp) &&
         data.createdAt is timestamp;
     }
 
@@ -182,14 +212,43 @@ service cloud.firestore {
         data.pendingCoins is int && data.pendingCoins >= 0 &&
         data.dailyEarnedToday is int && data.dailyEarnedToday >= 0 &&
         data.dailyEarnedDate is string && data.dailyEarnedDate.size() == 10 &&
+        (!('lastTipId' in data) || (data.lastTipId is string && data.lastTipId.size() <= 160)) &&
+        (!('lastGiftId' in data) || (data.lastGiftId is string && data.lastGiftId.size() <= 160)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCoinTip(data, tipId) {
+      return data.id is string && data.id == tipId &&
+        data.postId is string && data.postId.size() >= 1 && data.postId.size() <= 128 && data.postId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128 &&
+        data.senderUsername is string && data.senderUsername.size() >= 3 && data.senderUsername.size() <= 24 &&
+        data.senderDisplayName is string && data.senderDisplayName.size() >= 1 && data.senderDisplayName.size() <= 60 &&
+        data.recipientUid is string && data.recipientUid.size() >= 1 && data.recipientUid.size() <= 128 &&
+        data.recipientUsername is string && data.recipientUsername.size() >= 3 && data.recipientUsername.size() <= 24 &&
+        data.senderUid != data.recipientUid &&
+        data.amount is int && data.amount >= 1 && data.amount <= 500 &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 140)) &&
+        data.dayKey is string && data.dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTipperStat(data, uid) {
+      return data.uid is string && data.uid == uid &&
+        data.username is string && data.username.size() >= 3 && data.username.size() <= 24 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+        (!('avatarUrl' in data) || isValidUrlOrEmpty(data.avatarUrl)) &&
+        data.totalCoinsSent is int && data.totalCoinsSent >= 1 &&
+        data.tipsCount is int && data.tipsCount >= 1 &&
+        data.lastTipId is string && data.lastTipId.size() >= 1 && data.lastTipId.size() <= 160 &&
         data.updatedAt is timestamp;
     }
 
     function isValidCoinTx(data, txId, uid) {
       return data.id is string && data.id == txId &&
         data.uid is string && data.uid == uid &&
-        data.type in ['welcome', 'daily_login', 'watch_video', 'like_reward', 'comment_reward', 'task_reward', 'referral_bonus', 'admin_adjustment'] &&
-        data.amount is int && data.amount > 0 && data.amount <= 5000 &&
+        data.type in ['welcome', 'daily_login', 'watch_video', 'like_reward', 'comment_reward', 'task_reward', 'referral_bonus', 'tier_bonus', 'achievement_reward', 'tip_sent', 'tip_received', 'admin_adjustment'] &&
+        ((data.type == 'tip_sent' && data.amount is int && data.amount < 0 && data.amount >= -500) ||
+         (data.type != 'tip_sent' && data.amount is int && data.amount > 0 && data.amount <= 5000)) &&
         data.status in ['available', 'pending'] &&
         data.referenceId is string && data.referenceId.size() <= 160 &&
         data.description is string && data.description.size() >= 1 && data.description.size() <= 200 &&
@@ -204,6 +263,10 @@ service cloud.firestore {
         data.likeReward is int && data.likeReward >= 0 && data.likeReward <= 50 &&
         data.commentReward is int && data.commentReward >= 0 && data.commentReward <= 100 &&
         data.referralReward is int && data.referralReward >= 0 && data.referralReward <= 2000 &&
+        (!('referralsEnabled' in data) || data.referralsEnabled is bool) &&
+        (!('inviterReward' in data) || (data.inviterReward is int && data.inviterReward >= 0 && data.inviterReward <= 2000)) &&
+        (!('newUserReferralReward' in data) || (data.newUserReferralReward is int && data.newUserReferralReward >= 0 && data.newUserReferralReward <= 2000)) &&
+        (!('referralRequireVerified' in data) || data.referralRequireVerified is bool) &&
         data.dailyEarnLimit is int && data.dailyEarnLimit >= 50 && data.dailyEarnLimit <= 10000 &&
         data.minVideoDurationSec is int && data.minVideoDurationSec == 15 &&
         data.maxVideoDurationSec is int && data.maxVideoDurationSec == 45 &&
@@ -232,8 +295,11 @@ service cloud.firestore {
              data.type == 'watch_video' ? 15 :
              data.type == 'like_reward' ? 5 :
              data.type == 'comment_reward' ? 10 :
-             data.type == 'referral_bonus' ? 250 :
-             data.type == 'task_reward' ? 500 : 0;
+             data.type == 'referral_bonus' ? 2000 :
+             data.type == 'tier_bonus' ? 1500 :
+             data.type == 'achievement_reward' ? 1000 :
+             data.type == 'task_reward' ? 500 :
+             data.type == 'tip_received' ? 500 : 0;
     }
 
     function isValidStoryView(data, viewId) {
@@ -245,6 +311,11 @@ service cloud.firestore {
         data.viewerDisplayName is string && data.viewerDisplayName.size() >= 1 && data.viewerDisplayName.size() <= 60 &&
         (!('viewerAvatarUrl' in data) || isValidUrlOrEmpty(data.viewerAvatarUrl)) &&
         data.viewedAt is timestamp;
+    }
+
+    function isBlockedBetween(uid1, uid2) {
+      return exists(/databases/$(database)/documents/blocks/$(uid1 + '_' + uid2)) ||
+             exists(/databases/$(database)/documents/blocks/$(uid2 + '_' + uid1));
     }
 
     function isValidConversation(data, convId) {
@@ -260,6 +331,10 @@ service cloud.firestore {
         data.lastMessageAt is timestamp &&
         data.unreadForUidA is int && data.unreadForUidA >= 0 &&
         data.unreadForUidB is int && data.unreadForUidB >= 0 &&
+        (!('requestStatus' in data) || data.requestStatus in ['accepted', 'pending', 'declined', 'ignored']) &&
+        (!('requestInitiatorUid' in data) || (data.requestInitiatorUid is string && data.requestInitiatorUid.size() <= 128)) &&
+        (!('requestRecipientUid' in data) || (data.requestRecipientUid is string && data.requestRecipientUid.size() <= 128)) &&
+        (!('acceptedAt' in data) || data.acceptedAt is timestamp) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -272,6 +347,28 @@ service cloud.firestore {
         data.senderUid != data.recipientUid &&
         data.body is string && data.body.size() >= 1 && data.body.size() <= 1000 &&
         data.status in ['sent', 'read'] &&
+        (!('edited' in data) || data.edited is bool) &&
+        (!('deletedForAll' in data) || data.deletedForAll is bool) &&
+        (!('deletedForUids' in data) || (data.deletedForUids is list && data.deletedForUids.size() <= 2)) &&
+        (!('reactions' in data) || (data.reactions is map && data.reactions.size() <= 2)) &&
+        (!('audioUrl' in data) || isValidUrlOrEmpty(data.audioUrl)) &&
+        (!('audioDurationSec' in data) || (data.audioDurationSec is number && data.audioDurationSec >= 0 && data.audioDurationSec <= 600)) &&
+        (!('attachmentUrl' in data) || isValidUrlOrEmpty(data.attachmentUrl)) &&
+        (!('attachmentName' in data) || (data.attachmentName is string && data.attachmentName.size() <= 140)) &&
+        (!('attachmentType' in data) || data.attachmentType in ['image', 'video', 'audio', 'file']) &&
+        (!('attachmentSize' in data) || (data.attachmentSize is number && data.attachmentSize >= 0 && data.attachmentSize <= 104857600)) &&
+        (!('attachmentMime' in data) || (data.attachmentMime is string && data.attachmentMime.size() <= 120)) &&
+        (!('attachmentKey' in data) || (data.attachmentKey is string && data.attachmentKey.size() <= 260)) &&
+        (!('thumbnailUrl' in data) || isValidUrlOrEmpty(data.thumbnailUrl)) &&
+        (!('videoDurationSec' in data) || (data.videoDurationSec is number && data.videoDurationSec >= 0 && data.videoDurationSec <= 3600)) &&
+        (!('uploadStatus' in data) || data.uploadStatus in ['ready', 'sent', 'delivered', 'failed']) &&
+        (!('groupId' in data) || (data.groupId is string && data.groupId.size() <= 128)) &&
+        (!('forwardedFromUid' in data) || (data.forwardedFromUid is string && data.forwardedFromUid.size() <= 128)) &&
+        (!('replyToId' in data) || (data.replyToId is string && data.replyToId.size() <= 128)) &&
+        (!('replyToText' in data) || (data.replyToText is string && data.replyToText.size() <= 160)) &&
+        (!('pinned' in data) || data.pinned is bool) &&
+        (!('expiresAt' in data) || data.expiresAt is timestamp) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp) &&
         data.createdAt is timestamp;
     }
 
@@ -299,12 +396,13 @@ service cloud.firestore {
 
       allow create: if isValidId(uid) && isVerified() && isOwner(uid) &&
         incoming().keys().hasAll(['uid', 'username', 'displayName', 'referralCode', 'isPrivate', 'followersCount', 'followingCount', 'postsCount', 'likesCount', 'role', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['uid', 'username', 'displayName', 'bio', 'avatarUrl', 'coverUrl', 'referralCode', 'isPrivate', 'followersCount', 'followingCount', 'postsCount', 'likesCount', 'role', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'username', 'displayName', 'bio', 'avatarUrl', 'coverUrl', 'referralCode', 'isPrivate', 'followersCount', 'followingCount', 'postsCount', 'likesCount', 'role', 'activeTier', 'createdAt', 'updatedAt']) &&
         isValidPublicProfile(incoming(), uid) &&
         incoming().followersCount == 0 &&
         incoming().followingCount == 0 &&
         incoming().postsCount == 0 &&
         incoming().likesCount == 0 &&
+        (!('activeTier' in incoming()) || incoming().activeTier == 'bronze') &&
         (incoming().role == 'user' || (isBootstrapSuperAdmin() && incoming().role == 'super_admin')) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
@@ -314,11 +412,11 @@ service cloud.firestore {
         incoming().uid == existing().uid &&
         incoming().updatedAt == request.time && (
           isAdmin() ||
-          // Owner editing profile metadata (cannot change username, role, referralCode, or counters here)
+          // Owner editing profile metadata & customization (cannot change username, role, referralCode, or counters here)
           (isOwner(uid) &&
             incoming().role == existing().role &&
             incoming().referralCode == existing().referralCode &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl', 'coverUrl', 'isPrivate', 'updatedAt'])) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl', 'coverUrl', 'isPrivate', 'profileFrame', 'profileTheme', 'accentColor', 'profileBg', 'featuredAchievements', 'selectedBadges', 'updatedAt'])) ||
           // Owner changing username (enforces server-side 30-day cooldown via request.time + unique lock)
           (isOwner(uid) &&
             incoming().role == existing().role &&
@@ -335,6 +433,11 @@ service cloud.firestore {
             incoming().usernameNextChangeAt <= request.time + duration.value(30, 'd') + duration.value(1, 'h') &&
             existsAfter(/databases/$(database)/documents/usernames/$(incoming().username)) &&
             getAfter(/databases/$(database)/documents/usernames/$(incoming().username)).data.uid == uid) ||
+          // Owner syncing activeTier when backed by a tierUpgrades doc
+          (isOwner(uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['activeTier', 'updatedAt']) &&
+            incoming().activeTier in ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'elite', 'legend'] &&
+            existsAfter(/databases/$(database)/documents/tierUpgrades/$(uid + '_' + incoming().activeTier))) ||
           // Owner incrementing own postsCount by 1
           (isOwner(uid) &&
             incoming().diff(existing()).affectedKeys().hasOnly(['postsCount', 'updatedAt']) &&
@@ -440,6 +543,10 @@ service cloud.firestore {
     match /posts/{postId} {
       allow get: if isValidId(postId) && (
         existing().moderationStatus == 'approved' ||
+        (existing().moderationStatus == 'followers' && isSignedIn() && (
+          isOwner(existing().authorUid) ||
+          exists(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + existing().authorUid))
+        )) ||
         isOwner(existing().authorUid) ||
         isModerator()
       );
@@ -449,10 +556,10 @@ service cloud.firestore {
 
       allow create: if isValidId(postId) && isVerified() &&
         incoming().keys().hasAll(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'mediaType', 'mediaUrl', 'caption', 'hashtags', 'durationSec', 'filterPreset', 'playbackSpeed', 'moderationStatus', 'likesCount', 'commentsCount', 'viewsCount', 'sharesCount', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'mediaType', 'mediaUrl', 'thumbnailUrl', 'caption', 'hashtags', 'durationSec', 'filterPreset', 'playbackSpeed', 'overlayText', 'aspectRatio', 'moderationStatus', 'moderationNote', 'likesCount', 'commentsCount', 'viewsCount', 'sharesCount', 'fileHash', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'mediaType', 'mediaUrl', 'thumbnailUrl', 'caption', 'hashtags', 'durationSec', 'filterPreset', 'playbackSpeed', 'overlayText', 'aspectRatio', 'visibility', 'moderationStatus', 'moderationNote', 'likesCount', 'reactionCounts', 'commentsCount', 'viewsCount', 'sharesCount', 'fileHash', 'pinned', 'location', 'taggedUsernames', 'pollId', 'originalPostId', 'quoteText', 'repostCount', 'collaboratorUids', 'createdAt', 'updatedAt']) &&
         isValidPost(incoming(), postId) &&
         incoming().authorUid == request.auth.uid &&
-        (incoming().moderationStatus == 'pending' || (isModerator() && incoming().moderationStatus == 'approved')) &&
+        incoming().moderationStatus in ['approved', 'followers', 'private', 'pending'] &&
         incoming().likesCount == 0 &&
         incoming().commentsCount == 0 &&
         incoming().viewsCount == 0 &&
@@ -468,56 +575,112 @@ service cloud.firestore {
           isAdmin() ||
           // Moderator approving/rejecting/removing content
           (isModerator() && incoming().diff(existing()).affectedKeys().hasOnly(['moderationStatus', 'moderationNote', 'updatedAt'])) ||
-          // Author editing caption/hashtags
+          // Author editing post content, pin status, location, tags & visibility (cannot override rejected/removed moderation states)
           (isOwner(existing().authorUid) &&
-            incoming().moderationStatus == existing().moderationStatus &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'hashtags', 'updatedAt'])) ||
-          // Author syncing authorUsername after a verified profile username change
+            !(existing().moderationStatus in ['rejected', 'removed']) &&
+            incoming().moderationStatus in ['approved', 'followers', 'private', 'pending'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'overlayText', 'hashtags', 'visibility', 'moderationStatus', 'pinned', 'location', 'taggedUsernames', 'updatedAt'])) ||
+          // Author pinning/unpinning own post
           (isOwner(existing().authorUid) &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername', 'updatedAt']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt'])) ||
+          // Author syncing username, display name, or avatar URL after updating profile
+          (isOwner(existing().authorUid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'updatedAt']) &&
             incoming().authorUsername == get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.username) ||
-          // Engagement counter increments (+/- 1)
+          // Engagement counter & reaction updates
+          (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'reactionCounts', 'updatedAt']) &&
+            incoming().likesCount >= existing().likesCount - 1 &&
+            incoming().likesCount <= existing().likesCount + 1) ||
           (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
             (incoming().likesCount == existing().likesCount + 1 || incoming().likesCount == existing().likesCount - 1)) ||
           (incoming().diff(existing()).affectedKeys().hasOnly(['commentsCount', 'updatedAt']) &&
-            incoming().commentsCount == existing().commentsCount + 1) ||
+            (incoming().commentsCount == existing().commentsCount + 1 || incoming().commentsCount == existing().commentsCount - 1)) ||
           (incoming().diff(existing()).affectedKeys().hasOnly(['viewsCount', 'updatedAt']) &&
             incoming().viewsCount == existing().viewsCount + 1) ||
           (incoming().diff(existing()).affectedKeys().hasOnly(['sharesCount', 'updatedAt']) &&
-            incoming().sharesCount == existing().sharesCount + 1)
+            incoming().sharesCount == existing().sharesCount + 1) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['repostCount', 'updatedAt']) &&
+            (incoming().repostCount == intOrZero(existing(), 'repostCount') + 1 || incoming().repostCount == intOrZero(existing(), 'repostCount') - 1)) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['collaboratorUids', 'updatedAt']) &&
+            incoming().collaboratorUids is list && incoming().collaboratorUids.size() <= 5) ||
+          // Tipping counter update (paired atomically with a new coinTips doc)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['tipsTotalCoins', 'tipsCount', 'lastTipId', 'updatedAt']) &&
+            incoming().lastTipId is string && incoming().lastTipId.size() >= 1 && incoming().lastTipId.size() <= 160 &&
+            (!('lastTipId' in existing()) || incoming().lastTipId != existing().lastTipId) &&
+            !exists(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            existsAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.postId == postId &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.senderUid == request.auth.uid &&
+            incoming().tipsCount == intOrZero(existing(), 'tipsCount') + 1 &&
+            incoming().tipsTotalCoins == intOrZero(existing(), 'tipsTotalCoins') + getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.amount)
         );
 
       allow delete: if isValidId(postId) && (isOwner(existing().authorUid) || isModerator());
 
-      // Subcollection: Likes (deterministic ID = liker UID)
+      // Subcollection: Reactions / Likes (deterministic ID = user UID)
       match /likes/{uid} {
         allow get: if isValidId(postId) && isValidId(uid);
         allow list: if isSignedIn();
         allow create: if isValidId(postId) && isValidId(uid) && isVerified() && isOwner(uid) &&
           exists(/databases/$(database)/documents/posts/$(postId)) &&
           incoming().keys().hasAll(['uid', 'postId', 'createdAt']) &&
-          incoming().keys().hasOnly(['uid', 'postId', 'createdAt']) &&
+          incoming().keys().hasOnly(['uid', 'postId', 'reaction', 'createdAt']) &&
           incoming().uid == request.auth.uid &&
           incoming().postId == postId &&
+          (!('reaction' in incoming()) || incoming().reaction in ['like', 'love', 'haha', 'wow', 'sad', 'angry']) &&
           incoming().createdAt == request.time;
+        allow update: if isValidId(postId) && isValidId(uid) && isVerified() && isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().postId == existing().postId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['reaction']) &&
+          incoming().reaction in ['like', 'love', 'haha', 'wow', 'sad', 'angry'];
         allow delete: if isValidId(postId) && isValidId(uid) && (isOwner(uid) || isAdmin());
       }
 
-      // Subcollection: Comments
+      // Subcollection: Comments & Nested Replies
       match /comments/{commentId} {
         allow get: if isValidId(postId) && isValidId(commentId);
         allow list: if resource.data.postId == postId;
         allow create: if isValidId(postId) && isValidId(commentId) && isVerified() &&
           exists(/databases/$(database)/documents/posts/$(postId)) &&
           incoming().keys().hasAll(['id', 'postId', 'authorUid', 'authorUsername', 'authorDisplayName', 'body', 'createdAt']) &&
-          incoming().keys().hasOnly(['id', 'postId', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'body', 'createdAt']) &&
+          incoming().keys().hasOnly(['id', 'postId', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'body', 'parentCommentId', 'edited', 'likesCount', 'reactionCounts', 'createdAt', 'updatedAt']) &&
           isValidComment(incoming(), commentId, postId) &&
+          incoming().authorUid == request.auth.uid &&
           incoming().createdAt == request.time;
         allow update: if isValidId(postId) && isValidId(commentId) && isVerified() &&
-          isOwner(existing().authorUid) &&
-          incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername']) &&
-          incoming().authorUsername == get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.username;
+          isValidComment(incoming(), commentId, postId) &&
+          incoming().id == existing().id &&
+          incoming().postId == existing().postId &&
+          incoming().authorUid == existing().authorUid &&
+          incoming().createdAt == existing().createdAt && (
+            // Author edits comment body or syncs username/avatar
+            (isOwner(existing().authorUid) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['body', 'edited', 'updatedAt'])) ||
+            (isOwner(existing().authorUid) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername', 'authorDisplayName', 'authorAvatarUrl'])) ||
+            // Any verified user updates comment reaction count (+/- 1)
+            (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'reactionCounts'])) ||
+            (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount']))
+          );
         allow delete: if isValidId(postId) && isValidId(commentId) && (isOwner(existing().authorUid) || isModerator());
+
+        match /reactions/{uid} {
+          allow get: if isValidId(postId) && isValidId(commentId) && isValidId(uid);
+          allow list: if isSignedIn();
+          allow create: if isValidId(postId) && isValidId(commentId) && isValidId(uid) && isVerified() && isOwner(uid) &&
+            incoming().keys().hasAll(['uid', 'commentId', 'reaction', 'createdAt']) &&
+            incoming().keys().hasOnly(['uid', 'commentId', 'reaction', 'createdAt']) &&
+            incoming().uid == request.auth.uid &&
+            incoming().commentId == commentId &&
+            incoming().reaction in ['like', 'love', 'haha', 'wow', 'sad', 'angry'] &&
+            incoming().createdAt == request.time;
+          allow update: if isValidId(postId) && isValidId(commentId) && isValidId(uid) && isVerified() && isOwner(uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['reaction']) &&
+            incoming().reaction in ['like', 'love', 'haha', 'wow', 'sad', 'angry'];
+          allow delete: if isValidId(postId) && isValidId(commentId) && isValidId(uid) && (isOwner(uid) || isAdmin());
+        }
       }
     }
 
@@ -585,11 +748,123 @@ service cloud.firestore {
           (isOwner(uid) &&
             incoming().diff(existing()).affectedKeys().hasOnly(['totalEarned', 'availableCoins', 'pendingCoins', 'dailyEarnedToday', 'dailyEarnedDate', 'updatedAt']) &&
             incoming().totalEarned >= existing().totalEarned &&
-            (incoming().totalEarned - existing().totalEarned) <= 500 &&
+            (incoming().totalEarned - existing().totalEarned) <= 2000 &&
             (incoming().availableCoins - existing().availableCoins) == (incoming().totalEarned - existing().totalEarned) &&
             incoming().pendingCoins == existing().pendingCoins &&
-            incoming().dailyEarnedToday <= 2000)
+            incoming().dailyEarnedToday <= 5000) ||
+          // Owner spending coins on a creator tip (paired atomically with a new coinTips doc)
+          (isOwner(uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['availableCoins', 'lastTipId', 'updatedAt']) &&
+            incoming().totalEarned == existing().totalEarned &&
+            incoming().pendingCoins == existing().pendingCoins &&
+            incoming().availableCoins < existing().availableCoins &&
+            incoming().availableCoins >= 0 &&
+            (existing().availableCoins - incoming().availableCoins) >= 1 &&
+            (existing().availableCoins - incoming().availableCoins) <= 500 &&
+            incoming().lastTipId is string && incoming().lastTipId.size() >= 1 && incoming().lastTipId.size() <= 160 &&
+            (!('lastTipId' in existing()) || incoming().lastTipId != existing().lastTipId) &&
+            !exists(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            existsAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.senderUid == uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.amount == (existing().availableCoins - incoming().availableCoins)) ||
+          // Creator receiving a tip from another verified user (paired atomically with a new coinTips doc)
+          (request.auth.uid != uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['availableCoins', 'totalEarned', 'lastTipId', 'updatedAt']) &&
+            incoming().pendingCoins == existing().pendingCoins &&
+            incoming().availableCoins > existing().availableCoins &&
+            incoming().totalEarned > existing().totalEarned &&
+            (incoming().availableCoins - existing().availableCoins) >= 1 &&
+            (incoming().availableCoins - existing().availableCoins) <= 500 &&
+            (incoming().availableCoins - existing().availableCoins) == (incoming().totalEarned - existing().totalEarned) &&
+            incoming().lastTipId is string && incoming().lastTipId.size() >= 1 && incoming().lastTipId.size() <= 160 &&
+            (!('lastTipId' in existing()) || incoming().lastTipId != existing().lastTipId) &&
+            !exists(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            existsAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.recipientUid == uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.senderUid == request.auth.uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.amount == (incoming().availableCoins - existing().availableCoins)) ||
+          // Owner spending coins on a virtual gift (paired atomically with giftTransactions)
+          (isOwner(uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['availableCoins', 'lastGiftId', 'updatedAt']) &&
+            incoming().totalEarned == existing().totalEarned &&
+            incoming().pendingCoins == existing().pendingCoins &&
+            incoming().availableCoins >= 0 &&
+            incoming().availableCoins < existing().availableCoins &&
+            (existing().availableCoins - incoming().availableCoins) <= 5000 &&
+            incoming().lastGiftId is string &&
+            !exists(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)) &&
+            existsAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)) &&
+            getAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)).data.senderUid == uid &&
+            getAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)).data.coinCost == (existing().availableCoins - incoming().availableCoins)) ||
+          // Recipient receiving creator share from a virtual gift (paired atomically with giftTransactions)
+          (request.auth.uid != uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['availableCoins', 'totalEarned', 'lastGiftId', 'updatedAt']) &&
+            incoming().pendingCoins == existing().pendingCoins &&
+            incoming().availableCoins > existing().availableCoins &&
+            (incoming().availableCoins - existing().availableCoins) == (incoming().totalEarned - existing().totalEarned) &&
+            incoming().lastGiftId is string &&
+            !exists(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)) &&
+            existsAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)) &&
+            getAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)).data.recipientUid == uid &&
+            getAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)).data.senderUid == request.auth.uid &&
+            getAfter(/databases/$(database)/documents/giftTransactions/$(incoming().lastGiftId)).data.creatorShareCoins == (incoming().availableCoins - existing().availableCoins))
         );
+    }
+
+    match /coinTips/{tipId} {
+      allow get: if isValidId(tipId) && isSignedIn() && (
+        isOwner(existing().senderUid) || isOwner(existing().recipientUid) || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.senderUid == request.auth.uid ||
+        resource.data.recipientUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(tipId) && isVerified() &&
+        incoming().keys().hasAll(['id', 'postId', 'senderUid', 'senderUsername', 'senderDisplayName', 'recipientUid', 'recipientUsername', 'amount', 'dayKey', 'createdAt']) &&
+        incoming().keys().hasOnly(['id', 'postId', 'senderUid', 'senderUsername', 'senderDisplayName', 'recipientUid', 'recipientUsername', 'amount', 'message', 'dayKey', 'createdAt']) &&
+        isValidCoinTip(incoming(), tipId) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().recipientUid != request.auth.uid &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/posts/$(incoming().postId)) &&
+        get(/databases/$(database)/documents/posts/$(incoming().postId)).data.authorUid == incoming().recipientUid &&
+        existsAfter(/databases/$(database)/documents/wallets/$(request.auth.uid)) &&
+        getAfter(/databases/$(database)/documents/wallets/$(request.auth.uid)).data.lastTipId == tipId &&
+        existsAfter(/databases/$(database)/documents/wallets/$(incoming().recipientUid)) &&
+        getAfter(/databases/$(database)/documents/wallets/$(incoming().recipientUid)).data.lastTipId == tipId &&
+        existsAfter(/databases/$(database)/documents/coinTransactions/$(tipId + '_sent')) &&
+        existsAfter(/databases/$(database)/documents/coinTransactions/$(tipId + '_recv'));
+      allow update, delete: if false;
+    }
+
+    match /tipperStats/{uid} {
+      allow get: if isValidId(uid) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isValidId(uid) && isVerified() && isOwner(uid) &&
+        incoming().keys().hasAll(['uid', 'username', 'displayName', 'totalCoinsSent', 'tipsCount', 'lastTipId', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'username', 'displayName', 'avatarUrl', 'totalCoinsSent', 'tipsCount', 'lastTipId', 'updatedAt']) &&
+        isValidTipperStat(incoming(), uid) &&
+        incoming().tipsCount == 1 &&
+        incoming().updatedAt == request.time &&
+        !exists(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+        existsAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+        getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.senderUid == uid &&
+        getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.amount == incoming().totalCoinsSent;
+      allow update: if isValidId(uid) && isVerified() && isOwner(uid) &&
+        incoming().keys().hasAll(['uid', 'username', 'displayName', 'totalCoinsSent', 'tipsCount', 'lastTipId', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'username', 'displayName', 'avatarUrl', 'totalCoinsSent', 'tipsCount', 'lastTipId', 'updatedAt']) &&
+        isValidTipperStat(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().tipsCount == existing().tipsCount + 1 &&
+        incoming().totalCoinsSent > existing().totalCoinsSent &&
+        incoming().lastTipId != existing().lastTipId &&
+        incoming().updatedAt == request.time &&
+        !exists(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+        existsAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)) &&
+        getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.senderUid == uid &&
+        getAfter(/databases/$(database)/documents/coinTips/$(incoming().lastTipId)).data.amount == (incoming().totalCoinsSent - existing().totalCoinsSent);
+      allow delete: if false;
     }
 
     match /coinTransactions/{txId} {
@@ -602,9 +877,28 @@ service cloud.firestore {
         isValidCoinTx(incoming(), txId, incoming().uid) &&
         incoming().createdAt == request.time && (
           isAdmin() ||
-          (incoming().uid == request.auth.uid &&
-            incoming().type != 'admin_adjustment' &&
+          (incoming().type == 'tip_sent' &&
+            incoming().uid == request.auth.uid &&
             incoming().status == 'available' &&
+            txId == incoming().referenceId + '_sent' &&
+            incoming().amount < 0 && incoming().amount >= -500 &&
+            !exists(/databases/$(database)/documents/coinTips/$(incoming().referenceId)) &&
+            existsAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)) &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)).data.senderUid == request.auth.uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)).data.amount == -incoming().amount) ||
+          (incoming().type == 'tip_received' &&
+            incoming().status == 'available' &&
+            txId == incoming().referenceId + '_recv' &&
+            incoming().amount > 0 && incoming().amount <= 500 &&
+            !exists(/databases/$(database)/documents/coinTips/$(incoming().referenceId)) &&
+            existsAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)) &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)).data.senderUid == request.auth.uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)).data.recipientUid == incoming().uid &&
+            getAfter(/databases/$(database)/documents/coinTips/$(incoming().referenceId)).data.amount == incoming().amount) ||
+          (incoming().uid == request.auth.uid &&
+            !(incoming().type in ['admin_adjustment', 'tip_sent', 'tip_received']) &&
+            incoming().status == 'available' &&
+            incoming().amount > 0 &&
             incoming().amount <= maxAllowedTxAmount(incoming()))
         );
       // Ledger is strictly append-only
@@ -663,13 +957,19 @@ service cloud.firestore {
       allow create: if isValidId(referredUid) && isVerified() &&
         isOwner(referredUid) &&
         incoming().keys().hasAll(['referrerUid', 'referredUid', 'referredUsername', 'referralCode', 'status', 'rewardCoins', 'createdAt']) &&
-        incoming().keys().hasOnly(['referrerUid', 'referredUid', 'referredUsername', 'referralCode', 'status', 'rewardCoins', 'createdAt']) &&
+        incoming().keys().hasOnly(['referrerUid', 'referredUid', 'referredUsername', 'referralCode', 'status', 'rewardCoins', 'source', 'inviterRewardCoins', 'referredRewardCoins', 'inviterClaimed', 'referredClaimed', 'rewardNotificationSent', 'createdAt']) &&
         incoming().referredUid == request.auth.uid &&
         incoming().referrerUid is string && incoming().referrerUid != request.auth.uid &&
         incoming().referralCode is string && incoming().referralCode.size() >= 6 && incoming().referralCode.size() <= 16 &&
         incoming().referredUsername is string && incoming().referredUsername.size() >= 3 && incoming().referredUsername.size() <= 24 &&
-        incoming().status == 'pending' &&
+        incoming().status in ['pending', 'eligible'] &&
         incoming().rewardCoins is int && incoming().rewardCoins >= 0 && incoming().rewardCoins <= 2000 &&
+        (!('source' in incoming()) || (incoming().source is string && incoming().source.size() <= 64)) &&
+        (!('inviterRewardCoins' in incoming()) || (incoming().inviterRewardCoins is int && incoming().inviterRewardCoins >= 0 && incoming().inviterRewardCoins <= 2000)) &&
+        (!('referredRewardCoins' in incoming()) || (incoming().referredRewardCoins is int && incoming().referredRewardCoins >= 0 && incoming().referredRewardCoins <= 2000)) &&
+        (!('inviterClaimed' in incoming()) || incoming().inviterClaimed == false) &&
+        (!('referredClaimed' in incoming()) || incoming().referredClaimed == false) &&
+        (!('rewardNotificationSent' in incoming()) || incoming().rewardNotificationSent is bool) &&
         exists(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)) &&
         get(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)).data.uid == incoming().referrerUid &&
         incoming().createdAt == request.time;
@@ -677,7 +977,29 @@ service cloud.firestore {
         isAdmin() ||
         (isVerified() && isOwner(existing().referredUid) &&
           incoming().diff(existing()).affectedKeys().hasOnly(['referredUsername']) &&
-          incoming().referredUsername == get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.username)
+          incoming().referredUsername == get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.username) ||
+        // Inviter claiming their own eligible referral reward once (paired atomically with ref_inviter_{referredUid} ledger entry)
+        (isVerified() && isOwner(existing().referrerUid) &&
+          existing().status in ['eligible', 'rewarded'] &&
+          (!('inviterClaimed' in existing()) || existing().inviterClaimed == false) &&
+          incoming().inviterClaimed == true &&
+          incoming().inviterClaimedAt == request.time &&
+          incoming().status in ['eligible', 'rewarded'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['inviterClaimed', 'inviterClaimedAt', 'status']) &&
+          !exists(/databases/$(database)/documents/coinTransactions/$('ref_inviter_' + referredUid)) &&
+          existsAfter(/databases/$(database)/documents/coinTransactions/$('ref_inviter_' + referredUid)) &&
+          getAfter(/databases/$(database)/documents/coinTransactions/$('ref_inviter_' + referredUid)).data.uid == request.auth.uid) ||
+        // Referred new user claiming their own welcome referral reward once (paired atomically with ref_welcome_{referredUid} ledger entry)
+        (isVerified() && isOwner(existing().referredUid) &&
+          existing().status in ['eligible', 'rewarded'] &&
+          (!('referredClaimed' in existing()) || existing().referredClaimed == false) &&
+          incoming().referredClaimed == true &&
+          incoming().referredClaimedAt == request.time &&
+          incoming().status in ['eligible', 'rewarded'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['referredClaimed', 'referredClaimedAt', 'status']) &&
+          !exists(/databases/$(database)/documents/coinTransactions/$('ref_welcome_' + referredUid)) &&
+          existsAfter(/databases/$(database)/documents/coinTransactions/$('ref_welcome_' + referredUid)) &&
+          getAfter(/databases/$(database)/documents/coinTransactions/$('ref_welcome_' + referredUid)).data.uid == request.auth.uid)
       );
     }
 
@@ -692,7 +1014,7 @@ service cloud.firestore {
         incoming().keys().hasOnly(['id', 'reporterUid', 'targetType', 'targetId', 'reason', 'details', 'status', 'createdAt']) &&
         incoming().id == reportId &&
         incoming().reporterUid == request.auth.uid &&
-        incoming().targetType in ['post', 'user', 'comment'] &&
+        incoming().targetType in ['post', 'user', 'comment', 'community', 'live', 'message', 'poll', 'story'] &&
         incoming().targetId is string && incoming().targetId.size() >= 1 && incoming().targetId.size() <= 128 &&
         incoming().reason is string && incoming().reason.size() >= 2 && incoming().reason.size() <= 80 &&
         incoming().details is string && incoming().details.size() <= 400 &&
@@ -710,7 +1032,7 @@ service cloud.firestore {
         incoming().id == notifId &&
         incoming().actorUid == request.auth.uid &&
         incoming().recipientUid is string && incoming().recipientUid.size() >= 1 && incoming().recipientUid.size() <= 128 &&
-        incoming().type in ['like', 'comment', 'follow', 'reward', 'moderation', 'referral'] &&
+        incoming().type in ['like', 'reaction', 'comment', 'reply', 'follow', 'follow_request', 'reward', 'moderation', 'referral', 'message', 'story', 'tip', 'tier_upgrade', 'achievement', 'badge', 'collab', 'poll', 'gift', 'community', 'live', 'repost', 'streak', 'call'] &&
         incoming().message is string && incoming().message.size() >= 1 && incoming().message.size() <= 220 &&
         incoming().isRead == false &&
         incoming().createdAt == request.time;
@@ -732,9 +1054,46 @@ service cloud.firestore {
       allow delete: if isValidId(blockId) && isOwner(existing().blockerUid);
     }
 
+    match /mutes/{muteId} {
+      allow get: if isValidId(muteId) && isSignedIn() && (
+        (resource == null && muteId.split('_').size() >= 2 && muteId.split('_')[0] == request.auth.uid) ||
+        (resource != null && isOwner(existing().muterUid))
+      );
+      allow list: if isSignedIn() && resource.data.muterUid == request.auth.uid;
+      allow create: if isValidId(muteId) && isVerified() &&
+        incoming().keys().hasAll(['muterUid', 'mutedUid', 'createdAt']) &&
+        incoming().keys().hasOnly(['muterUid', 'mutedUid', 'createdAt']) &&
+        incoming().muterUid == request.auth.uid &&
+        incoming().mutedUid is string && incoming().mutedUid != request.auth.uid &&
+        muteId == incoming().muterUid + '_' + incoming().mutedUid &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(muteId) && isOwner(existing().muterUid);
+    }
+
     // -------------------------------------------------------------------------
-    // Private Saved Posts / Bookmarks (strictly owner only)
+    // Private Saved Collections & Saved Posts / Bookmarks (strictly owner only)
     // -------------------------------------------------------------------------
+    match /savedCollections/{colId} {
+      allow get: if isValidId(colId) && isSignedIn() && isOwner(existing().uid);
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isValidId(colId) && isVerified() &&
+        incoming().keys().hasAll(['id', 'uid', 'name', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'uid', 'name', 'createdAt', 'updatedAt']) &&
+        incoming().id == colId &&
+        incoming().uid == request.auth.uid &&
+        incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 50 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(colId) && isVerified() && isOwner(existing().uid) &&
+        incoming().id == existing().id &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt']) &&
+        incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 50 &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(colId) && isSignedIn() && isOwner(existing().uid);
+    }
+
     match /savedPosts/{saveId} {
       allow get: if isValidId(saveId) && isSignedIn() && (
         (resource == null && saveId.split('_').size() >= 2 && saveId.split('_')[0] == request.auth.uid) ||
@@ -743,12 +1102,19 @@ service cloud.firestore {
       allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
       allow create: if isValidId(saveId) && isVerified() &&
         incoming().keys().hasAll(['uid', 'postId', 'createdAt']) &&
-        incoming().keys().hasOnly(['uid', 'postId', 'createdAt']) &&
+        incoming().keys().hasOnly(['uid', 'postId', 'collectionId', 'createdAt']) &&
         incoming().uid == request.auth.uid &&
         incoming().postId is string && incoming().postId.size() >= 1 && incoming().postId.size() <= 128 &&
+        (!('collectionId' in incoming()) || (incoming().collectionId is string && incoming().collectionId.size() <= 128)) &&
         saveId == incoming().uid + '_' + incoming().postId &&
         exists(/databases/$(database)/documents/posts/$(incoming().postId)) &&
         incoming().createdAt == request.time;
+      allow update: if isValidId(saveId) && isVerified() && isOwner(existing().uid) &&
+        incoming().uid == existing().uid &&
+        incoming().postId == existing().postId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['collectionId']) &&
+        (!('collectionId' in incoming()) || (incoming().collectionId is string && incoming().collectionId.size() <= 128));
       allow delete: if isValidId(saveId) && isSignedIn() && isOwner(existing().uid);
     }
 
@@ -772,20 +1138,23 @@ service cloud.firestore {
       allow list: if resource.data.expiresAt is timestamp;
       allow create: if isValidId(storyId) && isVerified() &&
         incoming().keys().hasAll(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'mediaType', 'mediaUrl', 'caption', 'createdAt', 'expiresAt']) &&
-        incoming().keys().hasOnly(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'mediaType', 'mediaUrl', 'caption', 'createdAt', 'expiresAt']) &&
+        incoming().keys().hasOnly(['id', 'authorUid', 'authorUsername', 'authorDisplayName', 'authorAvatarUrl', 'mediaType', 'mediaUrl', 'caption', 'audience', 'textBg', 'pollId', 'createdAt', 'expiresAt']) &&
         incoming().id == storyId &&
         incoming().authorUid == request.auth.uid &&
         incoming().authorUsername is string && incoming().authorUsername.size() >= 3 && incoming().authorUsername.size() <= 24 &&
         incoming().authorDisplayName is string && incoming().authorDisplayName.size() >= 1 && incoming().authorDisplayName.size() <= 60 &&
         (!('authorAvatarUrl' in incoming()) || isValidUrlOrEmpty(incoming().authorAvatarUrl)) &&
-        incoming().mediaType in ['image', 'video'] &&
-        isValidMediaUrl(incoming().mediaUrl) &&
-        incoming().caption is string && incoming().caption.size() <= 140 &&
+        incoming().mediaType in ['image', 'video', 'text'] &&
+        ((incoming().mediaType == 'text' && incoming().mediaUrl == '') || isValidMediaUrl(incoming().mediaUrl)) &&
+        (!('audience' in incoming()) || incoming().audience in ['public', 'followers', 'close_friends']) &&
+        (!('textBg' in incoming()) || (incoming().textBg is string && incoming().textBg.size() <= 80)) &&
+        (!('pollId' in incoming()) || (incoming().pollId is string && incoming().pollId.size() <= 128)) &&
+        incoming().caption is string && incoming().caption.size() <= 240 &&
         incoming().createdAt == request.time &&
         incoming().expiresAt is timestamp && incoming().expiresAt > request.time;
       allow update: if isValidId(storyId) && isVerified() &&
         isOwner(existing().authorUid) &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername']) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['authorUsername', 'authorDisplayName', 'authorAvatarUrl']) &&
         incoming().authorUsername == get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.username;
       allow delete: if isValidId(storyId) && isSignedIn() && (isOwner(existing().authorUid) || isAdmin());
     }
@@ -842,12 +1211,14 @@ service cloud.firestore {
       allow list: if isSignedIn() && request.auth.uid in resource.data.participantUids;
       allow create: if isValidId(convId) && isVerified() &&
         incoming().keys().hasAll(['id', 'participantUids', 'lastMessageText', 'lastMessageSenderUid', 'lastMessageAt', 'unreadForUidA', 'unreadForUidB', 'createdAt', 'updatedAt']) &&
-        incoming().keys().hasOnly(['id', 'participantUids', 'lastMessageText', 'lastMessageSenderUid', 'lastMessageAt', 'unreadForUidA', 'unreadForUidB', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'participantUids', 'lastMessageText', 'lastMessageSenderUid', 'lastMessageAt', 'unreadForUidA', 'unreadForUidB', 'requestStatus', 'requestInitiatorUid', 'requestRecipientUid', 'acceptedAt', 'createdAt', 'updatedAt']) &&
         isValidConversation(incoming(), convId) &&
         request.auth.uid in incoming().participantUids &&
+        !isBlockedBetween(incoming().participantUids[0], incoming().participantUids[1]) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         incoming().lastMessageAt == request.time &&
+        (!('requestInitiatorUid' in incoming()) || incoming().requestInitiatorUid == request.auth.uid) &&
         (incoming().lastMessageSenderUid == '' || incoming().lastMessageSenderUid == request.auth.uid);
       allow update: if isValidId(convId) && isVerified() &&
         isValidConversation(incoming(), convId) &&
@@ -856,17 +1227,48 @@ service cloud.firestore {
         incoming().participantUids == existing().participantUids &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time && (
-          (incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageSenderUid', 'lastMessageAt', 'unreadForUidA', 'unreadForUidB', 'updatedAt']) &&
+          // Sending a new message (enforces no block between participants)
+          (!isBlockedBetween(existing().participantUids[0], existing().participantUids[1]) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageSenderUid', 'lastMessageAt', 'unreadForUidA', 'unreadForUidB', 'requestStatus', 'requestInitiatorUid', 'requestRecipientUid', 'updatedAt']) &&
             incoming().lastMessageSenderUid == request.auth.uid &&
-            incoming().lastMessageAt == request.time) ||
+            incoming().lastMessageAt == request.time &&
+            (!('requestStatus' in existing()) || existing().requestStatus == 'accepted' || incoming().requestStatus == existing().requestStatus || (existing().requestRecipientUid == request.auth.uid))) ||
+          // Clearing unread counter for self
           (request.auth.uid == existing().participantUids[0] &&
             incoming().diff(existing()).affectedKeys().hasOnly(['unreadForUidA', 'updatedAt']) &&
             incoming().unreadForUidA == 0) ||
           (request.auth.uid == existing().participantUids[1] &&
             incoming().diff(existing()).affectedKeys().hasOnly(['unreadForUidB', 'updatedAt']) &&
-            incoming().unreadForUidB == 0)
+            incoming().unreadForUidB == 0) ||
+          // Recipient accepting, declining, or ignoring a message request
+          (existing().requestRecipientUid == request.auth.uid &&
+            existing().requestStatus == 'pending' &&
+            incoming().requestStatus in ['accepted', 'declined', 'ignored'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['requestStatus', 'acceptedAt', 'unreadForUidA', 'unreadForUidB', 'updatedAt'])) ||
+          // Initiator/either participant re-opening only if declined/ignored is not allowed without recipient accept
+          (request.auth.uid == existing().requestRecipientUid &&
+            incoming().requestStatus == 'accepted' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['requestStatus', 'acceptedAt', 'updatedAt']))
         );
       allow delete: if false;
+
+      match /typing/{uid} {
+        allow get, list: if isValidId(convId) && isValidId(uid) && isSignedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids &&
+          !isBlockedBetween(
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids[0],
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids[1]
+          );
+        allow create, update: if isValidId(convId) && isValidId(uid) && isVerified() && isOwner(uid) &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids &&
+          !isBlockedBetween(
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids[0],
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids[1]
+          ) &&
+          incoming().isTyping is bool &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(convId) && isValidId(uid) && isOwner(uid);
+      }
 
       match /messages/{msgId} {
         allow get: if isValidId(convId) && isValidId(msgId) && isSignedIn() &&
@@ -875,11 +1277,12 @@ service cloud.firestore {
           request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids;
         allow create: if isValidId(convId) && isValidId(msgId) && isVerified() &&
           incoming().keys().hasAll(['id', 'conversationId', 'senderUid', 'recipientUid', 'body', 'status', 'createdAt']) &&
-          incoming().keys().hasOnly(['id', 'conversationId', 'senderUid', 'recipientUid', 'body', 'status', 'createdAt']) &&
+          incoming().keys().hasOnly(['id', 'conversationId', 'senderUid', 'recipientUid', 'body', 'status', 'edited', 'deletedForAll', 'deletedForUids', 'reactions', 'audioUrl', 'audioDurationSec', 'attachmentUrl', 'attachmentName', 'attachmentType', 'attachmentSize', 'attachmentMime', 'attachmentKey', 'thumbnailUrl', 'videoDurationSec', 'uploadStatus', 'groupId', 'forwardedFromUid', 'replyToId', 'replyToText', 'pinned', 'expiresAt', 'createdAt', 'updatedAt']) &&
           isValidDirectMessage(incoming(), msgId, convId) &&
           incoming().senderUid == request.auth.uid &&
           incoming().status == 'sent' &&
           incoming().createdAt == request.time &&
+          !isBlockedBetween(incoming().senderUid, incoming().recipientUid) &&
           exists(/databases/$(database)/documents/conversations/$(convId)) &&
           incoming().senderUid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids &&
           incoming().recipientUid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids;
@@ -889,14 +1292,469 @@ service cloud.firestore {
           incoming().conversationId == existing().conversationId &&
           incoming().senderUid == existing().senderUid &&
           incoming().recipientUid == existing().recipientUid &&
-          incoming().body == existing().body &&
           incoming().createdAt == existing().createdAt &&
-          existing().recipientUid == request.auth.uid &&
-          existing().status == 'sent' &&
-          incoming().status == 'read' &&
-          incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantUids && (
+            // Recipient marks message as read (never allowed before request acceptance)
+            (existing().recipientUid == request.auth.uid &&
+              (!('requestStatus' in get(/databases/$(database)/documents/conversations/$(convId)).data) ||
+               get(/databases/$(database)/documents/conversations/$(convId)).data.requestStatus == 'accepted') &&
+              incoming().body == existing().body &&
+              existing().status == 'sent' &&
+              incoming().status == 'read' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status'])) ||
+            // Sender edits own message or deletes for everyone
+            (existing().senderUid == request.auth.uid &&
+              incoming().status == existing().status &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['body', 'edited', 'updatedAt'])) ||
+            (existing().senderUid == request.auth.uid &&
+              incoming().status == existing().status &&
+              incoming().deletedForAll == true &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['body', 'deletedForAll', 'updatedAt'])) ||
+            // Either participant deletes for self, updates reactions, or toggles pin
+            (incoming().body == existing().body &&
+              incoming().status == existing().status &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['deletedForUids'])) ||
+            (incoming().body == existing().body &&
+              incoming().status == existing().status &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['reactions'])) ||
+            (incoming().body == existing().body &&
+              incoming().status == existing().status &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['pinned']))
+          );
         allow delete: if false;
       }
+    }
+
+    // -------------------------------------------------------------------------
+    // App Config (Tiers, Leaderboard & Badge Settings — Admin write, signed-in read)
+    // -------------------------------------------------------------------------
+    match /appConfig/{configId} {
+      allow get, list: if isValidId(configId) && isSignedIn();
+      allow create, update: if isValidId(configId) && isAdmin() &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Tier Upgrades (deterministic ID = uid_newTier, once per tier per user)
+    // -------------------------------------------------------------------------
+    match /tierUpgrades/{upgradeId} {
+      allow get: if isValidId(upgradeId) && isSignedIn() && (
+        (resource == null && upgradeId.matches('^' + request.auth.uid + '_.+$')) ||
+        (resource != null && (isOwner(existing().uid) || isAdmin()))
+      );
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isValidId(upgradeId) && isVerified() &&
+        incoming().keys().hasAll(['id', 'uid', 'previousTier', 'newTier', 'bonusCoins', 'seen', 'upgradedAt']) &&
+        incoming().keys().hasOnly(['id', 'uid', 'previousTier', 'newTier', 'bonusCoins', 'seen', 'upgradedAt']) &&
+        incoming().id == upgradeId &&
+        incoming().uid == request.auth.uid &&
+        incoming().previousTier in ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'elite', 'legend'] &&
+        incoming().newTier in ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'elite', 'legend'] &&
+        incoming().previousTier != incoming().newTier &&
+        upgradeId == incoming().uid + '_' + incoming().newTier &&
+        incoming().bonusCoins is int && incoming().bonusCoins >= 0 && incoming().bonusCoins <= 1500 &&
+        incoming().seen == false &&
+        incoming().upgradedAt == request.time;
+      allow update: if isValidId(upgradeId) && isVerified() &&
+        isOwner(existing().uid) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['seen']) &&
+        incoming().seen == true;
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Special Recognition Badges (Admin grant/revoke ONLY — no self-assign!)
+    // -------------------------------------------------------------------------
+    match /userBadges/{badgeId} {
+      allow get: if isValidId(badgeId);
+      allow list: if isSignedIn();
+      allow create: if isValidId(badgeId) && isAdmin() &&
+        incoming().keys().hasAll(['id', 'uid', 'badgeId', 'grantedByUid', 'grantedAt']) &&
+        incoming().keys().hasOnly(['id', 'uid', 'badgeId', 'grantedByUid', 'grantedAt']) &&
+        incoming().id == badgeId &&
+        incoming().uid is string && incoming().uid.size() >= 1 && incoming().uid.size() <= 128 &&
+        incoming().badgeId is string && incoming().badgeId.size() >= 1 && incoming().badgeId.size() <= 64 &&
+        badgeId == incoming().uid + '_' + incoming().badgeId &&
+        incoming().grantedByUid == request.auth.uid &&
+        incoming().grantedAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(badgeId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // User Achievements (deterministic ID = uid_achievementId, once per user)
+    // -------------------------------------------------------------------------
+    match /userAchievements/{achId} {
+      allow get: if isValidId(achId) && isSignedIn() && (
+        (resource == null && achId.matches('^' + request.auth.uid + '_.+$')) ||
+        (resource != null && (isOwner(existing().uid) || isAdmin()))
+      );
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isValidId(achId) && isVerified() &&
+        incoming().keys().hasAll(['id', 'uid', 'achievementId', 'rewardCoins', 'claimedAt']) &&
+        incoming().keys().hasOnly(['id', 'uid', 'achievementId', 'rewardCoins', 'claimedAt']) &&
+        incoming().id == achId &&
+        incoming().uid == request.auth.uid &&
+        incoming().achievementId is string && incoming().achievementId.size() >= 1 && incoming().achievementId.size() <= 64 &&
+        achId == incoming().uid + '_' + incoming().achievementId &&
+        incoming().rewardCoins is int && incoming().rewardCoins >= 0 && incoming().rewardCoins <= 1000 &&
+        incoming().claimedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Expansion Collections: Polls, Collabs, Reposts, Close Friends, Settings
+    // -------------------------------------------------------------------------
+    match /users/{uid}/closeFriends/{friendUid} {
+      allow get, list: if isValidId(uid) && isOwner(uid);
+      allow create, update: if isValidId(uid) && isValidId(friendUid) && isVerified() && isOwner(uid) && friendUid != uid;
+      allow delete: if isValidId(uid) && isValidId(friendUid) && isOwner(uid);
+    }
+
+    match /users/{uid}/privateSettings/{docId} {
+      allow get, list: if isValidId(uid) && isOwner(uid);
+      allow create, update: if isValidId(uid) && isValidId(docId) && isVerified() && isOwner(uid);
+      allow delete: if isValidId(uid) && isOwner(uid);
+    }
+
+    match /users/{uid}/chatSettings/{convId} {
+      allow get, list: if isValidId(uid) && isOwner(uid);
+      allow create, update: if isValidId(uid) && isValidId(convId) && isVerified() && isOwner(uid) &&
+        incoming().uid == uid &&
+        incoming().conversationId == convId &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(uid) && isValidId(convId) && isOwner(uid);
+    }
+
+    match /presence/{uid} {
+      allow get, list: if isValidId(uid) && isSignedIn();
+      allow create, update: if isValidId(uid) && isVerified() && isOwner(uid) &&
+        incoming().uid == uid &&
+        incoming().online is bool &&
+        incoming().showOnlineStatus is bool &&
+        incoming().lastActiveAt == request.time;
+      allow delete: if isValidId(uid) && isOwner(uid);
+    }
+
+    match /polls/{pollId} {
+      allow get, list: if isValidId(pollId);
+      allow create: if isValidId(pollId) && isVerified() &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().question is string && incoming().question.size() >= 2 && incoming().question.size() <= 200 &&
+        incoming().options is list && incoming().options.size() >= 2 && incoming().options.size() <= 6 &&
+        incoming().allowMultiple is bool &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(pollId) && isVerified() && (
+        isOwner(existing().authorUid) ||
+        isAdmin() ||
+        incoming().diff(existing()).affectedKeys().hasOnly(['optionCounts', 'totalVotes', 'updatedAt'])
+      );
+      allow delete: if isValidId(pollId) && (isOwner(existing().authorUid) || isAdmin());
+
+      match /votes/{uid} {
+        allow get: if isValidId(pollId) && isValidId(uid) && isSignedIn() && (isOwner(uid) || isOwner(get(/databases/$(database)/documents/polls/$(pollId)).data.authorUid));
+        allow list: if isSignedIn() && isOwner(get(/databases/$(database)/documents/polls/$(pollId)).data.authorUid);
+        allow create: if isValidId(pollId) && isValidId(uid) && isVerified() && isOwner(uid) &&
+          incoming().uid == request.auth.uid &&
+          incoming().selectedIndices is list && incoming().selectedIndices.size() >= 1 && incoming().selectedIndices.size() <= 6 &&
+          incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /collabInvites/{inviteId} {
+      allow get: if isValidId(inviteId) && isSignedIn() && (
+        isOwner(existing().inviterUid) || isOwner(existing().inviteeUid) || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.inviterUid == request.auth.uid ||
+        resource.data.inviteeUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(inviteId) && isVerified() &&
+        incoming().inviterUid == request.auth.uid &&
+        incoming().inviteeUid != request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(inviteId) && isVerified() && (
+        isAdmin() ||
+        (isOwner(existing().inviteeUid) &&
+          existing().status == 'pending' &&
+          incoming().status in ['accepted', 'declined'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'respondedAt']))
+      );
+      allow delete: if isValidId(inviteId) && (isOwner(existing().inviterUid) || isAdmin());
+    }
+
+    match /reposts/{repostId} {
+      allow get, list: if isValidId(repostId);
+      allow create: if isValidId(repostId) && isVerified() &&
+        incoming().uid == request.auth.uid &&
+        repostId == incoming().uid + '_' + incoming().originalPostId &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(repostId) && (isOwner(existing().uid) || isAdmin());
+    }
+
+    match /drafts/{draftId} {
+      allow get: if isValidId(draftId) && isSignedIn() && isOwner(existing().ownerUid);
+      allow list: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isValidId(draftId) && isVerified() &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(draftId) && isVerified() && isOwner(existing().ownerUid) && incoming().ownerUid == existing().ownerUid;
+      allow delete: if isValidId(draftId) && isOwner(existing().ownerUid);
+    }
+
+    match /scheduledPosts/{schedId} {
+      allow get: if isValidId(schedId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(schedId) && isVerified() &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'scheduled' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(schedId) && isVerified() && (isOwner(existing().ownerUid) || isAdmin());
+      allow delete: if isValidId(schedId) && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /virtualGifts/{giftId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isValidId(giftId) && isAdmin();
+    }
+
+    match /giftTransactions/{txId} {
+      allow get: if isValidId(txId) && isSignedIn() && (isOwner(existing().senderUid) || isOwner(existing().recipientUid) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.senderUid == request.auth.uid || resource.data.recipientUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(txId) && isVerified() &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().recipientUid != request.auth.uid &&
+        incoming().coinCost is int && incoming().coinCost >= 1 && incoming().coinCost <= 5000 &&
+        incoming().creatorShareCoins is int && incoming().creatorShareCoins >= 1 && incoming().creatorShareCoins <= incoming().coinCost &&
+        existsAfter(/databases/$(database)/documents/wallets/$(request.auth.uid)) &&
+        getAfter(/databases/$(database)/documents/wallets/$(request.auth.uid)).data.lastGiftId == txId &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /withdrawalRequests/{reqId} {
+      allow get: if isValidId(reqId) && isSignedIn() && (isOwner(existing().uid) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isValidId(reqId) && isVerified() &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'pending_review' &&
+        incoming().coins is int && incoming().coins >= 100 &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(reqId) && isAdmin();
+      allow delete: if false;
+    }
+
+    match /communities/{communityId} {
+      allow get: if isValidId(communityId);
+      allow list: if isSignedIn() || resource.data.privacy == 'public';
+      allow create: if isValidId(communityId) && isVerified() &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().name is string && incoming().name.size() >= 2 && incoming().name.size() <= 80 &&
+        incoming().privacy in ['public', 'private'] &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(communityId) && isVerified() && (
+        isOwner(existing().ownerUid) ||
+        isAdmin() ||
+        incoming().diff(existing()).affectedKeys().hasOnly(['membersCount', 'postsCount', 'updatedAt'])
+      );
+      allow delete: if isValidId(communityId) && (isOwner(existing().ownerUid) || isAdmin());
+
+      match /members/{uid} {
+        allow get, list: if isValidId(communityId) && isSignedIn();
+        allow create: if isValidId(communityId) && isValidId(uid) && isVerified() && (
+          (isOwner(uid) && get(/databases/$(database)/documents/communities/$(communityId)).data.privacy == 'public' && incoming().role == 'member') ||
+          (isOwner(uid) && get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid == uid && incoming().role == 'admin') ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+        allow update: if isValidId(communityId) && isValidId(uid) && (
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+        allow delete: if isValidId(communityId) && isValidId(uid) && (
+          isOwner(uid) ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+      }
+
+      match /requests/{uid} {
+        allow get: if isValidId(communityId) && isValidId(uid) && isSignedIn() && (
+          isOwner(uid) ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+        allow list: if isSignedIn() && (
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+        allow create: if isValidId(communityId) && isValidId(uid) && isVerified() && isOwner(uid) && incoming().status == 'pending';
+        allow update, delete: if isValidId(communityId) && isValidId(uid) && (
+          isOwner(uid) ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+      }
+
+      match /posts/{postId} {
+        allow get, list: if isValidId(communityId) && (
+          get(/databases/$(database)/documents/communities/$(communityId)).data.privacy == 'public' ||
+          (isSignedIn() && (
+            exists(/databases/$(database)/documents/communities/$(communityId)/members/$(request.auth.uid)) ||
+            isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+            isAdmin()
+          ))
+        );
+        allow create: if isValidId(communityId) && isValidId(postId) && isVerified() &&
+          incoming().authorUid == request.auth.uid &&
+          exists(/databases/$(database)/documents/communities/$(communityId)/members/$(request.auth.uid)) &&
+          incoming().createdAt == request.time;
+        allow update: if isValidId(communityId) && isValidId(postId) && isVerified() && (
+          isOwner(existing().authorUid) ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'likedBy', 'comments'])
+        );
+        allow delete: if isValidId(communityId) && isValidId(postId) && (
+          isOwner(existing().authorUid) ||
+          isOwner(get(/databases/$(database)/documents/communities/$(communityId)).data.ownerUid) ||
+          isAdmin()
+        );
+      }
+    }
+
+    match /liveSessions/{sessionId} {
+      allow get, list: if isValidId(sessionId);
+      allow create: if isValidId(sessionId) && isVerified() &&
+        incoming().hostUid == request.auth.uid &&
+        incoming().status in ['scheduled', 'setup_required', 'live', 'ended'] &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(sessionId) && isVerified() && (
+        isOwner(existing().hostUid) ||
+        isModerator() ||
+        incoming().diff(existing()).affectedKeys().hasOnly(['viewerCount', 'reactionsCount'])
+      );
+      allow delete: if isValidId(sessionId) && (isOwner(existing().hostUid) || isAdmin());
+
+      match /comments/{commentId} {
+        allow get, list: if isValidId(sessionId);
+        allow create: if isValidId(sessionId) && isValidId(commentId) && isVerified() &&
+          incoming().authorUid == request.auth.uid &&
+          incoming().body is string && incoming().body.size() >= 1 && incoming().body.size() <= 240 &&
+          incoming().createdAt == request.time;
+        allow delete: if isValidId(sessionId) && isValidId(commentId) && (
+          isOwner(existing().authorUid) ||
+          isOwner(get(/databases/$(database)/documents/liveSessions/$(sessionId)).data.hostUid) ||
+          isModerator()
+        );
+      }
+    }
+
+    match /callSignals/{callId} {
+      allow get: if isValidId(callId) && isSignedIn() && (
+        isOwner(existing().callerUid) || isOwner(existing().calleeUid)
+      );
+      allow list: if isSignedIn() && (
+        resource.data.callerUid == request.auth.uid ||
+        resource.data.calleeUid == request.auth.uid
+      );
+      allow create: if isValidId(callId) && isVerified() &&
+        incoming().keys().hasAll(['id', 'conversationId', 'callerUid', 'calleeUid', 'callType', 'status', 'roomName', 'createdAt']) &&
+        incoming().keys().hasOnly(['id', 'conversationId', 'callerUid', 'callerName', 'callerUsername', 'callerAvatarUrl', 'calleeUid', 'calleeName', 'calleeUsername', 'calleeAvatarUrl', 'callType', 'status', 'roomName', 'startedAt', 'connectedAt', 'endedAt', 'durationSec', 'endReason', 'createdAt', 'updatedAt']) &&
+        incoming().id == callId &&
+        incoming().callerUid == request.auth.uid &&
+        incoming().calleeUid is string && incoming().calleeUid.size() >= 1 && incoming().calleeUid.size() <= 128 &&
+        incoming().calleeUid != request.auth.uid &&
+        incoming().callType in ['voice', 'video'] &&
+        incoming().status in ['ringing', 'unavailable'] &&
+        incoming().roomName is string && incoming().roomName.size() >= 1 && incoming().roomName.size() <= 160 &&
+        incoming().conversationId is string && incoming().conversationId.size() >= 3 && incoming().conversationId.size() <= 260 &&
+        !isBlockedBetween(incoming().callerUid, incoming().calleeUid) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(callId) && isVerified() && (
+        isOwner(existing().callerUid) || isOwner(existing().calleeUid)
+      ) &&
+        incoming().id == existing().id &&
+        incoming().conversationId == existing().conversationId &&
+        incoming().callerUid == existing().callerUid &&
+        incoming().calleeUid == existing().calleeUid &&
+        incoming().callType == existing().callType &&
+        incoming().roomName == existing().roomName &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().status in ['ringing', 'connecting', 'connected', 'reconnecting', 'ended', 'declined', 'missed', 'busy', 'unavailable'] &&
+        (!('durationSec' in incoming()) || (incoming().durationSec is number && incoming().durationSec >= 0 && incoming().durationSec <= 86400)) &&
+        (!('endReason' in incoming()) || (incoming().endReason is string && incoming().endReason.size() <= 140)) &&
+        !isBlockedBetween(existing().callerUid, existing().calleeUid);
+      allow delete: if isValidId(callId) && (
+        isOwner(existing().callerUid) || isOwner(existing().calleeUid)
+      );
+    }
+
+    match /groupChats/{groupId} {
+      allow get: if isValidId(groupId) && isSignedIn() && request.auth.uid in existing().memberUids;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+      allow create: if isValidId(groupId) && isVerified() &&
+        incoming().ownerUid == request.auth.uid &&
+        request.auth.uid in incoming().memberUids &&
+        incoming().memberUids.size() >= 2 && incoming().memberUids.size() <= 30 &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(groupId) && isVerified() && request.auth.uid in existing().memberUids;
+      allow delete: if isValidId(groupId) && (isOwner(existing().ownerUid) || isAdmin());
+
+      match /messages/{msgId} {
+        allow get, list: if isValidId(groupId) && isSignedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/groupChats/$(groupId)).data.memberUids;
+        allow create: if isValidId(groupId) && isValidId(msgId) && isVerified() &&
+          incoming().senderUid == request.auth.uid &&
+          request.auth.uid in get(/databases/$(database)/documents/groupChats/$(groupId)).data.memberUids &&
+          incoming().createdAt == request.time;
+        allow update: if isValidId(groupId) && isValidId(msgId) && isVerified() &&
+          request.auth.uid in get(/databases/$(database)/documents/groupChats/$(groupId)).data.memberUids;
+        allow delete: if isValidId(groupId) && isValidId(msgId) && isOwner(existing().senderUid);
+      }
+    }
+
+    match /followRequests/{reqId} {
+      allow get: if isValidId(reqId) && isSignedIn() && (
+        isOwner(existing().requesterUid) || isOwner(existing().targetUid)
+      );
+      allow list: if isSignedIn() && (
+        resource.data.requesterUid == request.auth.uid ||
+        resource.data.targetUid == request.auth.uid
+      );
+      allow create: if isValidId(reqId) && isVerified() &&
+        incoming().requesterUid == request.auth.uid &&
+        incoming().targetUid != request.auth.uid &&
+        reqId == incoming().requesterUid + '_' + incoming().targetUid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(reqId) && isVerified() && isOwner(existing().targetUid);
+      allow delete: if isValidId(reqId) && (isOwner(existing().requesterUid) || isOwner(existing().targetUid));
+    }
+
+    match /dailyStreaks/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isVerified() && isOwner(uid) &&
+        incoming().uid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /creatorEvents/{eventId} {
+      allow get: if isValidId(eventId) && isSignedIn() && (isOwner(existing().creatorUid) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.creatorUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(eventId) && isSignedIn() &&
+        incoming().creatorUid is string &&
+        incoming().eventType in ['profile_view', 'post_view', 'reel_view', 'share', 'gift', 'follow'] &&
+        incoming().dayKey is string && incoming().dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
     }
   }
 }

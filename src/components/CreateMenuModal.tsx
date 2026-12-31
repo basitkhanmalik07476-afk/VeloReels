@@ -78,7 +78,7 @@ export function CreateMenuModal({ open, onClose, onSelect }: CreateMenuModalProp
       aria-label="Create content"
     >
       <div
-        className="animate-view-in w-full overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white text-[#17251F] shadow-2xl sm:max-w-md sm:rounded-2xl"
+        className="animate-sheet-up vr-shadow-modal w-full overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-md sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">

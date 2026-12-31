@@ -8,6 +8,8 @@ export type ProfileImageKind = 'avatar' | 'cover';
 export interface UploadedImageResult {
   mediaUrl: string;
   filename: string;
+  key?: string;
+  storage?: 'r2' | 'local';
   mimeType: string;
   size: number;
   duplicate: boolean;
@@ -36,7 +38,8 @@ async function getIdToken(): Promise<string> {
 
 /**
  * Validates upload metadata through the backend pre-upload contract, then uploads
- * the cropped image binary with real XMLHttpRequest progress reporting.
+ * the cropped image binary to Cloudflare R2 (or backend media gateway) with real
+ * XMLHttpRequest progress reporting.
  */
 export async function uploadProfileImage(
   blob: Blob,
@@ -55,7 +58,7 @@ export async function uploadProfileImage(
   onProgress?.(5);
   const token = await getIdToken();
 
-  // 1. Pre-upload validation (mirrors R2 signed upload URL contract)
+  // 1. Pre-upload validation
   const metaRes = await fetch('/api/videos/upload-url', {
     method: 'POST',
     headers: {
@@ -81,7 +84,7 @@ export async function uploadProfileImage(
 
   onProgress?.(18);
 
-  // 2. Append mediaType BEFORE file so storage filename prefix applies cleanly
+  // 2. Append mediaType BEFORE file so storage key prefix applies cleanly
   const ext = mimeType === 'image/webp' ? 'webp' : mimeType === 'image/png' ? 'png' : 'jpg';
   const formData = new FormData();
   formData.append('mediaType', kind);
@@ -107,6 +110,8 @@ export async function uploadProfileImage(
           error?: string;
           mediaUrl?: string;
           filename?: string;
+          key?: string;
+          storage?: 'r2' | 'local';
           mimeType?: string;
           size?: number;
           duplicate?: boolean;
@@ -116,6 +121,8 @@ export async function uploadProfileImage(
           resolve({
             mediaUrl: parsed.mediaUrl,
             filename: parsed.filename || parsed.mediaUrl.split('/').pop() || '',
+            key: parsed.key,
+            storage: parsed.storage,
             mimeType: parsed.mimeType || mimeType,
             size: parsed.size || blob.size,
             duplicate: Boolean(parsed.duplicate),
@@ -135,15 +142,27 @@ export async function uploadProfileImage(
 }
 
 /**
- * Best-effort cleanup for a newly uploaded temporary asset if the profile save
- * step fails after upload. Backend ownership checks ensure referenced or other
- * users' assets are never deleted.
+ * Best-effort cleanup for a newly uploaded temporary asset or deleted post media.
+ * Backend ownership checks ensure referenced or other users' assets are never deleted.
  */
-export async function cleanupUnusedUpload(filename: string): Promise<void> {
-  if (!filename) return;
+export async function cleanupUnusedUpload(filenameOrKeyOrUrl: string): Promise<void> {
+  if (!filenameOrKeyOrUrl) return;
   try {
     const token = await getIdToken();
-    await fetch(`/api/media/${encodeURIComponent(filename)}`, {
+    if (filenameOrKeyOrUrl.startsWith('http://') || filenameOrKeyOrUrl.startsWith('https://') || filenameOrKeyOrUrl.includes('/')) {
+      await fetch('/api/media/delete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          target: filenameOrKeyOrUrl,
+        }),
+      });
+      return;
+    }
+    await fetch(`/api/media/${encodeURIComponent(filenameOrKeyOrUrl)}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -161,7 +180,7 @@ export function formatBytes(bytes: number): string {
 export const ALLOWED_POST_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'] as const;
 export const ALLOWED_POST_VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime', 'video/ogg'] as const;
 export const MAX_POST_IMAGE_BYTES = 10 * 1024 * 1024;
-export const MAX_POST_VIDEO_BYTES = 50 * 1024 * 1024;
+export const MAX_POST_VIDEO_BYTES = 100 * 1024 * 1024;
 
 export async function uploadGeneralMedia(
   file: File | Blob,
@@ -176,7 +195,7 @@ export async function uploadGeneralMedia(
       throw new Error('Videos must be MP4, WebM, MOV, or OGG format.');
     }
     if (file.size > MAX_POST_VIDEO_BYTES) {
-      throw new Error('Video exceeds the 50 MB upload limit.');
+      throw new Error('Video exceeds the 100 MB upload limit.');
     }
   } else {
     if (!ALLOWED_POST_IMAGE_TYPES.includes(mimeType as (typeof ALLOWED_POST_IMAGE_TYPES)[number])) {
@@ -242,6 +261,8 @@ export async function uploadGeneralMedia(
           error?: string;
           mediaUrl?: string;
           filename?: string;
+          key?: string;
+          storage?: 'r2' | 'local';
           mimeType?: string;
           size?: number;
           duplicate?: boolean;
@@ -251,6 +272,8 @@ export async function uploadGeneralMedia(
           resolve({
             mediaUrl: parsed.mediaUrl,
             filename: parsed.filename || parsed.mediaUrl.split('/').pop() || '',
+            key: parsed.key,
+            storage: parsed.storage,
             mimeType: parsed.mimeType || mimeType,
             size: parsed.size || file.size,
             duplicate: Boolean(parsed.duplicate),

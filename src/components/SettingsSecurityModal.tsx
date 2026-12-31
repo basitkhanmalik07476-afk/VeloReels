@@ -1,0 +1,230 @@
+import { useEffect, useState } from 'react';
+import { Download, Lock, Shield, Trash2, X } from 'lucide-react';
+import {
+  exportUserPersonalData,
+  getPrivacySettings,
+  savePrivacySettings,
+} from '../lib/expansionDb.ts';
+import { DEFAULT_PRIVACY_SETTINGS, type PrivacySecuritySettings } from '../lib/expansionTypes.ts';
+import { useAuth } from '../contexts/AuthContext.tsx';
+import { useToast } from '../contexts/ToastContext.tsx';
+
+interface SettingsSecurityModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalProps) {
+  const { profile, logout } = useAuth();
+  const { showToast } = useToast();
+  const [settings, setSettings] = useState<PrivacySecuritySettings>(DEFAULT_PRIVACY_SETTINGS);
+  const [hiddenWordInput, setHiddenWordInput] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    if (!open || !profile?.uid) return;
+    getPrivacySettings(profile.uid).then(setSettings).catch(() => {});
+  }, [open, profile?.uid]);
+
+  if (!open || !profile) return null;
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await savePrivacySettings(profile.uid, settings);
+      showToast('Privacy & security saved', 'success');
+    } catch (err) {
+      showToast('Save failed', 'error', err instanceof Error ? err.message : 'Retry.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      const data = await exportUserPersonalData(profile.uid);
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `veloreels-data-${profile.username}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data exported', 'success', 'Downloaded your personal JSON archive.');
+    } catch {
+      showToast('Export failed', 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Security and Privacy Settings">
+      <div className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl">
+        <div className="flex items-center justify-between bg-[#064E3B] px-5 py-4 text-white">
+          <div className="flex items-center gap-2">
+            <Shield className="h-4 w-4 text-[#D4AF37]" />
+            <h2 className="font-display text-base font-semibold">Security & Privacy Center</h2>
+          </div>
+          <button type="button" onClick={onClose} className="rounded-full bg-white/10 p-2 hover:bg-white/20">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 space-y-5 overflow-y-auto p-5 text-xs">
+          <div className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-3.5">
+            <div className="flex items-center gap-2 font-semibold text-[#064E3B]">
+              <Lock className="h-4 w-4 text-[#10B981]" />
+              Two-Factor Authentication (2FA)
+            </div>
+            <p className="mt-1 leading-relaxed text-[#68756E]">
+              Your VeloReels login is protected by Google OAuth. Enable 2-Step Verification inside your Google Account security settings for full hardware/app-based protection.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <label className="flex items-center justify-between gap-3">
+              <span className="font-medium text-[#17251F]">Private Account</span>
+              <input
+                type="checkbox"
+                checked={settings.privateAccount}
+                onChange={(e) => setSettings({ ...settings, privateAccount: e.target.checked })}
+                className="h-4 w-4 accent-[#064E3B]"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-3">
+              <span className="font-medium text-[#17251F]">Show Online Activity Status</span>
+              <input
+                type="checkbox"
+                checked={settings.showActivityStatus}
+                onChange={(e) => setSettings({ ...settings, showActivityStatus: e.target.checked })}
+                className="h-4 w-4 accent-[#064E3B]"
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="mb-1 block font-medium text-[#68756E]">Message Requests</label>
+                <select
+                  value={settings.allowMessageRequests}
+                  onChange={(e) => setSettings({ ...settings, allowMessageRequests: e.target.value as PrivacySecuritySettings['allowMessageRequests'] })}
+                  className="vr-input w-full px-2.5 py-2 text-xs"
+                >
+                  <option value="everyone">Everyone</option>
+                  <option value="followers">Followers Only</option>
+                  <option value="nobody">Nobody</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block font-medium text-[#68756E]">Who Can Comment</label>
+                <select
+                  value={settings.commentPermission}
+                  onChange={(e) => setSettings({ ...settings, commentPermission: e.target.value as PrivacySecuritySettings['commentPermission'] })}
+                  className="vr-input w-full px-2.5 py-2 text-xs"
+                >
+                  <option value="everyone">Everyone</option>
+                  <option value="followers">Followers Only</option>
+                  <option value="nobody">Disabled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block font-medium text-[#17251F]">Hidden Words (Comment Filter)</label>
+            <div className="flex gap-2">
+              <input
+                value={hiddenWordInput}
+                onChange={(e) => setHiddenWordInput(e.target.value)}
+                placeholder="Add word or phrase..."
+                className="vr-input flex-1 px-3 py-2 text-xs"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const w = hiddenWordInput.trim().toLowerCase();
+                  if (!w || settings.hiddenWords.includes(w)) return;
+                  setSettings({ ...settings, hiddenWords: [...settings.hiddenWords, w] });
+                  setHiddenWordInput('');
+                }}
+                className="rounded-lg bg-[#064E3B] px-3 text-xs font-semibold text-white"
+              >
+                Add
+              </button>
+            </div>
+            {settings.hiddenWords.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {settings.hiddenWords.map((w) => (
+                  <button
+                    key={w}
+                    type="button"
+                    onClick={() => setSettings({ ...settings, hiddenWords: settings.hiddenWords.filter((x) => x !== w) })}
+                    className="rounded-full bg-[#EAF2ED] px-2.5 py-1 text-[11px] font-medium text-[#064E3B]"
+                  >
+                    {w} ×
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={saving}
+            onClick={handleSave}
+            className="w-full rounded-full bg-[#064E3B] py-2.5 text-xs font-semibold text-white"
+          >
+            {saving ? 'Saving...' : 'Save Security Preferences'}
+          </button>
+
+          <div className="border-t border-[#DCE5DF] pt-4 space-y-2.5">
+            <button
+              type="button"
+              disabled={exporting}
+              onClick={handleExport}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5DF] py-2.5 text-xs font-semibold text-[#064E3B] hover:bg-[#F5F7F5]"
+            >
+              <Download className="h-4 w-4" />
+              {exporting ? 'Preparing archive...' : 'Export My Personal Data (JSON)'}
+            </button>
+
+            {!confirmDelete ? (
+              <button
+                type="button"
+                onClick={() => setConfirmDelete(true)}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+              >
+                <Trash2 className="h-4 w-4" /> Request Account Deletion
+              </button>
+            ) : (
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-900">
+                <p className="font-semibold">Confirm Deletion Notice</p>
+                <p className="mt-1 text-[11px] leading-relaxed">
+                  Automated server-side Firebase Auth deletion requires Blaze Admin IAM. Click below to sign out safely and submit a deletion request to your platform administrator.
+                </p>
+                <div className="mt-2.5 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await logout();
+                      onClose();
+                      showToast('Signed out', 'info', 'Contact admin to finalize full Auth account removal.');
+                    }}
+                    className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-semibold text-white"
+                  >
+                    Sign Out & Confirm Notice
+                  </button>
+                  <button type="button" onClick={() => setConfirmDelete(false)} className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-[11px]">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

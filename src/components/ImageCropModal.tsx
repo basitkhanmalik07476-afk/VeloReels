@@ -192,7 +192,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
       aria-modal="true"
       aria-label={cfg.label}
     >
-      <div className="animate-view-in flex max-h-[96vh] w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] shadow-2xl sm:max-w-lg sm:rounded-2xl">
+      <div className="animate-modal-pop vr-shadow-modal flex max-h-[96vh] w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-lg sm:rounded-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
           <div>
@@ -231,11 +231,12 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
  kind === 'avatar' ? 'max-w-[300px] aspect-square rounded-xl' : 'aspect-video rounded-xl'
  }`}
             >
-              <img
-                ref={imgRef}
-                src={imageSrc}
-                alt="Crop preview"
-                draggable={false}
+              {imageSrc?.trim() && (
+                <img
+                  ref={imgRef}
+                  src={imageSrc.trim()}
+                  alt="Crop preview"
+                  draggable={false}
                 onLoad={(e) => {
                   const target = e.currentTarget;
                   if (target.naturalWidth > 0 && target.naturalHeight > 0) {
@@ -255,6 +256,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
                   opacity: natSize ? 1 : 0,
                 }}
               />
+              )}
 
               {/* Subtle crop guide overlay */}
               {kind === 'avatar' ? (
@@ -426,7 +428,7 @@ export function CameraCaptureModal({ kind, onCancel, onCapture }: CameraCaptureM
       aria-modal="true"
       aria-label="Take photo"
     >
-      <div className="animate-view-in flex w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] shadow-2xl sm:max-w-lg sm:rounded-2xl">
+      <div className="animate-modal-pop vr-shadow-modal flex w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-lg sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
           <h3 className="text-sm font-semibold text-[#123C32]">
             {kind === 'avatar' ? 'Take profile photo' : 'Take cover photo'}

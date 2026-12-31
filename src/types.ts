@@ -2,7 +2,13 @@ export type UserRole = 'user' | 'moderator' | 'admin' | 'super_admin';
 
 export type MediaType = 'reel' | 'photo' | 'post';
 
-export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'removed';
+export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'removed' | 'followers' | 'private';
+
+export type PostVisibility = 'public' | 'followers' | 'private';
+
+export type ReactionType = 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry';
+
+export type ReactionCounts = Partial<Record<ReactionType, number>>;
 
 export type FilterPreset =
   | 'natural'
@@ -22,6 +28,10 @@ export type CoinTxType =
   | 'comment_reward'
   | 'task_reward'
   | 'referral_bonus'
+  | 'tier_bonus'
+  | 'achievement_reward'
+  | 'tip_sent'
+  | 'tip_received'
   | 'admin_adjustment';
 
 export interface PublicProfile {
@@ -38,6 +48,14 @@ export interface PublicProfile {
   postsCount: number;
   likesCount: number;
   role: UserRole;
+  isVerified?: boolean;
+  activeTier?: import('./lib/tiers.ts').MembershipTierId;
+  profileFrame?: string;
+  profileTheme?: string;
+  accentColor?: string;
+  profileBg?: string;
+  featuredAchievements?: string[];
+  selectedBadges?: string[];
   usernameChangedAt?: unknown;
   usernameNextChangeAt?: unknown;
   createdAt?: unknown;
@@ -72,15 +90,43 @@ export interface Post {
   playbackSpeed: number;
   overlayText?: string;
   aspectRatio?: string;
+  visibility?: PostVisibility;
   moderationStatus: ModerationStatus;
   moderationNote?: string;
   likesCount: number;
+  reactionCounts?: ReactionCounts;
   commentsCount: number;
   viewsCount: number;
   sharesCount: number;
+  tipsCount?: number;
+  tipsTotalCoins?: number;
+  lastTipId?: string;
   fileHash?: string;
+  pinned?: boolean;
+  location?: string;
+  taggedUsernames?: string[];
+  pollId?: string;
+  originalPostId?: string;
+  quoteText?: string;
+  repostCount?: number;
+  collaboratorUids?: string[];
   createdAt?: unknown;
   updatedAt?: unknown;
+}
+
+export interface SavedCollection {
+  id: string;
+  uid: string;
+  name: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface SavedPostRecord {
+  uid: string;
+  postId: string;
+  collectionId?: string;
+  createdAt?: unknown;
 }
 
 export interface Story {
@@ -89,9 +135,12 @@ export interface Story {
   authorUsername: string;
   authorDisplayName: string;
   authorAvatarUrl: string;
-  mediaType: 'image' | 'video';
+  mediaType: 'image' | 'video' | 'text';
   mediaUrl: string;
   caption: string;
+  audience?: 'public' | 'followers' | 'close_friends';
+  textBg?: string;
+  pollId?: string;
   createdAt?: unknown;
   expiresAt?: unknown;
 }
@@ -106,7 +155,12 @@ export interface PostComment {
   authorDisplayName: string;
   authorAvatarUrl: string;
   body: string;
+  parentCommentId?: string;
+  edited?: boolean;
+  likesCount?: number;
+  reactionCounts?: ReactionCounts;
   createdAt?: unknown;
+  updatedAt?: unknown;
 }
 
 export interface Wallet {
@@ -116,6 +170,32 @@ export interface Wallet {
   pendingCoins: number;
   dailyEarnedToday: number;
   dailyEarnedDate: string;
+  lastTipId?: string;
+  updatedAt?: unknown;
+}
+
+export interface CoinTip {
+  id: string;
+  postId: string;
+  senderUid: string;
+  senderUsername: string;
+  senderDisplayName: string;
+  recipientUid: string;
+  recipientUsername: string;
+  amount: number;
+  message?: string;
+  dayKey: string;
+  createdAt?: unknown;
+}
+
+export interface TipperStat {
+  uid: string;
+  username: string;
+  displayName: string;
+  avatarUrl?: string;
+  totalCoinsSent: number;
+  tipsCount: number;
+  lastTipId: string;
   updatedAt?: unknown;
 }
 
@@ -138,6 +218,10 @@ export interface RewardRules {
   likeReward: number;
   commentReward: number;
   referralReward: number;
+  referralsEnabled?: boolean;
+  inviterReward?: number;
+  newUserReferralReward?: number;
+  referralRequireVerified?: boolean;
   dailyEarnLimit: number;
   minVideoDurationSec: number;
   maxVideoDurationSec: number;
@@ -174,9 +258,23 @@ export interface ReferralRecord {
   referredUid: string;
   referredUsername: string;
   referralCode: string;
-  status: 'pending' | 'rewarded' | 'rejected';
+  status: 'pending' | 'eligible' | 'rewarded' | 'flagged' | 'rejected';
   rewardCoins: number;
+  source?: string;
+  inviterRewardCoins?: number;
+  referredRewardCoins?: number;
+  inviterClaimed?: boolean;
+  referredClaimed?: boolean;
+  inviterClaimedAt?: unknown;
+  referredClaimedAt?: unknown;
+  rewardNotificationSent?: boolean;
   createdAt?: unknown;
+}
+
+export interface PendingReferralReward {
+  referral: ReferralRecord;
+  role: 'inviter' | 'referred';
+  coins: number;
 }
 
 export interface ReportRecord {
@@ -195,11 +293,93 @@ export interface NotificationRecord {
   recipientUid: string;
   actorUid: string;
   actorUsername?: string;
-  type: 'like' | 'comment' | 'follow' | 'reward' | 'moderation' | 'referral';
+  type:
+    | 'like'
+    | 'reaction'
+    | 'comment'
+    | 'reply'
+    | 'follow'
+    | 'follow_request'
+    | 'reward'
+    | 'moderation'
+    | 'referral'
+    | 'message'
+    | 'story'
+    | 'tip'
+    | 'tier_upgrade'
+    | 'achievement'
+    | 'badge'
+    | 'collab'
+    | 'poll'
+    | 'gift'
+    | 'community'
+    | 'live'
+    | 'repost'
+    | 'streak'
+    | 'call';
   message: string;
   targetId?: string;
   isRead: boolean;
   createdAt?: unknown;
+}
+
+export interface TierUpgradeRecord {
+  id: string;
+  uid: string;
+  previousTier: import('./lib/tiers.ts').MembershipTierId;
+  newTier: import('./lib/tiers.ts').MembershipTierId;
+  bonusCoins: number;
+  seen: boolean;
+  upgradedAt?: unknown;
+}
+
+export interface UserBadgeRecord {
+  id: string;
+  uid: string;
+  badgeId: import('./lib/tiers.ts').SpecialBadgeId;
+  grantedByUid: string;
+  grantedAt?: unknown;
+}
+
+export interface UserAchievementRecord {
+  id: string;
+  uid: string;
+  achievementId: string;
+  rewardCoins: number;
+  claimedAt?: unknown;
+}
+
+export interface LeaderboardConfig {
+  enabled: boolean;
+  topLimit: number;
+  showCreators: boolean;
+  showReferrals: boolean;
+  showEngagement: boolean;
+  showActive: boolean;
+  showContributors: boolean;
+  updatedByUid?: string;
+  updatedAt?: unknown;
+}
+
+export type LeaderboardCategory =
+  | 'creators'
+  | 'referrals'
+  | 'engagement'
+  | 'active'
+  | 'contributors';
+
+export type LeaderboardTimeframe = 'daily' | 'weekly' | 'monthly';
+
+export interface LeaderboardEntry {
+  uid: string;
+  username: string;
+  displayName: string;
+  avatarUrl: string;
+  isVerified: boolean;
+  activeTier: import('./lib/tiers.ts').MembershipTierId;
+  score: number;
+  metricLabel: string;
+  secondaryValue?: string;
 }
 
 export interface AdminActivityLog {
@@ -222,6 +402,8 @@ export interface StoryView {
   viewedAt?: unknown;
 }
 
+export type MessageRequestStatus = 'accepted' | 'pending' | 'declined' | 'ignored';
+
 export interface Conversation {
   id: string;
   participantUids: [string, string];
@@ -230,6 +412,10 @@ export interface Conversation {
   lastMessageAt?: unknown;
   unreadForUidA: number;
   unreadForUidB: number;
+  requestStatus?: MessageRequestStatus;
+  requestInitiatorUid?: string;
+  requestRecipientUid?: string;
+  acceptedAt?: unknown;
   createdAt?: unknown;
   updatedAt?: unknown;
 }
@@ -241,7 +427,84 @@ export interface DirectMessage {
   recipientUid: string;
   body: string;
   status: 'sent' | 'read';
+  edited?: boolean;
+  deletedForAll?: boolean;
+  deletedForUids?: string[];
+  reactions?: Record<string, ReactionType>;
+  audioUrl?: string;
+  audioDurationSec?: number;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  attachmentType?: 'image' | 'video' | 'audio' | 'file';
+  attachmentSize?: number;
+  attachmentMime?: string;
+  attachmentKey?: string;
+  thumbnailUrl?: string;
+  videoDurationSec?: number;
+  uploadStatus?: 'ready' | 'sent' | 'delivered' | 'failed';
+  groupId?: string;
+  forwardedFromUid?: string;
+  replyToId?: string;
+  replyToText?: string;
+  pinned?: boolean;
+  expiresAt?: unknown;
   createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type CallType = 'voice' | 'video';
+
+export type CallStatus =
+  | 'ringing'
+  | 'connecting'
+  | 'connected'
+  | 'reconnecting'
+  | 'ended'
+  | 'declined'
+  | 'missed'
+  | 'busy'
+  | 'unavailable';
+
+export interface CallRecord {
+  id: string;
+  conversationId: string;
+  callerUid: string;
+  callerName: string;
+  callerUsername: string;
+  callerAvatarUrl: string;
+  calleeUid: string;
+  calleeName: string;
+  calleeUsername: string;
+  calleeAvatarUrl: string;
+  callType: CallType;
+  status: CallStatus;
+  roomName: string;
+  startedAt?: unknown;
+  connectedAt?: unknown;
+  endedAt?: unknown;
+  durationSec?: number;
+  endReason?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface UserChatSettings {
+  conversationId: string;
+  uid: string;
+  pinned?: boolean;
+  archived?: boolean;
+  muted?: boolean;
+  hidden?: boolean;
+  markedUnread?: boolean;
+  clearedAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface UserPresence {
+  uid: string;
+  online: boolean;
+  showOnlineStatus: boolean;
+  lastActiveAt?: unknown;
 }
 
 export type AppView =
@@ -253,6 +516,8 @@ export type AppView =
   | 'tasks'
   | 'wallet'
   | 'referrals'
+  | 'communities'
+  | 'live'
   | 'profile'
   | 'notifications'
   | 'admin';
@@ -263,6 +528,14 @@ export const ASSET_IMAGES = {
   creatorStudio: '/src/assets/images/creator_studio_card_1798564462690.jpg',
   rewardsVault: '/src/assets/images/rewards_vault_banner_1798564462626.jpg',
   defaultAvatar: '/src/assets/images/avatar_default_1_1798564464839.jpg',
+  logoIcon: '/assets/aistudio/Gemini_Generated_Image_b51155daeb43f75e_7ed04be5.jpeg',
+  logoFull: '/assets/aistudio/Gemini_Generated_Image_05ca98bb1e213aa9_b593cc3a.jpeg',
 } as const;
 
 export const BOOTSTRAP_SUPER_ADMIN_EMAIL = 'basitkhanmalik67674@gmail.com';
+
+export function isVideoPost(post: Pick<Post, 'mediaType' | 'mediaUrl'>): boolean {
+  if (post.mediaType === 'reel') return true;
+  if (!post.mediaUrl) return false;
+  return /\.(mp4|webm|mov|ogv)(\?|$)/i.test(post.mediaUrl);
+}

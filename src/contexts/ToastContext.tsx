@@ -39,36 +39,42 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-20 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2 md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
+        className="pointer-events-none fixed bottom-24 left-1/2 z-[130] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2 md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
             role="status"
-            className="vr-shadow pointer-events-auto flex items-start gap-3 rounded-xl border border-[#DCE5DF] bg-white px-4 py-3 text-[#17251F] transition-all"
+            className="vr-toast-enter vr-shadow-md pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#DCE5DF] bg-white/95 px-3.5 py-3 text-[#17251F] backdrop-blur-md"
           >
             {toast.variant === 'success' && (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#26845F]" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF2ED] text-[#26845F]">
+                <CheckCircle2 className="h-4 w-4" strokeWidth={2} />
+              </span>
             )}
             {toast.variant === 'error' && (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C94A4A]" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FDF2F2] text-[#C94A4A]">
+                <AlertCircle className="h-4 w-4" strokeWidth={2} />
+              </span>
             )}
             {toast.variant === 'info' && (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1769E8]" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF1FF] text-[#1769E8]">
+                <Info className="h-4 w-4" strokeWidth={2} />
+              </span>
             )}
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium leading-snug">{toast.title}</p>
+            <div className="min-w-0 flex-1 pt-0.5">
+              <p className="text-sm font-semibold leading-snug text-[#123C32]">{toast.title}</p>
               {toast.message && (
-                <p className="mt-0.5 text-xs text-[#68756E]">{toast.message}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#68756E]">{toast.message}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded-lg p-1 text-[#68756E] transition-colors hover:bg-[#EAF2ED] hover:text-[#123C32]"
+              className="vr-focus flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#68756E] transition-colors hover:bg-[#EAF2ED] hover:text-[#123C32]"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-3.5 w-3.5" strokeWidth={2} />
             </button>
           </div>
         ))}

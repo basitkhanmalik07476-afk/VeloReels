@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   Lock,
   Trash2,
+  Users,
   Video,
   X,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import {
   uploadGeneralMedia,
 } from '../lib/upload.ts';
 import { extractHashtags } from '../lib/validation.ts';
+import type { PostVisibility } from '../types.ts';
 import { Avatar } from './Avatar.tsx';
 
 interface CreatePostModalProps {
@@ -40,12 +42,13 @@ export function CreatePostModal({
   onPublished,
   onOpenAuth,
 }: CreatePostModalProps) {
-  const { profile, isModerator, refreshProfile } = useAuth();
+  const { profile, refreshProfile } = useAuth();
   const { showToast } = useToast();
 
   const [heading, setHeading] = useState('');
   const [caption, setCaption] = useState('');
   const [hashtagsInput, setHashtagsInput] = useState('');
+  const [visibility, setVisibility] = useState<PostVisibility>('public');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isVideo, setIsVideo] = useState(false);
@@ -91,6 +94,7 @@ export function CreatePostModal({
     setHeading('');
     setCaption('');
     setHashtagsInput('');
+    setVisibility('public');
     setUploadProgress(0);
     setError(null);
   };
@@ -126,7 +130,7 @@ export function CreatePostModal({
         return;
       }
       if (file.size > MAX_POST_VIDEO_BYTES) {
-        setError('Video exceeds the 50 MB limit.');
+        setError('Video exceeds the 100 MB limit.');
         return;
       }
       if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -199,13 +203,17 @@ export function CreatePostModal({
         playbackSpeed: 1,
         overlayText: heading.trim(),
         aspectRatio: isVideo ? '16:9' : '4:5',
-        autoApprove: isModerator,
+        visibility,
       });
 
       setUploadProgress(100);
       await refreshProfile();
       showToast(
-        isModerator ? 'Post published to Home' : 'Post submitted for review',
+        visibility === 'public'
+          ? 'Post published to global feed'
+          : visibility === 'followers'
+          ? 'Post shared with followers'
+          : 'Post saved privately',
         'success'
       );
       resetAll();
@@ -236,7 +244,7 @@ export function CreatePostModal({
       aria-label="Create post"
     >
       <div
-        className="animate-view-in flex h-full w-full flex-col bg-white text-[#17251F] shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-lg sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#DCE5DF]"
+        className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-white text-[#17251F] sm:h-auto sm:max-h-[90vh] sm:max-w-lg sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#DCE5DF]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -255,25 +263,46 @@ export function CreatePostModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-4">
-          {/* Author strip */}
+          {/* Author strip + visibility selector */}
           {profile && (
-            <div className="flex items-center gap-3">
-              <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#123C32]">
-                  {profile.displayName}
-                </p>
-                <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-[#68756E]">
-                  {profile.isPrivate ? (
-                    <>
-                      <Lock className="h-3 w-3" /> Private
-                    </>
-                  ) : (
-                    <>
-                      <Globe className="h-3 w-3" /> Public
-                    </>
-                  )}
-                </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#123C32]">
+                    {profile.displayName}
+                  </p>
+                  <p className="truncate text-xs text-[#68756E]">@{profile.username}</p>
+                </div>
+              </div>
+
+              <div className="inline-flex flex-wrap rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-0.5">
+                {(
+                  [
+                    { value: 'public', label: 'Public', icon: Globe },
+                    { value: 'followers', label: 'Followers', icon: Users },
+                    { value: 'private', label: 'Private', icon: Lock },
+                  ] as const
+                ).map((opt) => {
+                  const Icon = opt.icon;
+                  const active = visibility === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      disabled={publishing}
+                      onClick={() => setVisibility(opt.value)}
+                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                        active
+                          ? 'bg-white text-[#123C32] shadow-xs'
+                          : 'text-[#68756E] hover:text-[#123C32]'
+                      }`}
+                    >
+                      <Icon className="h-3 w-3" />
+                      {opt.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -399,8 +428,8 @@ export function CreatePostModal({
           </div>
 
           {/* Attachment quick buttons */}
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#DCE5DF] bg-[#FAF9F5] px-3.5 py-2.5">
-            <span className="flex-1 text-xs font-medium text-[#68756E]">
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#DCE5DF] bg-[#FAF9F5] px-3.5 py-2.5">
+            <span className="min-w-[120px] flex-1 text-xs font-medium text-[#68756E]">
               {selectedFile ? 'Replace media' : 'Add to your post'}
             </span>
             <button
@@ -453,15 +482,19 @@ export function CreatePostModal({
         </div>
 
         {/* Footer */}
-        <div className="flex shrink-0 items-center justify-between border-t border-[#DCE5DF] bg-[#FAF9F5] px-5 py-3.5">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-[#DCE5DF] bg-[#FAF9F5] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-5">
           <span className="text-xs text-[#68756E]">
-            {isModerator ? 'Publishes immediately' : 'Reviewed before public feed'}
+            {visibility === 'public'
+              ? 'Publishes immediately to global feed'
+              : visibility === 'followers'
+              ? 'Visible to your followers'
+              : 'Only visible to you'}
           </span>
           <button
             type="button"
             disabled={!canPublish}
             onClick={() => void handlePublish()}
-            className="min-h-[40px] rounded-lg bg-[#123C32] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-40"
+            className="min-h-[40px] shrink-0 rounded-lg bg-[#123C32] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-40"
           >
             {publishing ? 'Publishing...' : 'Publish'}
           </button>

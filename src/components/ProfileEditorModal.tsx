@@ -546,7 +546,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
         aria-label="Edit profile"
       >
         <div
-          className="animate-view-in flex h-full w-full flex-col bg-white text-[#17251F] shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#DCE5DF]"
+          className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-white text-[#17251F] sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#DCE5DF]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Sticky Top Header */}
@@ -753,7 +753,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                     if (nameError) setNameError(null);
                   }}
                   placeholder="Your display name"
-                  className="mt-1.5 w-full rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none disabled:opacity-50"
+                  className="vr-input mt-1.5 w-full px-3.5 py-2.5 text-sm disabled:opacity-50"
                 />
                 {nameError && (
                   <p className="mt-1.5 text-xs text-[#C94A4A]">{nameError}</p>
@@ -798,7 +798,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                           setUsernameError(null);
                         }}
                         placeholder="your_username"
-                        className="w-full rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] py-2.5 pl-9 pr-10 font-mono text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none disabled:opacity-50"
+                        className="vr-input w-full py-2.5 pl-9 pr-10 font-mono text-sm disabled:opacity-50"
                       />
                       {usernameChecking && (
                         <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#1769E8]" />
@@ -873,7 +873,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Tell viewers what you create..."
-                  className="mt-1.5 w-full resize-none rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-sm leading-relaxed text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none disabled:opacity-50"
+                  className="vr-input mt-1.5 w-full resize-none px-3.5 py-2.5 text-sm leading-relaxed disabled:opacity-50"
                 />
               </div>
 
@@ -995,7 +995,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
           onClick={() => setShowDiscardDialog(false)}
         >
           <div
-            className="animate-view-in w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] shadow-2xl"
+            className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F]"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 id="discard-dialog-title" className="text-base font-semibold text-[#123C32]">

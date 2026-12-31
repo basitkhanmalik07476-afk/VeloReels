@@ -63,28 +63,37 @@ export function AuthGateModal({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="animate-view-in relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl">
-        <div className="relative h-36 w-full overflow-hidden bg-[#123C32]">
+      <div className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white sm:rounded-2xl">
+        <div className="relative h-44 w-full overflow-hidden bg-[#064E3B]">
           <img
             src={ASSET_IMAGES.heroStudio}
             alt="Creator studio"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover opacity-55"
+            className="h-full w-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#123C32] via-[#123C32]/60 to-[#123C32]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#022C22] via-[#064E3B]/85 to-[#064E3B]/65" />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sign in dialog"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1A16]/55 text-white transition-colors hover:bg-[#0B1A16]/80"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#022C22]/70 text-white transition-colors hover:bg-[#022C22]"
           >
             <X className="h-4 w-4" />
           </button>
-          <div className="absolute bottom-4 left-5 right-5 text-white">
-            <h2 className="font-display text-xl font-semibold tracking-tight">{title}</h2>
-            <p className="mt-1 text-xs text-[#D8EAE0]">
-              Record reels, earn virtual coins, and connect with creators.
-            </p>
+          <div className="absolute inset-0 flex items-center gap-4 px-6 text-white">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#064E3B] ring-1 ring-[#10B981]/30 shadow-lg">
+              <img
+                src={ASSET_IMAGES.logoFull}
+                alt="VeloReels"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-white">{title}</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#D8EAE0]">
+                Record reels, collaborate, earn virtual coins, and grow communities.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -122,7 +131,7 @@ export function AuthGateModal({
                   setRefFeedback(null);
                 }}
                 placeholder="e.g. ALEX4K92"
-                className="min-w-0 flex-1 rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 font-mono text-sm uppercase tracking-wider text-[#17251F] placeholder:normal-case placeholder:tracking-normal placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
+                className="vr-input min-w-0 flex-1 px-3.5 py-2.5 font-mono text-sm uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal"
               />
               <button
                 type="button"

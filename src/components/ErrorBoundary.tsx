@@ -40,18 +40,18 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#F5F7F5] p-6 text-[#17251F]">
-          <div className="vr-shadow w-full max-w-md rounded-2xl border border-[#DCE5DF] bg-white p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#C94A4A]/10 text-[#C94A4A]">
-              <AlertTriangle className="h-6 w-6" />
+          <div className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-2xl border border-[#DCE5DF] bg-white p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C94A4A]/20 bg-[#FDF2F2] text-[#C94A4A]">
+              <AlertTriangle className="h-6 w-6" strokeWidth={1.9} />
             </div>
-            <h1 className="mt-4 font-display text-xl font-semibold text-[#123C32]">Something went wrong</h1>
-            <p className="mt-2 text-sm text-[#68756E]">{this.state.message}</p>
+            <h1 className="mt-4 font-display text-xl font-bold text-[#123C32]">Something went wrong</h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#68756E]">{this.state.message}</p>
             <button
               type="button"
               onClick={this.handleReload}
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#123C32] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#164B3D]"
+              className="vr-btn-primary vr-focus mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 px-5 text-sm font-semibold"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" strokeWidth={1.9} />
               Reload App
             </button>
           </div>

@@ -18,6 +18,8 @@
         "postsCount": { "type": "number" },
         "likesCount": { "type": "number" },
         "role": { "type": "string", "enum": ["user", "moderator", "admin", "super_admin"] },
+        "isVerified": { "type": "boolean" },
+        "activeTier": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond", "elite", "legend"] },
         "usernameChangedAt": { "type": "string", "format": "date-time" },
         "usernameNextChangeAt": { "type": "string", "format": "date-time" },
         "createdAt": { "type": "string", "format": "date-time" },
@@ -99,7 +101,13 @@
         "commentsCount": { "type": "number" },
         "viewsCount": { "type": "number" },
         "sharesCount": { "type": "number" },
+        "tipsCount": { "type": "number" },
+        "tipsTotalCoins": { "type": "number" },
+        "lastTipId": { "type": "string", "maxLength": 160 },
         "fileHash": { "type": "string", "maxLength": 128 },
+        "pinned": { "type": "boolean" },
+        "location": { "type": "string", "maxLength": 80 },
+        "taggedUsernames": { "type": "array" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -167,9 +175,45 @@
         "pendingCoins": { "type": "number" },
         "dailyEarnedToday": { "type": "number" },
         "dailyEarnedDate": { "type": "string", "maxLength": 10 },
+        "lastTipId": { "type": "string", "maxLength": 160 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "totalEarned", "availableCoins", "pendingCoins", "dailyEarnedToday", "dailyEarnedDate", "updatedAt"]
+    },
+    "CoinTip": {
+      "title": "CoinTip",
+      "description": "Immutable creator tip record atomically paired with sender debit, recipient credit, and double-entry coin ledger rows.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "senderDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "amount": { "type": "number" },
+        "message": { "type": "string", "maxLength": 140 },
+        "dayKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "senderUid", "senderUsername", "senderDisplayName", "recipientUid", "recipientUsername", "amount", "dayKey", "createdAt"]
+    },
+    "TipperStat": {
+      "title": "TipperStat",
+      "description": "Non-PII aggregated leaderboard stats for coin senders, updated atomically with each CoinTip.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "totalCoinsSent": { "type": "number" },
+        "tipsCount": { "type": "number" },
+        "lastTipId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "totalCoinsSent", "tipsCount", "lastTipId", "updatedAt"]
     },
     "CoinTransaction": {
       "title": "CoinTransaction",
@@ -178,7 +222,7 @@
       "properties": {
         "id": { "type": "string", "minLength": 1, "maxLength": 160 },
         "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
-        "type": { "type": "string", "enum": ["welcome", "daily_login", "watch_video", "like_reward", "comment_reward", "task_reward", "referral_bonus", "admin_adjustment"] },
+        "type": { "type": "string", "enum": ["welcome", "daily_login", "watch_video", "like_reward", "comment_reward", "task_reward", "referral_bonus", "tier_bonus", "achievement_reward", "tip_sent", "tip_received", "admin_adjustment"] },
         "amount": { "type": "number" },
         "status": { "type": "string", "enum": ["available", "pending"] },
         "referenceId": { "type": "string", "maxLength": 160 },
@@ -199,6 +243,10 @@
         "likeReward": { "type": "number" },
         "commentReward": { "type": "number" },
         "referralReward": { "type": "number" },
+        "referralsEnabled": { "type": "boolean" },
+        "inviterReward": { "type": "number" },
+        "newUserReferralReward": { "type": "number" },
+        "referralRequireVerified": { "type": "boolean" },
         "dailyEarnLimit": { "type": "number" },
         "minVideoDurationSec": { "type": "number" },
         "maxVideoDurationSec": { "type": "number" },
@@ -250,8 +298,16 @@
         "referredUid": { "type": "string", "minLength": 1, "maxLength": 128 },
         "referredUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
         "referralCode": { "type": "string", "minLength": 6, "maxLength": 16 },
-        "status": { "type": "string", "enum": ["pending", "rewarded", "rejected"] },
+        "status": { "type": "string", "enum": ["pending", "eligible", "rewarded", "flagged", "rejected"] },
         "rewardCoins": { "type": "number" },
+        "source": { "type": "string", "maxLength": 64 },
+        "inviterRewardCoins": { "type": "number" },
+        "referredRewardCoins": { "type": "number" },
+        "inviterClaimed": { "type": "boolean" },
+        "referredClaimed": { "type": "boolean" },
+        "inviterClaimedAt": { "type": "string", "format": "date-time" },
+        "referredClaimedAt": { "type": "string", "format": "date-time" },
+        "rewardNotificationSent": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["referrerUid", "referredUid", "referredUsername", "referralCode", "status", "rewardCoins", "createdAt"]
@@ -281,7 +337,7 @@
         "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
         "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
         "actorUsername": { "type": "string", "maxLength": 32 },
-        "type": { "type": "string", "enum": ["like", "comment", "follow", "reward", "moderation", "referral"] },
+        "type": { "type": "string", "enum": ["like", "reaction", "comment", "reply", "follow", "reward", "moderation", "referral", "message", "story", "tip", "tier_upgrade", "achievement", "badge"] },
         "message": { "type": "string", "minLength": 1, "maxLength": 220 },
         "targetId": { "type": "string", "maxLength": 128 },
         "isRead": { "type": "boolean" },
@@ -330,13 +386,38 @@
       },
       "required": ["blockerUid", "blockedUid", "createdAt"]
     },
+    "Mute": {
+      "title": "Mute",
+      "description": "Deterministic owner-only user mute relationship.",
+      "type": "object",
+      "properties": {
+        "muterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mutedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["muterUid", "mutedUid", "createdAt"]
+    },
+    "SavedCollection": {
+      "title": "SavedCollection",
+      "description": "Private owner-only collection for organizing bookmarked posts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "createdAt", "updatedAt"]
+    },
     "SavedPost": {
       "title": "SavedPost",
-      "description": "Private user bookmark referencing a post ID.",
+      "description": "Private user bookmark referencing a post ID and optional collection ID.",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
         "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "collectionId": { "type": "string", "maxLength": 128 },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "postId", "createdAt"]
@@ -406,6 +487,56 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "conversationId", "senderUid", "recipientUid", "body", "status", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-managed platform configuration documents (tiers, leaderboard, badge settings).",
+      "type": "object",
+      "properties": {
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TierUpgrade": {
+      "title": "TierUpgrade",
+      "description": "Deterministic once-per-tier upgrade celebration record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "previousTier": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond", "elite", "legend"] },
+        "newTier": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond", "elite", "legend"] },
+        "bonusCoins": { "type": "number" },
+        "seen": { "type": "boolean" },
+        "upgradedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "previousTier", "newTier", "bonusCoins", "seen", "upgradedAt"]
+    },
+    "UserBadge": {
+      "title": "UserBadge",
+      "description": "Special recognition badge granted exclusively by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "badgeId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "grantedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "badgeId", "grantedByUid", "grantedAt"]
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Deterministic claimed achievement record per user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "achievementId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "rewardCoins": { "type": "number" },
+        "claimedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "achievementId", "rewardCoins", "claimedAt"]
     }
   },
   "firestore": {
@@ -420,6 +551,8 @@
     "/follows/{followId}": { "schema": { "$ref": "#/entities/Follow" }, "description": "Follow relationships." },
     "/videoViews/{viewId}": { "schema": { "$ref": "#/entities/VideoView" }, "description": "Deduplicated daily video views." },
     "/wallets/{uid}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "User virtual coins wallet." },
+    "/coinTips/{tipId}": { "schema": { "$ref": "#/entities/CoinTip" }, "description": "Immutable creator tip transfer records." },
+    "/tipperStats/{uid}": { "schema": { "$ref": "#/entities/TipperStat" }, "description": "Non-PII aggregated tipper leaderboard stats." },
     "/coinTransactions/{txId}": { "schema": { "$ref": "#/entities/CoinTransaction" }, "description": "Append-only virtual coins transaction ledger." },
     "/rewardRules/{ruleId}": { "schema": { "$ref": "#/entities/RewardRules" }, "description": "Configurable reward rules." },
     "/tasks/{taskId}": { "schema": { "$ref": "#/entities/Task" }, "description": "Dynamic tasks and challenges." },
@@ -430,10 +563,16 @@
     "/moderationActions/{actionId}": { "schema": { "$ref": "#/entities/ModerationAction" }, "description": "Moderation audit logs." },
     "/adminActivityLogs/{logId}": { "schema": { "$ref": "#/entities/AdminActivityLog" }, "description": "Admin activity audit logs." },
     "/blocks/{blockId}": { "schema": { "$ref": "#/entities/Block" }, "description": "User block list." },
+    "/mutes/{muteId}": { "schema": { "$ref": "#/entities/Mute" }, "description": "User mute list." },
+    "/savedCollections/{colId}": { "schema": { "$ref": "#/entities/SavedCollection" }, "description": "Private custom bookmark collections owned by each user." },
     "/savedPosts/{saveId}": { "schema": { "$ref": "#/entities/SavedPost" }, "description": "Private bookmarked posts owned by each user." },
     "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "24-hour creator stories." },
     "/storyViews/{viewId}": { "schema": { "$ref": "#/entities/StoryView" }, "description": "Deduplicated story view records." },
     "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Private 1-on-1 direct message conversations." },
-    "/conversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Individual direct messages inside a conversation." }
+    "/conversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Individual direct messages inside a conversation." },
+    "/appConfig/{configId}": { "schema": { "$ref": "#/entities/AppConfig" }, "description": "Admin-managed app config for tiers and leaderboard settings." },
+    "/tierUpgrades/{upgradeId}": { "schema": { "$ref": "#/entities/TierUpgrade" }, "description": "Once-per-tier upgrade celebration records." },
+    "/userBadges/{badgeId}": { "schema": { "$ref": "#/entities/UserBadge" }, "description": "Admin-granted special user recognition badges." },
+    "/userAchievements/{achId}": { "schema": { "$ref": "#/entities/UserAchievement" }, "description": "Claimed user achievement records." }
   }
 }

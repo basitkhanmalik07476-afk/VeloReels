@@ -41,21 +41,23 @@ export function Avatar({
     .toUpperCase()
     .slice(0, 2);
 
+  const cleanSrc = typeof src === 'string' ? src.trim() : '';
+
   const inner =
-    src && !failed ? (
+    cleanSrc && !failed ? (
       <img
-        src={src}
+        src={cleanSrc}
         alt={name}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover ${
+        className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover transition-transform duration-200 ${
           storyRing === 'none' ? `ring-1 ring-[#DCE5DF] ${className}` : 'ring-1 ring-[#D8EAE0]/70'
         }`}
       />
     ) : (
       <div
         aria-label={name}
-        className={`${SIZE_CLASSES[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#164B3D] to-[#123C32] font-display font-semibold text-[#F5F7F5] ${
+        className={`${SIZE_CLASSES[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#164B3D] to-[#123C32] font-display font-semibold text-[#F5F7F5] transition-transform duration-200 ${
           storyRing === 'none' ? `ring-1 ring-[#D6B76A]/35 ${className}` : ''
         }`}
       >
@@ -67,15 +69,15 @@ export function Avatar({
     return inner;
   }
 
-  // Premium Emerald Green Story Ring (unviewed: #26845F -> #123C32, viewed: #C8D2CB)
+  // Premium Emerald Green Story Ring (unviewed: #26845F -> #123C32 with smooth pulse, viewed: #C8D2CB)
   const ringStyle =
     storyRing === 'unviewed'
-      ? 'bg-gradient-to-tr from-[#123C32] via-[#26845F] to-[#2FA877] shadow-[0_0_0_1px_rgba(216,234,224,0.65)]'
+      ? 'vr-story-ring-pulse bg-gradient-to-tr from-[#123C32] via-[#26845F] to-[#2FA877]'
       : 'bg-[#C8D2CB]';
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full ${RING_PAD[size]} ${ringStyle} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${RING_PAD[size]} ${ringStyle} ${className}`}
     >
       <span className="flex items-center justify-center rounded-full bg-white p-[1.5px]">
         {inner}

@@ -166,7 +166,7 @@ export function UsernameSetupModal({
           aria-labelledby="setup-username-title"
         >
           <div
-            className="animate-view-in w-full max-w-md rounded-t-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] shadow-2xl sm:rounded-2xl"
+            className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -204,7 +204,7 @@ export function UsernameSetupModal({
                   value={usernameInput}
                   onChange={(e) => setUsernameInput(e.target.value)}
                   placeholder="your_username"
-                  className="w-full rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] py-2.5 pl-9 pr-10 font-mono text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
+                  className="vr-input w-full py-2.5 pl-9 pr-10 font-mono text-sm"
                 />
                 {checking && (
                   <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#1769E8]" />

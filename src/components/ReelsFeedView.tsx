@@ -1,53 +1,83 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import {
+  ArrowLeft,
+  ArrowUpDown,
+  Ban,
+  Bookmark,
+  Check,
+  ChevronDown,
+  Coins,
+  Copy,
+  CornerDownRight,
+  Edit3,
+  Film,
+  Flag,
   Heart,
   MessageCircle,
+  MoreHorizontal,
+  Play,
+  PlusSquare,
+  Send,
   Share2,
-  Bookmark,
-  UserPlus,
+  Trash2,
   UserCheck,
+  UserPlus,
   Volume2,
   VolumeX,
-  Flag,
-  Ban,
-  Send,
   X,
-  Play,
-  Film,
-  PlusSquare,
-  MoreHorizontal,
-  ArrowLeft,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.tsx';
+import { useTierCache } from '../contexts/TierCacheContext.tsx';
 import { useToast } from '../contexts/ToastContext.tsx';
+import { TierBadge } from './TierBadge.tsx';
 import {
   addComment,
   blockUser,
-  checkLikedByUser,
+  deleteComment,
+  deletePost,
+  getUserPostReaction,
   incrementShareCount,
-  listApprovedPosts,
   listBlockedIds,
   listComments,
   listFollowingIds,
+  listGlobalFeedPosts,
   listSavedPostIds,
+  listUserCommentReactions,
   recordEligibleView,
+  setPostReaction,
   submitReport,
+  toggleCommentReaction,
   toggleFollow,
-  toggleLike,
   toggleSavePost,
+  updateComment,
+  updatePost,
 } from '../lib/db.ts';
+import { cleanupUnusedUpload } from '../lib/upload.ts';
 import {
   FILTER_PRESETS,
   formatCompactNumber,
   formatTimestamp,
 } from '../lib/validation.ts';
-import { ASSET_IMAGES, type Post, type PostComment } from '../types.ts';
+import {
+  ASSET_IMAGES,
+  isVideoPost,
+  type Post,
+  type PostComment,
+  type PostVisibility,
+  type ReactionType,
+} from '../types.ts';
 import { Avatar } from './Avatar.tsx';
+import { ReactionButton } from './ReactionPicker.tsx';
+import { ShareSheetModal, buildPostShareUrl } from './ShareSheetModal.tsx';
+import { ConfirmDeleteModal, PostEditModal } from './PostEditModal.tsx';
+import { ModalPortal } from './ModalPortal.tsx';
+import { TipCreatorModal } from './TipCreatorModal.tsx';
 
 interface ReelsFeedViewProps {
   onOpenAuth: () => void;
   onNavigateCreate: () => void;
   onViewCreator: (uid: string) => void;
+  onOpenRewards?: () => void;
   onBack?: () => void;
   initialPostId?: string | null;
   refreshSignal?: number;
@@ -57,27 +87,68 @@ export function ReelsFeedView({
   onOpenAuth,
   onNavigateCreate,
   onViewCreator,
+  onOpenRewards,
   onBack,
   initialPostId,
   refreshSignal = 0,
 }: ReelsFeedViewProps) {
-  const { profile, refreshWallet } = useAuth();
+  const { profile, refreshProfile, refreshWallet } = useAuth();
+  const { tiers, getUserTier, primeUser } = useTierCache();
   const { showToast } = useToast();
 
   const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    for (const p of posts) {
+      primeUser(p.authorUid);
+    }
+  }, [posts, primeUser]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [muted, setMuted] = useState(true);
-  const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
+  const [reactionMap, setReactionMap] = useState<Record<string, ReactionType | null>>({});
   const [savedSet, setSavedSet] = useState<Set<string>>(new Set());
   const [followingSet, setFollowingSet] = useState<Set<string>>(new Set());
 
-  // Comments bottom sheet
+  // Share / Edit / Delete / Tip modals
+  const [sharePost, setSharePost] = useState<Post | null>(null);
+  const [editPost, setEditPost] = useState<Post | null>(null);
+  const [deletingPost, setDeletingPost] = useState<Post | null>(null);
+  const [tipPost, setTipPost] = useState<Post | null>(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+
+  // Comments bottom sheet (nested replies + edit + delete + reactions)
   const [commentPost, setCommentPost] = useState<Post | null>(null);
   const [comments, setComments] = useState<PostComment[]>([]);
+  const [commentReactions, setCommentReactions] = useState<Record<string, ReactionType>>({});
   const [loadingComments, setLoadingComments] = useState(false);
   const [commentBody, setCommentBody] = useState('');
+  const [replyTo, setReplyTo] = useState<PostComment | null>(null);
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editingCommentBody, setEditingCommentBody] = useState('');
   const [submittingComment, setSubmittingComment] = useState(false);
+  const [commentPopCounts, setCommentPopCounts] = useState<Record<string, number>>({});
+  const [commentSort, setCommentSort] = useState<'top' | 'newest'>('top');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
+  const sortMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!sortMenuOpen) return;
+    const handleOutside = (e: globalThis.MouseEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target as Node)) {
+        setSortMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSortMenuOpen(false);
+    };
+    window.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [sortMenuOpen]);
 
   // Report modal
   const [reportPost, setReportPost] = useState<Post | null>(null);
@@ -88,18 +159,17 @@ export function ReelsFeedView({
     setLoading(true);
     setError(null);
     try {
-      const [approved, following, blocked, saved] = await Promise.all([
-        listApprovedPosts(30),
+      const [globalPosts, following, blocked, saved] = await Promise.all([
+        listGlobalFeedPosts(40, profile?.uid),
         profile ? listFollowingIds(profile.uid) : Promise.resolve(new Set<string>()),
         profile ? listBlockedIds(profile.uid) : Promise.resolve(new Set<string>()),
         profile ? listSavedPostIds(profile.uid) : Promise.resolve(new Set<string>()),
       ]);
       setFollowingSet(following);
       setSavedSet(saved);
-      const visibleAll = approved.filter((p) => !blocked.has(p.authorUid));
-      // Dedicated Reels experience prioritizes vertical video reels; keeps initialPostId first if provided
+      const visibleAll = globalPosts.filter((p) => !blocked.has(p.authorUid));
       const onlyReels = visibleAll.filter((p) => p.mediaType === 'reel');
-      const ordered = onlyReels.length > 0 ? onlyReels : visibleAll;
+      const ordered = onlyReels.length > 0 ? [...onlyReels] : [...visibleAll];
       if (initialPostId) {
         const idx = ordered.findIndex((p) => p.id === initialPostId);
         if (idx > 0) {
@@ -113,10 +183,14 @@ export function ReelsFeedView({
       setPosts(ordered);
 
       if (profile && ordered.length > 0) {
-        const likesEntries = await Promise.all(
-          ordered.slice(0, 15).map(async (p) => [p.id, await checkLikedByUser(p.id, profile.uid)] as const)
+        const entries = await Promise.all(
+          ordered
+            .slice(0, 15)
+            .map(async (p) => [p.id, await getUserPostReaction(p.id, profile.uid)] as const)
         );
-        setLikedMap(Object.fromEntries(likesEntries));
+        setReactionMap(Object.fromEntries(entries));
+      } else {
+        setReactionMap({});
       }
     } catch {
       setError('Unable to load the live feed right now. Please try again.');
@@ -129,28 +203,59 @@ export function ReelsFeedView({
     void loadFeed();
   }, [loadFeed, refreshSignal]);
 
-  const handleToggleLike = async (post: Post, forceLike = false) => {
+  const handleSetReaction = async (
+    post: Post,
+    picked: ReactionType,
+    onlyIfNone = false
+  ) => {
     if (!profile) {
       onOpenAuth();
       return;
     }
-    const prevLiked = Boolean(likedMap[post.id]);
-    if (forceLike && prevLiked) return;
-    setLikedMap((m) => ({ ...m, [post.id]: !prevLiked }));
+    const prevReaction = reactionMap[post.id] ?? null;
+    if (onlyIfNone && prevReaction) return;
+    const prevTotal = post.likesCount;
+    const prevCounts = { ...(post.reactionCounts || {}) };
+    const nextReaction = onlyIfNone ? picked : prevReaction === picked ? null : picked;
+
+    const nextCounts = { ...prevCounts };
+    let nextTotal = prevTotal;
+    if (prevReaction) {
+      nextCounts[prevReaction] = Math.max(0, (nextCounts[prevReaction] || 0) - 1);
+      if (nextCounts[prevReaction] === 0) delete nextCounts[prevReaction];
+      nextTotal = Math.max(0, nextTotal - 1);
+    }
+    if (nextReaction) {
+      nextCounts[nextReaction] = (nextCounts[nextReaction] || 0) + 1;
+      nextTotal += 1;
+    }
+
+    setReactionMap((m) => ({ ...m, [post.id]: nextReaction }));
     setPosts((prev) =>
       prev.map((p) =>
-        p.id === post.id
-          ? { ...p, likesCount: Math.max(0, p.likesCount + (prevLiked ? -1 : 1)) }
-          : p
+        p.id === post.id ? { ...p, likesCount: nextTotal, reactionCounts: nextCounts } : p
       )
     );
+
     try {
-      const nowLiked = await toggleLike(post, profile);
-      setLikedMap((m) => ({ ...m, [post.id]: nowLiked }));
-      if (nowLiked) void refreshWallet();
+      const res = await setPostReaction(post, profile, nextReaction);
+      setReactionMap((m) => ({ ...m, [post.id]: res.reaction }));
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === post.id
+            ? { ...p, likesCount: res.likesCount, reactionCounts: res.reactionCounts }
+            : p
+        )
+      );
+      if (res.reaction && !prevReaction) void refreshWallet();
     } catch {
-      setLikedMap((m) => ({ ...m, [post.id]: prevLiked }));
-      showToast('Could not update like', 'error');
+      setReactionMap((m) => ({ ...m, [post.id]: prevReaction }));
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === post.id ? { ...p, likesCount: prevTotal, reactionCounts: prevCounts } : p
+        )
+      );
+      showToast('Could not update reaction', 'error');
     }
   };
 
@@ -206,12 +311,73 @@ export function ReelsFeedView({
     }
   };
 
+  const handleSaveEditedPost = async (
+    postId: string,
+    payload: {
+      overlayText: string;
+      caption: string;
+      hashtags: string[];
+      visibility: PostVisibility;
+    }
+  ) => {
+    await updatePost(postId, payload);
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === postId
+          ? {
+              ...p,
+              overlayText: payload.overlayText,
+              caption: payload.caption,
+              hashtags: payload.hashtags,
+              visibility: payload.visibility,
+              moderationStatus:
+                payload.visibility === 'private'
+                  ? 'private'
+                  : payload.visibility === 'followers'
+                  ? 'followers'
+                  : 'approved',
+            }
+          : p
+      )
+    );
+    showToast('Reel updated', 'success');
+  };
+
+  const handleConfirmDeletePost = async () => {
+    if (!deletingPost) return;
+    setDeleteBusy(true);
+    try {
+      await deletePost(deletingPost);
+      if (deletingPost.mediaUrl) void cleanupUnusedUpload(deletingPost.mediaUrl);
+      setPosts((prev) => prev.filter((p) => p.id !== deletingPost.id));
+      await refreshProfile();
+      setDeletingPost(null);
+      showToast('Reel deleted', 'success');
+    } catch {
+      showToast('Could not delete reel', 'error');
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
+
   const handleOpenComments = async (post: Post) => {
     setCommentPost(post);
+    setComments([]);
+    setCommentReactions({});
+    setReplyTo(null);
+    setEditingCommentId(null);
     setLoadingComments(true);
     try {
       const list = await listComments(post.id);
       setComments(list);
+      if (profile && list.length > 0) {
+        const rx = await listUserCommentReactions(
+          post.id,
+          list.map((c) => c.id),
+          profile.uid
+        );
+        setCommentReactions(rx);
+      }
     } catch {
       showToast('Failed to load comments', 'error');
     } finally {
@@ -227,17 +393,30 @@ export function ReelsFeedView({
     if (!commentPost || !commentBody.trim()) return;
     setSubmittingComment(true);
     try {
-      const added = await addComment(commentPost, profile, commentBody);
-      setComments((prev) => [added, ...prev]);
+      const added = await addComment(
+        commentPost,
+        profile,
+        commentBody,
+        replyTo?.id
+      );
+      setComments((prev) => [...prev, added]);
       setPosts((prev) =>
         prev.map((p) =>
           p.id === commentPost.id ? { ...p, commentsCount: p.commentsCount + 1 } : p
         )
       );
-      setCommentPost((prev) => (prev ? { ...prev, commentsCount: prev.commentsCount + 1 } : null));
+      setCommentPost((prev) =>
+        prev ? { ...prev, commentsCount: prev.commentsCount + 1 } : null
+      );
+      const targetPostId = commentPost.id;
+      setCommentPopCounts((prev) => ({
+        ...prev,
+        [targetPostId]: (prev[targetPostId] || 0) + 1,
+      }));
       setCommentBody('');
+      setReplyTo(null);
       void refreshWallet();
-      showToast('Comment posted', 'success');
+      showToast(replyTo ? 'Reply posted' : 'Comment posted', 'success');
     } catch {
       showToast('Could not post comment', 'error');
     } finally {
@@ -245,17 +424,71 @@ export function ReelsFeedView({
     }
   };
 
-  const handleShare = async (post: Post) => {
-    const shareUrl = `${window.location.origin}/?post=${post.id}`;
+  const handleSaveCommentEdit = async (commentId: string) => {
+    if (!commentPost || !editingCommentBody.trim()) return;
     try {
-      await navigator.clipboard.writeText(shareUrl);
-      showToast('Link copied', 'success', 'Ready to share.');
+      await updateComment(commentPost.id, commentId, editingCommentBody.trim());
+      setComments((prev) =>
+        prev.map((c) =>
+          c.id === commentId ? { ...c, body: editingCommentBody.trim(), edited: true } : c
+        )
+      );
+      setEditingCommentId(null);
+      setEditingCommentBody('');
+      showToast('Comment updated', 'success');
     } catch {
-      showToast('Share link', 'info', shareUrl);
+      showToast('Could not update comment', 'error');
     }
-    await incrementShareCount(post);
+  };
+
+  const handleDeleteComment = async (commentId: string) => {
+    if (!commentPost) return;
+    try {
+      await deleteComment(commentPost, commentId);
+      setComments((prev) => prev.filter((c) => c.id !== commentId && c.parentCommentId !== commentId));
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === commentPost.id
+            ? { ...p, commentsCount: Math.max(0, p.commentsCount - 1) }
+            : p
+        )
+      );
+      setCommentPost((prev) =>
+        prev ? { ...prev, commentsCount: Math.max(0, prev.commentsCount - 1) } : null
+      );
+      showToast('Comment deleted', 'success');
+    } catch {
+      showToast('Could not delete comment', 'error');
+    }
+  };
+
+  const handleReactComment = async (commentId: string) => {
+    if (!profile || !commentPost) {
+      onOpenAuth();
+      return;
+    }
+    try {
+      const res = await toggleCommentReaction(commentPost.id, commentId, profile.uid, 'like');
+      setCommentReactions((prev) => {
+        const next = { ...prev };
+        if (res.reaction) next[commentId] = res.reaction;
+        else delete next[commentId];
+        return next;
+      });
+      setComments((prev) =>
+        prev.map((c) => (c.id === commentId ? { ...c, likesCount: res.likesCount } : c))
+      );
+    } catch {
+      showToast('Could not react to comment', 'error');
+    }
+  };
+
+  const handlePostShared = (postId: string) => {
+    const target = posts.find((p) => p.id === postId);
+    if (!target) return;
+    void incrementShareCount(target).catch(() => undefined);
     setPosts((prev) =>
-      prev.map((p) => (p.id === post.id ? { ...p, sharesCount: p.sharesCount + 1 } : p))
+      prev.map((p) => (p.id === postId ? { ...p, sharesCount: p.sharesCount + 1 } : p))
     );
   };
 
@@ -296,10 +529,174 @@ export function ReelsFeedView({
     }
   };
 
+  const { topLevelComments, repliesByParent } = useMemo(() => {
+    const toMs = (value: unknown): number => {
+      if (!value) return 0;
+      if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+      if (value instanceof Date) return value.getTime();
+      if (typeof value === 'string') {
+        const parsed = Date.parse(value);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+      if (typeof value === 'object') {
+        const maybeTs = value as { toMillis?: () => number; seconds?: number };
+        if (typeof maybeTs.toMillis === 'function') return maybeTs.toMillis();
+        if (typeof maybeTs.seconds === 'number') return maybeTs.seconds * 1000;
+      }
+      return 0;
+    };
+
+    const top: PostComment[] = [];
+    const byParent: Record<string, PostComment[]> = {};
+    for (const c of comments) {
+      if (c.parentCommentId) {
+        if (!byParent[c.parentCommentId]) byParent[c.parentCommentId] = [];
+        byParent[c.parentCommentId].push(c);
+      } else {
+        top.push(c);
+      }
+    }
+
+    // Keep replies in natural chronological order within each thread
+    for (const parentId of Object.keys(byParent)) {
+      byParent[parentId].sort((a, b) => toMs(a.createdAt) - toMs(b.createdAt));
+    }
+
+    // Sort top-level comments based on the selected filter dropdown
+    top.sort((a, b) => {
+      if (commentSort === 'newest') {
+        return toMs(b.createdAt) - toMs(a.createdAt);
+      }
+      const likeDiff = (b.likesCount || 0) - (a.likesCount || 0);
+      if (likeDiff !== 0) return likeDiff;
+      const replyDiff = (byParent[b.id]?.length || 0) - (byParent[a.id]?.length || 0);
+      if (replyDiff !== 0) return replyDiff;
+      return toMs(b.createdAt) - toMs(a.createdAt);
+    });
+
+    return { topLevelComments: top, repliesByParent: byParent };
+  }, [comments, commentSort]);
+
+  const renderCommentNode = (c: PostComment, isReply = false) => {
+    const isOwner = profile?.uid === c.authorUid;
+    const isLiked = Boolean(commentReactions[c.id]);
+    const isEditing = editingCommentId === c.id;
+    const childReplies = repliesByParent[c.id] || [];
+
+    return (
+      <div key={c.id} className={isReply ? 'ml-9 mt-2' : ''}>
+        <div className="flex gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setCommentPost(null);
+              onViewCreator(c.authorUid);
+            }}
+            className="shrink-0 self-start"
+          >
+            <Avatar src={c.authorAvatarUrl} name={c.authorDisplayName} size="sm" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <div className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3 py-2">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCommentPost(null);
+                    onViewCreator(c.authorUid);
+                  }}
+                  className="inline-flex min-w-0 items-center gap-1 font-semibold text-[#123C32] hover:underline"
+                >
+                  <span className="truncate">@{c.authorUsername}</span>
+                  <TierBadge tier={getUserTier(c.authorUid)} tierConfigs={tiers} size="xs" interactive={false} />
+                </button>
+                <span className="shrink-0 text-[10px] text-[#84928B]">
+                  {formatTimestamp(c.createdAt)}
+                  {c.edited ? ' · Edited' : ''}
+                </span>
+              </div>
+              {isEditing ? (
+                <div className="mt-1.5 space-y-1.5">
+                  <input
+                    type="text"
+                    value={editingCommentBody}
+                    maxLength={400}
+                    onChange={(e) => setEditingCommentBody(e.target.value)}
+                    className="w-full rounded-lg border border-[#26845F]/40 bg-white px-2.5 py-1.5 text-xs focus:outline-none"
+                    autoFocus
+                  />
+                  <div className="flex justify-end gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setEditingCommentId(null)}
+                      className="text-[10px] font-semibold text-[#68756E]"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleSaveCommentEdit(c.id)}
+                      className="inline-flex items-center gap-0.5 rounded bg-[#123C32] px-2 py-0.5 text-[10px] font-semibold text-white"
+                    >
+                      <Check className="h-3 w-3" /> Save
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-1 text-xs leading-relaxed text-[#17251F]">{c.body}</p>
+              )}
+            </div>
+            <div className="mt-1 flex items-center gap-3 px-2 text-[11px] text-[#68756E]">
+              <button
+                type="button"
+                onClick={() => void handleReactComment(c.id)}
+                className={`inline-flex items-center gap-1 ${isLiked ? 'font-semibold text-[#1769E8]' : ''}`}
+              >
+                <Heart className={`h-3 w-3 ${isLiked ? 'fill-[#1769E8]' : ''}`} />
+                {c.likesCount || 'Like'}
+              </button>
+              {!isReply && (
+                <button
+                  type="button"
+                  onClick={() => setReplyTo(c)}
+                  className="inline-flex items-center gap-1 hover:text-[#123C32]"
+                >
+                  <CornerDownRight className="h-3 w-3" /> Reply
+                </button>
+              )}
+              {isOwner && !isEditing && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingCommentId(c.id);
+                      setEditingCommentBody(c.body);
+                    }}
+                    className="hover:text-[#123C32]"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteComment(c.id)}
+                    className="text-[#C94A4A]"
+                  >
+                    Delete
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+        {childReplies.map((r) => renderCommentNode(r, true))}
+      </div>
+    );
+  };
+
   if (loading) {
     return (
       <div className="mx-auto flex max-w-[420px] flex-col items-center justify-center px-0 py-0 sm:px-4 sm:py-6">
-        <div className="h-[100dvh] w-full animate-pulse bg-[#EAF2ED] sm:h-[calc(100dvh-160px)] sm:rounded-2xl" />
+        <div className="vr-skeleton h-[100dvh] w-full sm:h-[calc(100dvh-160px)] sm:rounded-2xl" />
       </div>
     );
   }
@@ -334,7 +731,7 @@ export function ReelsFeedView({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A16]/90 via-[#123C32]/40 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-[#F1F6F3]">
                 <p className="text-xs font-semibold text-[#D6B76A]">
-                  Verified feed · Moderator reviewed
+                  Short-form Reels
                 </p>
                 <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight text-balance sm:text-3xl">
                   Ready for the first reel
@@ -344,10 +741,10 @@ export function ReelsFeedView({
             <div className="flex flex-col justify-center p-7 md:col-span-5">
               <Film className="h-6 w-6 text-[#26845F]" />
               <h2 className="mt-4 font-display text-lg font-bold text-[#123C32]">
-                No approved reels yet
+                No reels yet
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#68756E]">
-                Every video and photo shown here comes directly from community creators and passes moderation before publishing.
+                Record or upload a 15–45 second vertical video in Creator Studio to share it immediately with the community.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
@@ -377,7 +774,7 @@ export function ReelsFeedView({
   }
 
   return (
-    <div className="flex h-[100dvh] w-full justify-center bg-[#0B1A16] lg:h-[calc(100dvh-132px)] lg:bg-[#F5F7F5]">
+    <div className="flex h-[100dvh] w-full justify-center bg-[#0B1A16] lg:h-[calc(100dvh-148px)] lg:bg-[#F5F7F5]">
       <div className="reels-snap no-scrollbar flex h-full w-full max-w-[430px] flex-col overflow-y-auto px-0 lg:py-3">
         {posts.map((post) => (
           <ReelCard
@@ -385,27 +782,39 @@ export function ReelsFeedView({
             post={post}
             muted={muted}
             onToggleMute={() => setMuted((m) => !m)}
-            isLiked={Boolean(likedMap[post.id])}
+            currentReaction={reactionMap[post.id] ?? null}
             isSaved={savedSet.has(post.id)}
             isFollowing={followingSet.has(post.authorUid)}
             isSelf={profile?.uid === post.authorUid}
             viewerUid={profile?.uid}
             onBack={onBack}
-            onLike={() => void handleToggleLike(post)}
-            onDoubleTapLike={() => void handleToggleLike(post, true)}
+            onReact={(r) => void handleSetReaction(post, r)}
+            onDoubleTapLove={() => void handleSetReaction(post, 'love', true)}
             onSave={() => void handleToggleSave(post)}
             onFollow={() => void handleFollow(post.authorUid)}
             onComment={() => void handleOpenComments(post)}
-            onShare={() => void handleShare(post)}
+            commentPopTick={commentPopCounts[post.id] || 0}
+            onTip={() => (profile ? setTipPost(post) : onOpenAuth())}
+            onShare={() => setSharePost(post)}
+            onEdit={() => setEditPost(post)}
+            onDelete={() => setDeletingPost(post)}
             onReport={() => setReportPost(post)}
             onBlock={() => void handleBlock(post)}
+            onCopyLink={() => {
+              void navigator.clipboard
+                .writeText(buildPostShareUrl(post))
+                .then(() => showToast('Link copied', 'success'))
+                .catch(() => showToast('Could not copy link', 'error'));
+            }}
             onViewCreator={() => onViewCreator(post.authorUid)}
             onEligibleView={(sec) => {
               if (profile) {
                 void recordEligibleView(post, profile.uid, sec).then((recorded) => {
                   if (recorded) {
                     setPosts((prev) =>
-                      prev.map((p) => (p.id === post.id ? { ...p, viewsCount: p.viewsCount + 1 } : p))
+                      prev.map((p) =>
+                        p.id === post.id ? { ...p, viewsCount: p.viewsCount + 1 } : p
+                      )
                     );
                     void refreshWallet();
                   }
@@ -417,64 +826,150 @@ export function ReelsFeedView({
       </div>
 
       {/* Comments Bottom Sheet */}
-      {commentPost && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0B1A16]/70 backdrop-blur-xs sm:items-center sm:p-4"
-          onClick={() => setCommentPost(null)}
-        >
+      <ModalPortal
+        open={Boolean(commentPost)}
+        onClose={() => {
+          setCommentPost(null);
+          setReplyTo(null);
+          setEditingCommentId(null);
+          setSortMenuOpen(false);
+        }}
+        ariaLabel="Reel comments"
+        align="bottom-sheet"
+        zIndexClass="z-[105]"
+      >
+        {commentPost && (
           <div
-            className="animate-view-in flex max-h-[78vh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl"
+            className="animate-sheet-up vr-shadow-modal flex max-h-[78dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#DCE5DF] sm:hidden" />
-            <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-[#123C32]">
-                Comments{' '}
-                <span className="font-mono text-xs font-normal tabular-nums text-[#68756E]">
-                  {commentPost.commentsCount}
-                </span>
-              </h2>
+            <div className="flex items-center justify-between gap-2 border-b border-[#DCE5DF] px-4 py-3 sm:px-5 sm:py-3.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <h2 className="flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold text-[#123C32]">
+                  <span>Comments</span>
+                  <span
+                    key={`rhdr_${commentPost.id}_${commentPopCounts[commentPost.id] || 0}`}
+                    className={`inline-flex min-w-[22px] items-center justify-center rounded-full border border-[#DCE5DF] bg-[#EAF2ED] px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#123C32] ${
+                      commentPopCounts[commentPost.id] ? 'animate-comment-count-pop' : ''
+                    }`}
+                  >
+                    {commentPost.commentsCount}
+                  </span>
+                </h2>
+
+                {/* Sort Filter Dropdown */}
+                <div ref={sortMenuRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setSortMenuOpen((o) => !o)}
+                    aria-haspopup="listbox"
+                    aria-expanded={sortMenuOpen}
+                    aria-label="Sort comments"
+                    className={`inline-flex min-h-[30px] items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1769E8]/35 ${
+                      sortMenuOpen
+                        ? 'border-[#1769E8]/45 bg-[#EAF1FF] text-[#1769E8]'
+                        : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#123C32] hover:border-[#26845F]/40 hover:bg-[#EAF2ED]'
+                    }`}
+                  >
+                    <ArrowUpDown className="h-3 w-3 shrink-0 text-[#26845F]" />
+                    <span>{commentSort === 'top' ? 'Top Comments' : 'Newest First'}</span>
+                    <ChevronDown
+                      className={`h-3 w-3 shrink-0 text-[#68756E] transition-transform ${
+                        sortMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {sortMenuOpen && (
+                    <div
+                      role="listbox"
+                      aria-label="Comment sort order"
+                      className="animate-view-in vr-shadow-md absolute left-0 top-9 z-40 w-44 overflow-hidden rounded-xl border border-[#DCE5DF] bg-white py-1"
+                    >
+                      {(
+                        [
+                          { id: 'top', label: 'Top Comments', hint: 'Most liked first' },
+                          { id: 'newest', label: 'Newest First', hint: 'Most recent first' },
+                        ] as const
+                      ).map((opt) => {
+                        const selected = commentSort === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onClick={() => {
+                              setCommentSort(opt.id);
+                              setSortMenuOpen(false);
+                            }}
+                            className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors ${
+                              selected
+                                ? 'bg-[#EAF1FF] text-[#1769E8]'
+                                : 'text-[#17251F] hover:bg-[#F5F7F5]'
+                            }`}
+                          >
+                            <span className="min-w-0">
+                              <span className="block text-xs font-semibold">{opt.label}</span>
+                              <span
+                                className={`block text-[10px] ${
+                                  selected ? 'text-[#1769E8]/80' : 'text-[#68756E]'
+                                }`}
+                              >
+                                {opt.hint}
+                              </span>
+                            </span>
+                            {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setCommentPost(null)}
+                onClick={() => {
+                  setSortMenuOpen(false);
+                  setCommentPost(null);
+                }}
                 aria-label="Close comments"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#68756E] transition-colors hover:bg-[#EAF2ED] hover:text-[#123C32]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#68756E] transition-colors hover:bg-[#EAF2ED] hover:text-[#123C32]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+            <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-4">
               {loadingComments ? (
                 <div className="space-y-3">
-                  <div className="h-12 animate-pulse rounded-lg bg-[#EAF2ED]" />
-                  <div className="h-12 animate-pulse rounded-lg bg-[#EAF2ED]" />
+                  <div className="vr-skeleton h-12 rounded-xl" />
+                  <div className="vr-skeleton h-12 rounded-xl" />
                 </div>
-              ) : comments.length === 0 ? (
-                <p className="py-10 text-center text-sm text-[#68756E]">
-                  No comments yet.
-                </p>
+              ) : topLevelComments.length === 0 ? (
+                <p className="py-10 text-center text-sm text-[#68756E]">No comments yet.</p>
               ) : (
-                comments.map((c) => (
-                  <div key={c.id} className="flex gap-3">
-                    <Avatar src={c.authorAvatarUrl} name={c.authorDisplayName} size="sm" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-xs">
-                        <span className="font-semibold text-[#123C32]">
-                          @{c.authorUsername}
-                        </span>
-                        <span className="text-[#84928B]">{formatTimestamp(c.createdAt)}</span>
-                      </div>
-                      <p className="mt-1 text-sm leading-relaxed text-[#17251F]">
-                        {c.body}
-                      </p>
-                    </div>
-                  </div>
-                ))
+                topLevelComments.map((c) => renderCommentNode(c))
               )}
             </div>
 
             <div className="border-t border-[#DCE5DF] p-4">
+              {replyTo && (
+                <div className="mb-2 flex items-center justify-between rounded-lg bg-[#EAF2ED] px-3 py-1.5 text-[11px] text-[#123C32]">
+                  <span className="truncate">
+                    Replying to <strong>@{replyTo.authorUsername}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReplyTo(null)}
+                    className="font-semibold text-[#68756E]"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -488,76 +983,116 @@ export function ReelsFeedView({
                     }
                   }}
                   placeholder={profile ? 'Add a comment...' : 'Sign in to comment'}
-                  className="min-w-0 flex-1 rounded-full border border-[#DCE5DF] bg-[#F5F7F5] px-4 py-2.5 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
+                  className="vr-input min-w-0 flex-1 rounded-full px-4 py-2.5 text-sm"
                 />
                 <button
                   type="button"
                   disabled={submittingComment || !commentBody.trim()}
                   onClick={() => void handleAddComment()}
                   aria-label="Send comment"
-                  className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#1769E8] text-white transition-colors hover:bg-[#124DAA] disabled:opacity-40"
+                  className="vr-btn-blue vr-focus flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full disabled:opacity-40"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" strokeWidth={1.9} />
                 </button>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalPortal>
+
+      <ShareSheetModal
+        open={Boolean(sharePost)}
+        onClose={() => setSharePost(null)}
+        post={sharePost}
+        onShared={handlePostShared}
+      />
+
+      <PostEditModal
+        open={Boolean(editPost)}
+        onClose={() => setEditPost(null)}
+        post={editPost}
+        onSave={handleSaveEditedPost}
+      />
+
+      <ConfirmDeleteModal
+        open={Boolean(deletingPost)}
+        onClose={() => setDeletingPost(null)}
+        onConfirm={handleConfirmDeletePost}
+        busy={deleteBusy}
+        title="Delete this reel?"
+        description="This permanently removes your reel and media from VeloReels."
+      />
+
+      <TipCreatorModal
+        open={Boolean(tipPost)}
+        onClose={() => setTipPost(null)}
+        post={tipPost}
+        onOpenAuth={onOpenAuth}
+        onOpenRewards={onOpenRewards}
+        onTipped={(res) => {
+          setPosts((prev) =>
+            prev.map((p) =>
+              p.id === res.postId
+                ? { ...p, tipsCount: res.tipsCount, tipsTotalCoins: res.tipsTotalCoins }
+                : p
+            )
+          );
+          showToast(`Sent ${res.amount} coins!`, 'success');
+        }}
+      />
 
       {/* Report Modal */}
-      {reportPost && (
+      <ModalPortal
+        open={Boolean(reportPost)}
+        onClose={() => setReportPost(null)}
+        ariaLabel="Report reel"
+        align="center"
+        zIndexClass="z-[110]"
+      >
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1A16]/70 p-4 backdrop-blur-xs"
-          onClick={() => setReportPost(null)}
+          className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6"
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="animate-view-in w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+          <h2 className="text-base font-semibold text-[#123C32]">Report post</h2>
+          <p className="mt-1 text-xs text-[#68756E]">
+            Select why @{reportPost?.authorUsername}&apos;s reel should be reviewed.
+          </p>
+          <select
+            value={reportReason}
+            onChange={(e) => setReportReason(e.target.value)}
+            className="vr-input mt-4 w-full px-3 py-2.5 text-sm"
           >
-            <h2 className="text-base font-semibold text-[#123C32]">
-              Report post
-            </h2>
-            <p className="mt-1 text-xs text-[#68756E]">
-              Select why @{reportPost.authorUsername}&apos;s post should be reviewed.
-            </p>
-            <select
-              value={reportReason}
-              onChange={(e) => setReportReason(e.target.value)}
-              className="mt-4 w-full rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3 py-2.5 text-sm text-[#17251F] focus:border-[#26845F] focus:outline-none"
+            <option>Inappropriate content</option>
+            <option>Spam or misleading rewards</option>
+            <option>Copyright / unauthorized audio</option>
+            <option>Harassment or abuse</option>
+          </select>
+          <textarea
+            rows={3}
+            maxLength={400}
+            value={reportDetails}
+            onChange={(e) => setReportDetails(e.target.value)}
+            placeholder="Optional details..."
+            className="vr-input mt-3 w-full px-3 py-2 text-sm"
+          />
+          <div className="mt-5 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setReportPost(null)}
+              className="vr-btn-outline vr-focus min-h-[38px] px-4 text-xs font-medium"
             >
-              <option>Inappropriate content</option>
-              <option>Spam or misleading rewards</option>
-              <option>Copyright / unauthorized audio</option>
-              <option>Harassment or abuse</option>
-            </select>
-            <textarea
-              rows={3}
-              maxLength={400}
-              value={reportDetails}
-              onChange={(e) => setReportDetails(e.target.value)}
-              placeholder="Optional details..."
-              className="mt-3 w-full rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3 py-2 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
-            />
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setReportPost(null)}
-                className="min-h-[38px] rounded-xl border border-[#DCE5DF] px-4 text-xs font-medium text-[#68756E] hover:bg-[#EAF2ED]"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleSubmitReport()}
-                className="min-h-[38px] rounded-xl bg-[#123C32] px-4 text-xs font-semibold text-white hover:bg-[#164B3D]"
-              >
-                Submit report
-              </button>
-            </div>
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleSubmitReport()}
+              className="min-h-[38px] rounded-xl bg-[#123C32] px-4 text-xs font-semibold text-white hover:bg-[#164B3D]"
+            >
+              Submit report
+            </button>
           </div>
         </div>
-      )}
+      </ModalPortal>
     </div>
   );
 }
@@ -565,19 +1100,24 @@ export function ReelsFeedView({
 interface ReelCardProps {
   post: Post;
   muted: boolean;
-  isLiked: boolean;
+  currentReaction: ReactionType | null;
   isSaved: boolean;
   isFollowing: boolean;
   isSelf: boolean;
   viewerUid?: string;
   onBack?: () => void;
   onToggleMute: () => void;
-  onLike: () => void;
-  onDoubleTapLike: () => void;
+  onReact: (r: ReactionType) => void;
+  onDoubleTapLove: () => void;
   onSave: () => void;
   onFollow: () => void;
   onComment: () => void;
+  commentPopTick: number;
+  onTip: () => void;
   onShare: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onCopyLink: () => void;
   onReport: () => void;
   onBlock: () => void;
   onViewCreator: () => void;
@@ -587,24 +1127,30 @@ interface ReelCardProps {
 function ReelCard({
   post,
   muted,
-  isLiked,
+  currentReaction,
   isSaved,
   isFollowing,
   isSelf,
   viewerUid,
   onBack,
   onToggleMute,
-  onLike,
-  onDoubleTapLike,
+  onReact,
+  onDoubleTapLove,
   onSave,
   onFollow,
   onComment,
+  commentPopTick,
+  onTip,
   onShare,
+  onEdit,
+  onDelete,
+  onCopyLink,
   onReport,
   onBlock,
   onViewCreator,
   onEligibleView,
 }: ReelCardProps) {
+  const { tiers, getUserTier } = useTierCache();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastTapRef = useRef<number>(0);
@@ -672,7 +1218,7 @@ function ReelCard({
       }
       setBurstHeart({ id: now, x, y });
       window.setTimeout(() => setBurstHeart(null), 650);
-      onDoubleTapLike();
+      onDoubleTapLove();
     } else {
       singleTapTimerRef.current = window.setTimeout(() => {
         if (post.mediaType === 'reel' && videoRef.current) {
@@ -695,20 +1241,23 @@ function ReelCard({
   return (
     <article
       ref={containerRef}
-      className="reel-item relative mb-0 flex h-[100dvh] w-full shrink-0 overflow-hidden bg-[#0B1A16] lg:mb-4 lg:h-[calc(100dvh-156px)] lg:rounded-2xl lg:border lg:border-[#21453A] lg:shadow-xl"
+      className="reel-item relative mb-0 flex h-[100dvh] w-full shrink-0 overflow-hidden bg-[#0B1A16] lg:mb-4 lg:h-[calc(100dvh-168px)] lg:rounded-2xl lg:border lg:border-[#21453A] lg:shadow-xl"
     >
-      {/* Video / Photo Interactive Surface */}
       <button
         type="button"
         onClick={handleSurfaceClick}
-        aria-label={post.mediaType === 'reel' ? 'Tap to pause or double-tap to like' : 'Double-tap to like'}
+        aria-label={post.mediaType === 'reel' ? 'Tap to pause or double-tap to react' : 'Double-tap to react'}
         className="relative h-full w-full cursor-pointer text-left"
       >
-        {post.mediaType === 'reel' ? (
+        {!post.mediaUrl?.trim() ? (
+          <div className="cover-diagonal-pattern flex h-full w-full items-center justify-center p-6 text-center text-sm text-[#D8EAE0]">
+            {post.overlayText || post.caption || 'Media unavailable'}
+          </div>
+        ) : post.mediaType === 'reel' ? (
           <video
             ref={videoRef}
-            src={post.mediaUrl}
-            poster={post.thumbnailUrl || undefined}
+            src={post.mediaUrl.trim()}
+            poster={post.thumbnailUrl?.trim() || undefined}
             muted={muted}
             loop
             playsInline
@@ -717,7 +1266,7 @@ function ReelCard({
           />
         ) : (
           <img
-            src={post.mediaUrl}
+            src={post.mediaUrl.trim()}
             alt={post.caption || 'Photo post'}
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
@@ -739,16 +1288,13 @@ function ReelCard({
             style={{ left: burstHeart.x, top: burstHeart.y }}
             className="animate-heart-burst pointer-events-none absolute z-20"
           >
-            <Heart className="h-20 w-20 fill-[#F5F5F5] text-[#F5F5F5] drop-shadow-xl" />
+            <Heart className="h-20 w-20 fill-[#FF4D6D] text-[#FF4D6D] drop-shadow-xl" />
           </span>
         )}
-
       </button>
 
-      {/* Top scrim for subtle text contrast */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/55 to-transparent" />
 
-      {/* Minimal Top Overlay */}
       <div className="pointer-events-none absolute left-4 right-4 top-3.5 flex items-center justify-between text-xs text-[#F5F5F5]">
         <div className="flex items-center gap-2.5">
           {onBack && (
@@ -778,30 +1324,31 @@ function ReelCard({
         )}
       </div>
 
-      {/* Measured Bottom Scrim */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
 
-      {/* Bottom Creator Info & Expandable Caption */}
-      <div className="absolute bottom-[96px] left-4 right-16 text-[#F5F5F5] lg:bottom-5">
-        <div className="flex items-center gap-2.5">
+      <div className="absolute bottom-[calc(96px+env(safe-area-inset-bottom))] left-3.5 right-[62px] text-[#F5F5F5] sm:left-4 sm:right-16 lg:bottom-5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onViewCreator}
-            className="flex items-center gap-2.5 text-left"
+            className="flex min-w-0 items-center gap-2 text-left sm:gap-2.5"
           >
             <Avatar src={post.authorAvatarUrl} name={post.authorDisplayName} size="sm" />
-            <span className="text-sm font-medium hover:underline">@{post.authorUsername}</span>
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <span className="truncate text-sm font-medium hover:underline">@{post.authorUsername}</span>
+              <TierBadge tier={getUserTier(post.authorUid)} tierConfigs={tiers} size="xs" interactive={false} />
+            </span>
           </button>
 
           {!isSelf && (
             <button
               type="button"
               onClick={onFollow}
-              className={`inline-flex min-h-[28px] items-center gap-1 rounded-full border px-3 text-[11px] font-semibold transition-colors ${
- isFollowing
- ? 'border-white/35 bg-white/15 text-[#F1F6F3]'
- : 'border-[#26845F] bg-[#123C32]/90 text-white hover:bg-[#164B3D]'
- }`}
+              className={`inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-3 text-[11px] font-semibold transition-colors ${
+                isFollowing
+                  ? 'border-white/35 bg-white/15 text-[#F1F6F3]'
+                  : 'border-[#26845F] bg-[#123C32]/90 text-white hover:bg-[#164B3D]'
+              }`}
             >
               {isFollowing ? <UserCheck className="h-3 w-3" /> : <UserPlus className="h-3 w-3" />}
               {isFollowing ? 'Following' : 'Follow'}
@@ -810,14 +1357,14 @@ function ReelCard({
         </div>
 
         {post.overlayText && (
-          <p className="mt-2.5 text-sm font-semibold leading-snug text-[#F5F5F5]">
+          <p className="mt-2.5 break-words text-sm font-semibold leading-snug text-[#F5F5F5]">
             {post.overlayText}
           </p>
         )}
 
         {post.caption && (
           <div className={`${post.overlayText ? 'mt-1' : 'mt-2.5'} text-[13px] leading-snug text-[#F5F5F5]/95`}>
-            <p className={expandedCaption ? '' : 'line-clamp-2'}>{post.caption}</p>
+            <p className={`break-words ${expandedCaption ? '' : 'line-clamp-2'}`}>{post.caption}</p>
             {isLongCaption && (
               <button
                 type="button"
@@ -843,51 +1390,61 @@ function ReelCard({
         </div>
       </div>
 
-      {/* Right Action Rail (minimal, uncluttered) */}
-      <div className="absolute bottom-[96px] right-3 flex flex-col items-center gap-4 text-[#F5F5F5] lg:bottom-5">
-        <button
-          type="button"
-          onClick={onLike}
-          aria-label="Like post"
-          className="flex flex-col items-center gap-1"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90">
-            <Heart
-              className={`h-[26px] w-[26px] drop-shadow-sm transition-colors ${
- isLiked ? 'fill-[#4C95FF] text-[#4C95FF]' : 'text-[#F5F5F5]'
- }`}
-            />
-          </span>
-          <span className="font-mono text-[11px] tabular-nums drop-shadow-sm">
-            {formatCompactNumber(post.likesCount)}
-          </span>
-        </button>
+      {/* Right Action Rail with 6-Reaction Picker */}
+      <div className="absolute bottom-[calc(96px+env(safe-area-inset-bottom))] right-2.5 flex flex-col items-center gap-2.5 text-[#F5F5F5] sm:right-3 sm:gap-4 lg:bottom-5">
+        <ReactionButton
+          variant="rail"
+          currentReaction={currentReaction}
+          count={post.likesCount}
+          onSelect={onReact}
+        />
 
         <button
           type="button"
           onClick={onComment}
           aria-label="Open comments"
-          className="flex flex-col items-center gap-1"
+          className="flex flex-col items-center gap-0.5 sm:gap-1"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90">
-            <MessageCircle className="h-[25px] w-[25px] drop-shadow-sm" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-90 sm:h-11 sm:w-11">
+            <MessageCircle className="h-[22px] w-[22px] drop-shadow-sm sm:h-[25px] sm:w-[25px]" />
           </span>
-          <span className="font-mono text-[11px] tabular-nums drop-shadow-sm">
+          <span
+            key={`rail_${post.id}_${commentPopTick}`}
+            className={`inline-block font-mono text-[10px] tabular-nums drop-shadow-sm sm:text-[11px] ${
+              commentPopTick > 0 ? 'animate-comment-count-pop' : ''
+            }`}
+          >
             {formatCompactNumber(post.commentsCount)}
           </span>
         </button>
+
+        {!isSelf && isVideoPost(post) && (
+          <button
+            type="button"
+            onClick={onTip}
+            aria-label={`Tip @${post.authorUsername}`}
+            className="flex flex-col items-center gap-0.5 sm:gap-1"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6B76A]/65 bg-gradient-to-br from-[#F7E7B8]/25 to-[#D6B76A]/20 text-[#F7E7B8] backdrop-blur-sm transition-transform hover:scale-105 active:scale-90 sm:h-11 sm:w-11">
+              <Coins className="h-[20px] w-[20px] drop-shadow-sm sm:h-[22px] sm:w-[22px]" />
+            </span>
+            <span className="font-mono text-[10px] font-semibold tabular-nums text-[#F7E7B8] drop-shadow-sm">
+              {post.tipsTotalCoins ? formatCompactNumber(post.tipsTotalCoins) : 'Tip'}
+            </span>
+          </button>
+        )}
 
         <button
           type="button"
           onClick={onSave}
           aria-label={isSaved ? 'Remove bookmark' : 'Save post'}
-          className="flex flex-col items-center gap-1"
+          className="flex flex-col items-center gap-0.5 sm:gap-1"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-90 sm:h-11 sm:w-11">
             <Bookmark
-              className={`h-[24px] w-[24px] drop-shadow-sm transition-colors ${
- isSaved ? 'fill-[#D6B76A] text-[#D6B76A]' : 'text-[#F5F5F5]'
- }`}
+              className={`h-[22px] w-[22px] drop-shadow-sm transition-colors sm:h-[24px] sm:w-[24px] ${
+                isSaved ? 'fill-[#D6B76A] text-[#D6B76A]' : 'text-[#F5F5F5]'
+              }`}
             />
           </span>
           <span className="text-[10px] font-medium drop-shadow-sm">
@@ -898,56 +1455,95 @@ function ReelCard({
         <button
           type="button"
           onClick={onShare}
-          aria-label="Share post"
-          className="flex flex-col items-center gap-1"
+          aria-label="Share reel"
+          className="flex flex-col items-center gap-0.5 sm:gap-1"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90">
-            <Share2 className="h-[23px] w-[23px] drop-shadow-sm" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-90 sm:h-11 sm:w-11">
+            <Share2 className="h-[21px] w-[21px] drop-shadow-sm sm:h-[23px] sm:w-[23px]" />
           </span>
-          <span className="font-mono text-[11px] tabular-nums drop-shadow-sm">
+          <span className="font-mono text-[10px] tabular-nums drop-shadow-sm sm:text-[11px]">
             {formatCompactNumber(post.sharesCount)}
           </span>
         </button>
 
-        {!isSelf && (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label="More options"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#F5F5F5]/85 transition-colors hover:bg-[#0B1A16]/60 hover:text-[#F5F5F5]"
-            >
-              <MoreHorizontal className="h-5 w-5" />
-            </button>
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="More options"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#F5F5F5]/85 transition-colors hover:bg-[#0B1A16]/60 hover:text-[#F5F5F5]"
+          >
+            <MoreHorizontal className="h-5 w-5" />
+          </button>
 
-            {menuOpen && (
-              <div className="animate-view-in absolute bottom-10 right-0 z-30 w-40 overflow-hidden rounded-xl border border-[#21453A] bg-[#11251F] py-1 text-left text-xs text-[#F1F6F3] shadow-xl">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onReport();
-                  }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#17322A]"
-                >
-                  <Flag className="h-3.5 w-3.5 text-[#9CB4A9]" />
-                  Report post
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onBlock();
-                  }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#F28B8B] hover:bg-[#17322A]"
-                >
-                  <Ban className="h-3.5 w-3.5" />
-                  Block creator
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+          {menuOpen && (
+            <div className="animate-view-in absolute bottom-10 right-0 z-30 w-44 overflow-hidden rounded-xl border border-[#21453A] bg-[#11251F] py-1 text-left text-xs text-[#F1F6F3] shadow-xl">
+              {isSelf && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onEdit();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#17322A]"
+                  >
+                    <Edit3 className="h-3.5 w-3.5 text-[#D6B76A]" />
+                    Edit reel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onDelete();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#F28B8B] hover:bg-[#17322A]"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete reel
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onCopyLink();
+                }}
+                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#17322A]"
+              >
+                <Copy className="h-3.5 w-3.5 text-[#9CB4A9]" />
+                Copy link
+              </button>
+              {!isSelf && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onReport();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#17322A]"
+                  >
+                    <Flag className="h-3.5 w-3.5 text-[#9CB4A9]" />
+                    Report reel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onBlock();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#F28B8B] hover:bg-[#17322A]"
+                  >
+                    <Ban className="h-3.5 w-3.5" />
+                    Block creator
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );

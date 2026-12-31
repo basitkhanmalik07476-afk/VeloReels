@@ -30,7 +30,7 @@ export function ConfirmUsernameModal({
       }}
     >
       <div
-        className="animate-view-in w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] shadow-2xl"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6B76A]/45 bg-[#F5F0E4]">
@@ -92,7 +92,7 @@ export function UsernameSuccessModal({
       onClick={onDone}
     >
       <div
-        className="animate-view-in w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] shadow-2xl"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#26845F]/35 bg-[#EAF2ED]">
@@ -158,7 +158,7 @@ export function UsernameCooldownModal({
       onClick={onClose}
     >
       <div
-        className="animate-view-in w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] shadow-2xl"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6B76A]/40 bg-[#F5F0E4]">
