@@ -44,6 +44,11 @@ import {
 import { AiCreatorAssistant } from './AiCreatorAssistant.tsx';
 import { DraftsSchedulerPanel } from './DraftsSchedulerPanel.tsx';
 import { saveDraft } from '../lib/expansionDb.ts';
+import {
+  cleanupUnusedUpload,
+  uploadMediaDirect,
+  type DirectUploadStage,
+} from '../lib/upload.ts';
 
 const MIN_REEL_SEC = 15;
 const MAX_REEL_SEC = 45;
@@ -63,7 +68,7 @@ export function CreateStudioView({
   initialMode = 'record',
   initialMediaType = 'reel',
 }: CreateStudioViewProps) {
-  const { profile, getIdToken, refreshProfile } = useAuth();
+  const { profile, refreshProfile } = useAuth();
   const { showToast } = useToast();
 
   const [mode, setMode] = useState<'record' | 'upload'>(initialMode);
@@ -113,7 +118,9 @@ export function CreateStudioView({
   // Upload state
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStage, setUploadStage] = useState<DirectUploadStage>('preparing');
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const uploadAbortRef = useRef<AbortController | null>(null);
   const [draftsOpen, setDraftsOpen] = useState(false);
   const [savingDraft, setSavingDraft] = useState(false);
 
@@ -501,82 +508,53 @@ export function CreateStudioView({
       return;
     }
 
+    uploadAbortRef.current?.abort();
+    const controller = new AbortController();
+    uploadAbortRef.current = controller;
+
     setUploading(true);
-    setUploadProgress(5);
+    setUploadProgress(2);
+    setUploadStage('preparing');
     setUploadError(null);
 
+    let uploadedKeyOrUrl: string | null = null;
+    let postCreated = false;
+
     try {
-      const token = await getIdToken();
-      if (!token) throw new Error('Please sign in again before uploading.');
-
-      // 1. Validate metadata via backend pre-upload check
-      const metaRes = await fetch('/api/videos/upload-url', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          mediaType,
-          mimeType: selectedMime,
-          fileSize: selectedFile.size,
-          durationSec: mediaType === 'reel' ? effectiveDuration : 0,
-        }),
-      });
-      const metaData = (await metaRes.json()) as { ok: boolean; error?: string; uploadUrl?: string };
-      if (!metaRes.ok || !metaData.ok) {
-        throw new Error(metaData.error || 'Upload validation failed.');
-      }
-
-      setUploadProgress(15);
-
-      // 2. Upload binary with real XMLHttpRequest progress tracking
-      const formData = new FormData();
       const filename =
         selectedFile instanceof File
           ? selectedFile.name
-          : `reel_${Date.now()}.${selectedMime.includes('mp4') ? 'mp4' : 'webm'}`;
-      formData.append('file', selectedFile, filename);
-      formData.append('mediaType', mediaType);
-      formData.append('durationSec', String(mediaType === 'reel' ? effectiveDuration : 0));
+          : `${mediaType}_${Date.now()}.${
+              selectedMime.includes('mp4')
+                ? 'mp4'
+                : selectedMime.includes('jpeg')
+                ? 'jpg'
+                : selectedMime.includes('png')
+                ? 'png'
+                : selectedMime.includes('webp')
+                ? 'webp'
+                : 'webm'
+            }`;
 
-      const uploaded = await new Promise<{ mediaUrl: string; fileHash?: string; duplicate?: boolean }>(
-        (resolve, reject) => {
-          const xhr = new XMLHttpRequest();
-          xhr.open('POST', metaData.uploadUrl || '/api/media/upload');
-          xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-          xhr.upload.onprogress = (ev) => {
-            if (ev.lengthComputable) {
-              const pct = 15 + Math.round((ev.loaded / ev.total) * 70);
-              setUploadProgress(pct);
-            }
-          };
-          xhr.onload = () => {
-            try {
-              const parsed = JSON.parse(xhr.responseText) as {
-                ok: boolean;
-                error?: string;
-                mediaUrl?: string;
-                fileHash?: string;
-                duplicate?: boolean;
-              };
-              if (xhr.status >= 200 && xhr.status < 300 && parsed.ok && parsed.mediaUrl) {
-                resolve({ mediaUrl: parsed.mediaUrl, fileHash: parsed.fileHash, duplicate: parsed.duplicate });
-              } else {
-                reject(new Error(parsed.error || 'Upload failed.'));
-              }
-            } catch {
-              reject(new Error('Unexpected server response during upload.'));
-            }
-          };
-          xhr.onerror = () => reject(new Error('Network error during upload. Please retry.'));
-          xhr.send(formData);
-        }
-      );
+      // 1. Direct browser-to-Cloudflare R2 upload (single-PUT or multipart + server HeadObject verify)
+      const uploaded = await uploadMediaDirect(selectedFile, {
+        mediaType,
+        filename,
+        durationSec: mediaType === 'reel' ? effectiveDuration : 0,
+        onProgress: (pct) => setUploadProgress(pct),
+        onStage: (stage) => setUploadStage(stage),
+        signal: controller.signal,
+      });
 
-      setUploadProgress(92);
+      if (!uploaded.verified || !uploaded.mediaUrl) {
+        throw new Error('Upload could not be verified on cloud storage. Please retry.');
+      }
 
-      // 3. Extract thumbnail from edited frame & save metadata in Firestore
+      uploadedKeyOrUrl = uploaded.key || uploaded.mediaUrl;
+      setUploadStage('processing');
+      setUploadProgress(94);
+
+      // 2. Extract thumbnail from edited frame & save metadata in Firestore
       const thumbnailUrl = captureEditedThumbnail();
       await createPost({
         author: profile,
@@ -593,8 +571,10 @@ export function CreateStudioView({
         fileHash: uploaded.fileHash,
         visibility,
       });
+      postCreated = true;
 
       await refreshProfile();
+      setUploadStage('done');
       setUploadProgress(100);
       showToast(
         visibility === 'public'
@@ -614,10 +594,23 @@ export function CreateStudioView({
       setOverlayText('');
       onPostCreated();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Upload failed.';
+      // Clean up orphaned cloud object if upload succeeded but DB publish failed
+      if (uploadedKeyOrUrl && !postCreated) {
+        void cleanupUnusedUpload(uploadedKeyOrUrl);
+      }
+      const cancelled = controller.signal.aborted;
+      const msg = cancelled
+        ? 'Upload cancelled.'
+        : err instanceof Error
+        ? err.message
+        : 'Upload failed.';
+      setUploadStage(cancelled ? 'cancelled' : 'failed');
       setUploadError(msg);
-      showToast('Upload failed', 'error', msg);
+      showToast(cancelled ? 'Upload cancelled' : 'Upload failed', cancelled ? 'info' : 'error', msg);
     } finally {
+      if (uploadAbortRef.current === controller) {
+        uploadAbortRef.current = null;
+      }
       setUploading(false);
     }
   };
@@ -1386,9 +1379,26 @@ export function CreateStudioView({
 
             {uploading && (
               <div className="mt-4 space-y-1.5">
-                <div className="flex justify-between text-xs text-[#64748B]">
-                  <span>Uploading media...</span>
-                  <span className="font-mono tabular-nums">{uploadProgress}%</span>
+                <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
+                  <span>
+                    {uploadStage === 'preparing'
+                      ? 'Preparing upload...'
+                      : uploadStage === 'verifying'
+                      ? 'Verifying cloud upload...'
+                      : uploadStage === 'processing'
+                      ? 'Publishing post...'
+                      : 'Uploading directly to cloud...'}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono tabular-nums">{uploadProgress}%</span>
+                    <button
+                      type="button"
+                      onClick={() => uploadAbortRef.current?.abort()}
+                      className="font-semibold text-[#DC2626] hover:underline"
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                   <div

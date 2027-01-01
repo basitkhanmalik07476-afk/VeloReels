@@ -17,6 +17,7 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore';
 import { auth, db } from './firebase.ts';
+import { uploadMediaDirect, type DirectUploadMediaType } from './upload.ts';
 import {
   blockUser,
   createNotification,
@@ -828,87 +829,25 @@ async function postSingleFileWithRetry(
   file: File | Blob,
   filename: string,
   mediaType: string,
-  token: string,
   onProgress: (percent: number) => void,
   signal?: AbortSignal,
   maxRetries = 2
 ): Promise<{ url: string; key?: string; storage?: string; verified?: boolean }> {
-  let lastError: Error | null = null;
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    if (signal?.aborted) {
-      throw new Error('Upload cancelled.');
-    }
-    try {
-      const formData = new FormData();
-      formData.append('mediaType', mediaType);
-      formData.append('file', file, filename);
-
-      return await new Promise<{ url: string; key?: string; storage?: string; verified?: boolean }>(
-        (resolve, reject) => {
-          const xhr = new XMLHttpRequest();
-          const onAbort = () => xhr.abort();
-          signal?.addEventListener('abort', onAbort, { once: true });
-
-          xhr.open('POST', '/api/media/upload');
-          xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-          xhr.upload.onprogress = (ev) => {
-            if (ev.lengthComputable) {
-              onProgress(Math.round((ev.loaded / ev.total) * 100));
-            }
-          };
-          xhr.onload = () => {
-            signal?.removeEventListener('abort', onAbort);
-            try {
-              const json = JSON.parse(xhr.responseText || '{}') as {
-                ok?: boolean;
-                mediaUrl?: string;
-                url?: string;
-                key?: string;
-                storage?: string;
-                verified?: boolean;
-                error?: string;
-              };
-              if (xhr.status >= 200 && xhr.status < 300 && json.ok && (json.mediaUrl || json.url)) {
-                resolve({
-                  url: json.mediaUrl || json.url || '',
-                  key: json.key,
-                  storage: json.storage,
-                  verified: Boolean(json.verified),
-                });
-              } else {
-                const err = new Error(json.error || `Upload failed (${xhr.status})`);
-                if (xhr.status >= 400 && xhr.status < 500) {
-                  // Do not retry client validation errors
-                  (err as Error & { noRetry?: boolean }).noRetry = true;
-                }
-                reject(err);
-              }
-            } catch {
-              reject(new Error('Unexpected upload server response.'));
-            }
-          };
-          xhr.onerror = () => {
-            signal?.removeEventListener('abort', onAbort);
-            reject(new Error('Network error while uploading attachment.'));
-          };
-          xhr.onabort = () => {
-            signal?.removeEventListener('abort', onAbort);
-            const err = new Error('Upload cancelled.');
-            (err as Error & { noRetry?: boolean }).noRetry = true;
-            reject(err);
-          };
-          xhr.send(formData);
-        }
-      );
-    } catch (err) {
-      lastError = err instanceof Error ? err : new Error('Upload failed.');
-      if ((lastError as Error & { noRetry?: boolean }).noRetry || attempt === maxRetries) {
-        throw lastError;
-      }
-      await new Promise((r) => window.setTimeout(r, 600 * (attempt + 1)));
-    }
-  }
-  throw lastError || new Error('Upload failed.');
+  const safeMediaType: DirectUploadMediaType =
+    mediaType === 'voice' ? 'voice' : 'attachment';
+  const result = await uploadMediaDirect(file, {
+    mediaType: safeMediaType,
+    filename,
+    onProgress,
+    signal,
+    maxRetries,
+  });
+  return {
+    url: result.mediaUrl,
+    key: result.key,
+    storage: result.storage,
+    verified: Boolean(result.verified),
+  };
 }
 
 export async function verifyAttachmentExists(mediaUrl: string, key?: string): Promise<boolean> {
@@ -962,7 +901,6 @@ export async function uploadChatAttachmentWithProgress(
 
   const user = auth.currentUser;
   if (!user) throw new Error('Sign in required to upload attachments.');
-  const token = await user.getIdToken();
 
   let videoDurationSec: number | undefined;
   let thumbnailBlob: Blob | undefined;
@@ -980,7 +918,6 @@ export async function uploadChatAttachmentWithProgress(
     file,
     file.name,
     mediaType,
-    token,
     onProgress,
     options?.signal
   );
@@ -993,7 +930,6 @@ export async function uploadChatAttachmentWithProgress(
         thumbnailBlob,
         `thumb_${Date.now()}.jpg`,
         'attachment',
-        token,
         () => undefined,
         options?.signal,
         1

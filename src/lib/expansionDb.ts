@@ -18,6 +18,7 @@ import {
   runTransaction,
 } from 'firebase/firestore';
 import { db, auth } from './firebase.ts';
+import { uploadMediaDirect, type DirectUploadMediaType } from './upload.ts';
 import type { PublicProfile } from '../types.ts';
 import {
   DEFAULT_ECONOMY_CONFIG,
@@ -160,20 +161,33 @@ export async function callAiIdeas(payload: {
   return { items: json.items || [], audienceTip: json.audienceTip || '' };
 }
 
+const ALLOWED_EXPANSION_MEDIA_TYPES = new Set<DirectUploadMediaType>([
+  'reel',
+  'photo',
+  'post',
+  'avatar',
+  'cover',
+  'story',
+  'voice',
+  'community',
+  'gift',
+  'attachment',
+]);
+
 export async function uploadMediaAsset(file: File | Blob, mediaType: string, filename = 'upload.bin'): Promise<{ url: string; mimeType: string; size: number }> {
-  const token = await auth.currentUser?.getIdToken();
-  if (!token) throw new Error('Please sign in first.');
-  const form = new FormData();
-  form.append('mediaType', mediaType);
-  form.append('file', file, filename);
-  const res = await fetch('/api/media/upload', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
-    body: form,
+  const safeMediaType: DirectUploadMediaType = ALLOWED_EXPANSION_MEDIA_TYPES.has(
+    mediaType as DirectUploadMediaType
+  )
+    ? (mediaType as DirectUploadMediaType)
+    : 'attachment';
+  const result = await uploadMediaDirect(file, {
+    mediaType: safeMediaType,
+    filename,
   });
-  const json = await res.json();
-  if (!res.ok || !json.ok) throw new Error(json.error || 'Upload failed.');
-  return { url: json.mediaUrl, mimeType: json.mimeType, size: json.size };
+  if (!result.verified || !result.mediaUrl) {
+    throw new Error('Upload could not be verified on storage. Please retry.');
+  }
+  return { url: result.mediaUrl, mimeType: result.mimeType, size: result.size };
 }
 
 // -----------------------------------------------------------------------------

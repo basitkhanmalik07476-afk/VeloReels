@@ -7,7 +7,17 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
-import { S3Client, PutObjectCommand, DeleteObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
+import {
+  S3Client,
+  PutObjectCommand,
+  DeleteObjectCommand,
+  HeadObjectCommand,
+  CreateMultipartUploadCommand,
+  UploadPartCommand,
+  CompleteMultipartUploadCommand,
+  AbortMultipartUploadCommand,
+} from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { AccessToken } from 'livekit-server-sdk';
 import { GoogleGenAI } from '@google/genai';
 import { initializeApp, getApps, getApp } from 'firebase-admin/app';
@@ -953,6 +963,547 @@ app.post('/api/media/verify', requireAuth, mediaOpLimiter, async (req: Authentic
   res.json({ ok: true, exists: false, size: 0, storage: 'local' });
 });
 
+// -----------------------------------------------------------------------------
+// Direct Browser-to-Cloudflare R2 Presigned & Multipart Uploads
+// (Bypasses Vercel 4.5 MB request body limit; zero R2 secrets ever leave server)
+// -----------------------------------------------------------------------------
+const MULTIPART_THRESHOLD_BYTES = 8 * 1024 * 1024; // 8 MB
+const MULTIPART_PART_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB (above S3/R2 5 MB minimum)
+
+const DirectPresignSchema = z.object({
+  mediaType: z.enum(['reel', 'photo', 'post', 'avatar', 'cover', 'story', 'voice', 'community', 'gift', 'attachment']),
+  mimeType: z.string().min(3).max(120),
+  fileSize: z.number().int().positive(),
+  filename: z.string().max(240).optional().default(''),
+  durationSec: z.number().min(0).max(300).optional().default(0),
+  fileHash: z.string().max(128).optional().default(''),
+});
+
+const CompleteSingleSchema = z.object({
+  key: z.string().min(8).max(400),
+  mediaType: z.enum(['reel', 'photo', 'post', 'avatar', 'cover', 'story', 'voice', 'community', 'gift', 'attachment']),
+  expectedMime: z.string().min(3).max(120),
+  expectedSize: z.number().int().positive(),
+  fileHash: z.string().max(128).optional().default(''),
+});
+
+const SignPartsSchema = z.object({
+  key: z.string().min(8).max(400),
+  uploadId: z.string().min(4).max(400),
+  partNumbers: z.array(z.number().int().min(1).max(10000)).min(1).max(20),
+});
+
+const CompleteMultipartSchema = z.object({
+  key: z.string().min(8).max(400),
+  uploadId: z.string().min(4).max(400),
+  mediaType: z.enum(['reel', 'photo', 'post', 'avatar', 'cover', 'story', 'voice', 'community', 'gift', 'attachment']),
+  expectedMime: z.string().min(3).max(120),
+  expectedSize: z.number().int().positive(),
+  fileHash: z.string().max(128).optional().default(''),
+  parts: z
+    .array(
+      z.object({
+        partNumber: z.number().int().min(1).max(10000),
+        etag: z.string().min(1).max(200),
+      })
+    )
+    .min(1)
+    .max(10000),
+});
+
+const AbortMultipartSchema = z.object({
+  key: z.string().min(8).max(400),
+  uploadId: z.string().min(4).max(400),
+});
+
+function validateDirectUploadRequest(input: {
+  mediaType: string;
+  mimeType: string;
+  fileSize: number;
+  filename?: string;
+  durationSec?: number;
+}): { ok: true; effectiveMime: string; ext: string; maxBytes: number } | { ok: false; error: string } {
+  const originalLower = (input.filename || '').toLowerCase();
+  const extParts = originalLower.split('.').slice(1);
+  if (extParts.some((ext) => DANGEROUS_EXTENSIONS.has(`.${ext}`))) {
+    return { ok: false, error: 'Executable, script, or HTML/SVG files are not allowed.' };
+  }
+
+  let effectiveMime = input.mimeType.toLowerCase().trim();
+  const isKnownMime =
+    ALLOWED_VIDEO_MIMES.has(effectiveMime) ||
+    ALLOWED_IMAGE_MIMES.has(effectiveMime) ||
+    ALLOWED_AUDIO_MIMES.has(effectiveMime) ||
+    ALLOWED_DOC_MIMES.has(effectiveMime);
+
+  if (!isKnownMime && input.filename) {
+    const inferred = EXT_TO_MIME[path.extname(originalLower)];
+    if (inferred) effectiveMime = inferred;
+  }
+
+  const isVideo = ALLOWED_VIDEO_MIMES.has(effectiveMime);
+  const isAudio = ALLOWED_AUDIO_MIMES.has(effectiveMime);
+  const isDoc = ALLOWED_DOC_MIMES.has(effectiveMime);
+  const isImage = ALLOWED_IMAGE_MIMES.has(effectiveMime);
+  const isProfileImage = input.mediaType === 'avatar' || input.mediaType === 'cover';
+
+  if (input.mediaType === 'reel') {
+    if (!isVideo) return { ok: false, error: 'Reels must be MP4, WebM, MOV, or OGG video.' };
+    const dur = Number(input.durationSec || 0);
+    if (!Number.isFinite(dur) || dur < 15 || dur > 45) {
+      return { ok: false, error: 'Reels must be between 15 and 45 seconds long.' };
+    }
+  }
+  if (input.mediaType === 'voice' && !isAudio) {
+    return { ok: false, error: 'Voice messages must be WebM, OGG, MP3, M4A, WAV, or AAC audio.' };
+  }
+  if (isProfileImage && !PROFILE_IMAGE_MIMES.has(effectiveMime)) {
+    return { ok: false, error: 'Profile and cover images must be JPG, PNG, or WebP.' };
+  }
+  if (!isVideo && !isAudio && !isDoc && !isImage) {
+    return { ok: false, error: 'Unsupported format. Upload image, video, audio, PDF, DOC, DOCX, XLS, XLSX, CSV, or TXT.' };
+  }
+
+  const maxMb = isVideo ? MAX_VIDEO_MB : isAudio ? MAX_AUDIO_MB : isDoc ? MAX_DOC_MB : MAX_IMAGE_MB;
+  const maxBytes = maxMb * 1024 * 1024;
+  if (input.fileSize <= 0) return { ok: false, error: 'Selected file is empty.' };
+  if (input.fileSize > maxBytes) {
+    return { ok: false, error: `File exceeds the ${maxMb} MB upload limit.` };
+  }
+
+  const ext = MIME_TO_EXT[effectiveMime] || '.bin';
+  return { ok: true, effectiveMime, ext, maxBytes };
+}
+
+function buildOwnedR2Key(mediaType: string, uid: string, ext: string): { key: string; filename: string } {
+  const safeType = ALLOWED_UPLOAD_TYPES.has(mediaType) ? mediaType : 'post';
+  const safeExt = /^\.[a-z0-9]{1,8}$/.test(ext) ? ext : '.bin';
+  const safeUid = uid.replace(/[^a-zA-Z0-9_\-]/g, '');
+  const filename = `${safeType}_${Date.now()}_${crypto.randomBytes(12).toString('hex')}${safeExt}`;
+  return { key: `veloreels/${safeType}/${safeUid}/${filename}`, filename };
+}
+
+function assertKeyOwnedByUser(key: string, uid: string): boolean {
+  if (!key || key.includes('..') || !/^[a-zA-Z0-9_.\-\/]+$/.test(key)) return false;
+  const safeUid = uid.replace(/[^a-zA-Z0-9_\-]/g, '');
+  if (!safeUid) return false;
+  const parts = key.split('/');
+  return parts.length === 4 && parts[0] === 'veloreels' && ALLOWED_UPLOAD_TYPES.has(parts[1]) && parts[2] === safeUid;
+}
+
+function isAllowedDirectMime(mimeType: string): boolean {
+  const m = mimeType.toLowerCase().split(';')[0].trim();
+  return (
+    ALLOWED_VIDEO_MIMES.has(m) ||
+    ALLOWED_IMAGE_MIMES.has(m) ||
+    ALLOWED_AUDIO_MIMES.has(m) ||
+    ALLOWED_DOC_MIMES.has(m)
+  );
+}
+
+function getMaxBytesForMime(mimeType: string): number {
+  const m = mimeType.toLowerCase().split(';')[0].trim();
+  if (ALLOWED_VIDEO_MIMES.has(m)) return MAX_VIDEO_MB * 1024 * 1024;
+  if (ALLOWED_AUDIO_MIMES.has(m)) return MAX_AUDIO_MB * 1024 * 1024;
+  if (ALLOWED_DOC_MIMES.has(m)) return MAX_DOC_MB * 1024 * 1024;
+  return MAX_IMAGE_MB * 1024 * 1024;
+}
+
+// 1. Presigned single-PUT URL (or duplicate hit / proxy fallback when R2 unset)
+app.post('/api/media/presign', requireAuth, uploadLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  const parsed = DirectPresignSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid upload request metadata.' });
+    return;
+  }
+
+  const check = validateDirectUploadRequest(parsed.data);
+  if (!check.ok) {
+    logSecurityEvent('presign_validation_rejected', { uid: req.user?.uid, mediaType: parsed.data.mediaType });
+    res.status(400).json({ ok: false, error: check.error });
+    return;
+  }
+
+  const uid = req.user!.uid;
+  const { mediaType, fileSize, fileHash } = parsed.data;
+
+  // If R2 is not configured, instruct client to use local Express proxy gateway
+  if (!r2Client || !isR2Enabled) {
+    res.json({
+      ok: true,
+      mode: 'proxy',
+      uploadUrl: '/api/media/upload',
+      mimeType: check.effectiveMime,
+      maxBytes: check.maxBytes,
+    });
+    return;
+  }
+
+  // Per-owner duplicate check against R2 HEAD verification
+  const ownerDigestKey = fileHash ? `${uid}:${fileHash}` : '';
+  if (ownerDigestKey && uploadedHashes.has(ownerDigestKey)) {
+    const existing = uploadedHashes.get(ownerDigestKey)!;
+    if (existing.storage === 'r2') {
+      try {
+        const head = await r2Client.send(
+          new HeadObjectCommand({ Bucket: R2_BUCKET_NAME, Key: existing.key })
+        );
+        if (Number(head.ContentLength || 0) > 0) {
+          res.json({
+            ok: true,
+            mode: 'duplicate',
+            verified: true,
+            storage: 'r2',
+            key: existing.key,
+            mediaUrl: existing.url,
+            filename: existing.filename,
+            mimeType: existing.mimeType,
+            size: existing.size,
+            fileHash,
+          });
+          return;
+        }
+      } catch {
+        uploadedHashes.delete(ownerDigestKey);
+      }
+    }
+  }
+
+  // Advise multipart mode for large files (> 8 MB)
+  if (fileSize > MULTIPART_THRESHOLD_BYTES) {
+    res.json({
+      ok: true,
+      mode: 'multipart',
+      partSize: MULTIPART_PART_SIZE_BYTES,
+      mimeType: check.effectiveMime,
+      maxBytes: check.maxBytes,
+    });
+    return;
+  }
+
+  try {
+    const { key, filename } = buildOwnedR2Key(mediaType, uid, check.ext);
+    const cmd = new PutObjectCommand({
+      Bucket: R2_BUCKET_NAME,
+      Key: key,
+      ContentType: check.effectiveMime,
+      ContentLength: fileSize,
+      CacheControl: 'public, max-age=31536000, immutable',
+    });
+    const uploadUrl = await getSignedUrl(r2Client, cmd, { expiresIn: 600 });
+    const publicUrl = `${R2_PUBLIC_BASE_URL}/${key}`;
+
+    res.json({
+      ok: true,
+      mode: 'presigned_put',
+      uploadUrl,
+      method: 'PUT',
+      headers: {
+        'Content-Type': check.effectiveMime,
+      },
+      key,
+      filename,
+      publicUrl,
+      mimeType: check.effectiveMime,
+      expiresInSec: 600,
+    });
+  } catch (err) {
+    console.error('R2 presign error:', err instanceof Error ? err.message : 'presign failed');
+    res.status(502).json({ ok: false, error: 'Could not prepare cloud upload URL. Please retry.' });
+  }
+});
+
+// 2. Verify a direct single-PUT object in R2 before any DB record is created
+app.post('/api/media/complete', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  if (!r2Client || !isR2Enabled) {
+    res.status(503).json({ ok: false, error: 'Cloudflare R2 storage is not configured.' });
+    return;
+  }
+
+  const parsed = CompleteSingleSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid upload verification payload.' });
+    return;
+  }
+
+  const uid = req.user!.uid;
+  const { key, expectedMime, expectedSize, fileHash } = parsed.data;
+  if (!assertKeyOwnedByUser(key, uid)) {
+    logSecurityEvent('media_complete_forbidden', { uid });
+    res.status(403).json({ ok: false, error: 'Not authorized to verify this upload.' });
+    return;
+  }
+
+  try {
+    const head = await r2Client.send(new HeadObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key }));
+    const actualSize = Number(head.ContentLength || 0);
+    const actualMime = String(head.ContentType || expectedMime).toLowerCase().trim();
+    const maxBytes = getMaxBytesForMime(expectedMime);
+
+    if (actualSize <= 0) {
+      res.status(400).json({ ok: false, verified: false, error: 'Uploaded file appears empty in storage.' });
+      return;
+    }
+    if (!isAllowedDirectMime(actualMime) || !isAllowedDirectMime(expectedMime)) {
+      await r2Client.send(new DeleteObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key })).catch(() => undefined);
+      logSecurityEvent('media_complete_mime_rejected', { uid, actualMime });
+      res.status(400).json({ ok: false, verified: false, error: 'Uploaded file type is not permitted.' });
+      return;
+    }
+    if (actualSize > maxBytes || actualSize !== expectedSize) {
+      // Remove mismatched/tampered object from R2 immediately
+      await r2Client.send(new DeleteObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key })).catch(() => undefined);
+      logSecurityEvent('media_complete_size_mismatch', { uid, actualSize, expectedSize });
+      res.status(400).json({ ok: false, verified: false, error: 'Uploaded file size did not match validation.' });
+      return;
+    }
+
+    const filename = key.split('/').pop() || key;
+    const publicUrl = `${R2_PUBLIC_BASE_URL}/${key}`;
+    if (fileHash) {
+      setBoundedMap(uploadedHashes, `${uid}:${fileHash}`, {
+        filename,
+        key,
+        url: publicUrl,
+        mimeType: actualMime,
+        size: actualSize,
+        storage: 'r2',
+        createdAt: new Date().toISOString(),
+      });
+    }
+    setBoundedMap(uploadedOwners, key, uid);
+
+    res.json({
+      ok: true,
+      verified: true,
+      storage: 'r2',
+      key,
+      mediaUrl: publicUrl,
+      filename,
+      mimeType: actualMime,
+      size: actualSize,
+      fileHash: fileHash || undefined,
+    });
+  } catch (err) {
+    console.error('R2 verify-complete error:', err instanceof Error ? err.message : 'head failed');
+    res.status(404).json({ ok: false, verified: false, error: 'Uploaded file could not be verified in cloud storage.' });
+  }
+});
+
+// 3. Initiate true S3/R2 Multipart Upload for large videos
+app.post('/api/media/multipart/init', requireAuth, uploadLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  if (!r2Client || !isR2Enabled) {
+    res.status(503).json({ ok: false, error: 'Cloudflare R2 storage is not configured for multipart uploads.' });
+    return;
+  }
+
+  const parsed = DirectPresignSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid multipart upload metadata.' });
+    return;
+  }
+
+  const check = validateDirectUploadRequest(parsed.data);
+  if (!check.ok) {
+    res.status(400).json({ ok: false, error: check.error });
+    return;
+  }
+
+  const uid = req.user!.uid;
+  const { key, filename } = buildOwnedR2Key(parsed.data.mediaType, uid, check.ext);
+  const partSize = MULTIPART_PART_SIZE_BYTES;
+  const totalParts = Math.ceil(parsed.data.fileSize / partSize);
+
+  try {
+    const created = await r2Client.send(
+      new CreateMultipartUploadCommand({
+        Bucket: R2_BUCKET_NAME,
+        Key: key,
+        ContentType: check.effectiveMime,
+        CacheControl: 'public, max-age=31536000, immutable',
+      })
+    );
+    if (!created.UploadId) {
+      throw new Error('R2 did not return an UploadId.');
+    }
+
+    res.json({
+      ok: true,
+      uploadId: created.UploadId,
+      key,
+      filename,
+      publicUrl: `${R2_PUBLIC_BASE_URL}/${key}`,
+      partSize,
+      totalParts,
+      mimeType: check.effectiveMime,
+    });
+  } catch (err) {
+    console.error('R2 multipart init error:', err instanceof Error ? err.message : 'init failed');
+    res.status(502).json({ ok: false, error: 'Could not start large video upload. Please retry.' });
+  }
+});
+
+// 4. Sign batches of multipart UploadPart URLs
+app.post('/api/media/multipart/sign-parts', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  if (!r2Client || !isR2Enabled) {
+    res.status(503).json({ ok: false, error: 'Cloudflare R2 storage is not configured.' });
+    return;
+  }
+
+  const parsed = SignPartsSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid part signing request.' });
+    return;
+  }
+
+  const uid = req.user!.uid;
+  const { key, uploadId, partNumbers } = parsed.data;
+  if (!assertKeyOwnedByUser(key, uid)) {
+    logSecurityEvent('multipart_sign_forbidden', { uid });
+    res.status(403).json({ ok: false, error: 'Not authorized to sign parts for this upload.' });
+    return;
+  }
+
+  try {
+    const parts = await Promise.all(
+      partNumbers.map(async (partNumber) => {
+        const cmd = new UploadPartCommand({
+          Bucket: R2_BUCKET_NAME,
+          Key: key,
+          UploadId: uploadId,
+          PartNumber: partNumber,
+        });
+        const url = await getSignedUrl(r2Client, cmd, { expiresIn: 900 });
+        return { partNumber, url };
+      })
+    );
+    res.json({ ok: true, parts, expiresInSec: 900 });
+  } catch (err) {
+    console.error('R2 sign-parts error:', err instanceof Error ? err.message : 'sign failed');
+    res.status(502).json({ ok: false, error: 'Could not sign upload chunks. Please retry.' });
+  }
+});
+
+// 5. Complete & HEAD-verify multipart upload in R2
+app.post('/api/media/multipart/complete', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  if (!r2Client || !isR2Enabled) {
+    res.status(503).json({ ok: false, error: 'Cloudflare R2 storage is not configured.' });
+    return;
+  }
+
+  const parsed = CompleteMultipartSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid multipart completion request.' });
+    return;
+  }
+
+  const uid = req.user!.uid;
+  const { key, uploadId, expectedMime, expectedSize, fileHash, parts } = parsed.data;
+  if (!assertKeyOwnedByUser(key, uid)) {
+    logSecurityEvent('multipart_complete_forbidden', { uid });
+    res.status(403).json({ ok: false, error: 'Not authorized to complete this upload.' });
+    return;
+  }
+
+  const sortedParts = [...parts]
+    .sort((a, b) => a.partNumber - b.partNumber)
+    .map((p) => ({
+      PartNumber: p.partNumber,
+      ETag: p.etag.startsWith('"') ? p.etag : `"${p.etag.replace(/^"+|"+$/g, '')}"`,
+    }));
+
+  try {
+    await r2Client.send(
+      new CompleteMultipartUploadCommand({
+        Bucket: R2_BUCKET_NAME,
+        Key: key,
+        UploadId: uploadId,
+        MultipartUpload: { Parts: sortedParts },
+      })
+    );
+
+    const head = await r2Client.send(new HeadObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key }));
+    const actualSize = Number(head.ContentLength || 0);
+    const actualMime = String(head.ContentType || expectedMime).toLowerCase().trim();
+    const maxBytes = getMaxBytesForMime(expectedMime);
+
+    if (!isAllowedDirectMime(actualMime) || !isAllowedDirectMime(expectedMime)) {
+      await r2Client.send(new DeleteObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key })).catch(() => undefined);
+      logSecurityEvent('multipart_mime_rejected', { uid, actualMime });
+      res.status(400).json({ ok: false, verified: false, error: 'Completed file type is not permitted.' });
+      return;
+    }
+    if (actualSize <= 0 || actualSize > maxBytes || actualSize !== expectedSize) {
+      await r2Client.send(new DeleteObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key })).catch(() => undefined);
+      logSecurityEvent('multipart_size_mismatch', { uid, actualSize, expectedSize });
+      res.status(400).json({ ok: false, verified: false, error: 'Completed file size did not pass verification.' });
+      return;
+    }
+
+    const filename = key.split('/').pop() || key;
+    const publicUrl = `${R2_PUBLIC_BASE_URL}/${key}`;
+    if (fileHash) {
+      setBoundedMap(uploadedHashes, `${uid}:${fileHash}`, {
+        filename,
+        key,
+        url: publicUrl,
+        mimeType: expectedMime.toLowerCase(),
+        size: actualSize,
+        storage: 'r2',
+        createdAt: new Date().toISOString(),
+      });
+    }
+    setBoundedMap(uploadedOwners, key, uid);
+
+    res.json({
+      ok: true,
+      verified: true,
+      storage: 'r2',
+      key,
+      mediaUrl: publicUrl,
+      filename,
+      mimeType: expectedMime.toLowerCase(),
+      size: actualSize,
+      fileHash: fileHash || undefined,
+    });
+  } catch (err) {
+    console.error('R2 multipart complete error:', err instanceof Error ? err.message : 'complete failed');
+    res.status(502).json({ ok: false, verified: false, error: 'Could not finalize and verify large video upload.' });
+  }
+});
+
+// 6. Abort abandoned or failed multipart uploads (zero orphaned chunks)
+app.post('/api/media/multipart/abort', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
+  if (!r2Client || !isR2Enabled) {
+    res.json({ ok: true, aborted: false });
+    return;
+  }
+  const parsed = AbortMultipartSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ ok: false, error: 'Invalid abort request.' });
+    return;
+  }
+  const uid = req.user!.uid;
+  const { key, uploadId } = parsed.data;
+  if (!assertKeyOwnedByUser(key, uid)) {
+    logSecurityEvent('multipart_abort_forbidden', { uid });
+    res.status(403).json({ ok: false, error: 'Not authorized to abort this upload.' });
+    return;
+  }
+  try {
+    await r2Client.send(
+      new AbortMultipartUploadCommand({
+        Bucket: R2_BUCKET_NAME,
+        Key: key,
+        UploadId: uploadId,
+      })
+    );
+    res.json({ ok: true, aborted: true });
+  } catch {
+    res.json({ ok: true, aborted: false });
+  }
+});
+
 // LiveKit secure server-side token generation for authorized 1:1 calls
 const LiveKitTokenSchema = z.object({
   callId: z.string().min(4).max(128).regex(/^[a-zA-Z0-9_\-]+$/),
@@ -1485,7 +2036,15 @@ app.get('/api/docs', (_req, res) => {
       { method: 'GET', path: '/api/time', auth: 'none', description: 'Authoritative server clock for cooldowns' },
       { method: 'POST', path: '/api/username/validate', auth: 'none', description: 'Validate username format and reserved names' },
       { method: 'POST', path: '/api/videos/upload-url', auth: 'Bearer Firebase ID Token', description: 'Validate media upload metadata & duplicate hash' },
-      { method: 'POST', path: '/api/media/upload', auth: 'Bearer Firebase ID Token', description: 'Upload video, image, audio voice note, PDF, or TXT' },
+      { method: 'POST', path: '/api/media/presign', auth: 'Bearer Firebase ID Token', description: 'Issue presigned R2 PUT URL or direct multipart plan' },
+      { method: 'POST', path: '/api/media/complete', auth: 'Bearer Firebase ID Token', description: 'Verify single-PUT object via HeadObject before DB save' },
+      { method: 'POST', path: '/api/media/multipart/init', auth: 'Bearer Firebase ID Token', description: 'Start R2 multipart upload for large files (>8 MB)' },
+      { method: 'POST', path: '/api/media/multipart/sign-parts', auth: 'Bearer Firebase ID Token', description: 'Batch-sign R2 UploadPart URLs' },
+      { method: 'POST', path: '/api/media/multipart/complete', auth: 'Bearer Firebase ID Token', description: 'Finalize multipart upload and verify object via HeadObject' },
+      { method: 'POST', path: '/api/media/multipart/abort', auth: 'Bearer Firebase ID Token', description: 'Abort and clean up failed/cancelled multipart upload' },
+      { method: 'POST', path: '/api/media/verify', auth: 'Bearer Firebase ID Token', description: 'Verify stored media object exists' },
+      { method: 'POST', path: '/api/media/delete', auth: 'Bearer Firebase ID Token', description: 'Delete owner-scoped uploaded media object' },
+      { method: 'POST', path: '/api/media/upload', auth: 'Bearer Firebase ID Token', description: 'Legacy/local-dev proxy upload when R2 is unset' },
       { method: 'GET', path: '/api/media/:filename', auth: 'none', description: 'HTTP Range streaming for video/audio/images' },
       { method: 'POST', path: '/api/ai/caption', auth: 'Bearer Firebase ID Token', description: 'Generate captions via Gemini Interactions API' },
       { method: 'POST', path: '/api/ai/hashtags', auth: 'Bearer Firebase ID Token', description: 'Generate relevant hashtags via Gemini' },
