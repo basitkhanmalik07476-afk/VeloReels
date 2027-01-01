@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -107,6 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isNewAccount, setIsNewAccount] = useState(false);
   const [pendingReferralRewards, setPendingReferralRewards] = useState<PendingReferralReward[]>([]);
   const [unseenTierUpgrade, setUnseenTierUpgrade] = useState<TierUpgradeRecord | null>(null);
+  const syncingUidRef = useRef<string | null>(null);
 
   const dismissNewAccountSetup = useCallback(() => {
     setIsNewAccount(false);
@@ -182,6 +184,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      if (syncingUidRef.current === user.uid) return;
+      syncingUidRef.current = user.uid;
       try {
         const stored = readStoredRef();
         const refCode = pendingReferral || stored.code;
@@ -204,6 +208,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void checkGamification(user.uid, data.profile, data.wallet);
       } catch (err) {
         console.error('Failed to sync user account:', err);
+      } finally {
+        if (syncingUidRef.current === user.uid) syncingUidRef.current = null;
       }
     },
     [checkGamification]

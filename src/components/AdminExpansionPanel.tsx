@@ -93,7 +93,7 @@ export function AdminExpansionPanel() {
 
       {section === 'flags' && (
         <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#064E3B]">Platform Module Toggles</h3>
+          <h3 className="text-sm font-semibold text-[#6EE7B7]">Platform Module Toggles</h3>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {(Object.keys(DEFAULT_FEATURE_FLAGS) as Array<keyof FeatureFlagsConfig>)
               .filter((k) => typeof DEFAULT_FEATURE_FLAGS[k] === 'boolean')
@@ -117,7 +117,7 @@ export function AdminExpansionPanel() {
 
       {section === 'economy' && (
         <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-[#064E3B]">Creator Earnings & Withdrawal Rules</h3>
+          <h3 className="text-sm font-semibold text-[#6EE7B7]">Creator Earnings & Withdrawal Rules</h3>
           <div className="grid gap-3 sm:grid-cols-2 text-xs">
             <label className="space-y-1">
               <span className="text-[#94A3B8]">Creator Revenue Share (%)</span>
@@ -144,14 +144,14 @@ export function AdminExpansionPanel() {
 
       {section === 'gifts' && (
         <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#064E3B]">Virtual Gifts Catalog</h3>
+          <h3 className="text-sm font-semibold text-[#6EE7B7]">Virtual Gifts Catalog</h3>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {gifts.map((gift) => (
               <div key={gift.id} className="flex items-center justify-between gap-2 rounded-xl border border-[#244438] p-3 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{gift.emoji}</span>
                   <div>
-                    <p className="font-semibold text-[#064E3B]">{gift.name}</p>
+                    <p className="font-semibold text-[#6EE7B7]">{gift.name}</p>
                     <p className="text-[11px] text-[#94A3B8]">{gift.coinPrice} coins</p>
                   </div>
                 </div>
@@ -178,7 +178,7 @@ export function AdminExpansionPanel() {
       {section === 'integrations' && (
         <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#064E3B]">Read-Only External Service Status</h3>
+            <h3 className="text-sm font-semibold text-[#6EE7B7]">Read-Only External Service Status</h3>
             <p className="text-[11px] text-[#94A3B8]">API keys and secrets are configured exclusively via server environment variables.</p>
           </div>
           {integrations && (
@@ -203,7 +203,7 @@ export function AdminExpansionPanel() {
           )}
           <div className="space-y-1.5 rounded-xl bg-[#0B1411] p-3 text-[11px] text-[#4E5C55]">
             {Object.entries(notes).map(([k, v]) => (
-              <p key={k}><strong className="capitalize text-[#064E3B]">{k}:</strong> {v}</p>
+              <p key={k}><strong className="capitalize text-[#6EE7B7]">{k}:</strong> {v}</p>
             ))}
           </div>
         </div>

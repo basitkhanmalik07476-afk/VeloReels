@@ -1,27 +1,53 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext.tsx';
 import { TierCacheProvider, useTierCache } from './contexts/TierCacheContext.tsx';
 import { StoriesProvider } from './contexts/StoriesContext.tsx';
 import { ToastProvider, useToast } from './contexts/ToastContext.tsx';
+import { ThemeProvider } from './contexts/ThemeContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { AuthGateModal } from './components/AuthGateModal.tsx';
 import { HomeFeedView } from './components/HomeFeedView.tsx';
-import { ReelsFeedView } from './components/ReelsFeedView.tsx';
-import { DiscoverView } from './components/DiscoverView.tsx';
-import { MessagesView } from './components/MessagesView.tsx';
-import { CreateStudioView } from './components/CreateStudioView.tsx';
 import { CreateMenuModal } from './components/CreateMenuModal.tsx';
 import { CreatePostModal } from './components/CreatePostModal.tsx';
 import { CreateStoryModal, GlobalStoryViewer } from './components/StoriesBar.tsx';
-import { TasksView } from './components/TasksView.tsx';
-import { WalletView } from './components/WalletView.tsx';
-import { ReferralsView } from './components/ReferralsView.tsx';
-import { ProfileView } from './components/ProfileView.tsx';
-import { NotificationsView } from './components/NotificationsView.tsx';
-import { AdminDashboardView } from './components/AdminDashboardView.tsx';
-import { CommunitiesView } from './components/CommunitiesView.tsx';
-import { LiveStreamView } from './components/LiveStreamView.tsx';
+
+const ReelsFeedView = lazy(() =>
+  import('./components/ReelsFeedView.tsx').then((m) => ({ default: m.ReelsFeedView }))
+);
+const DiscoverView = lazy(() =>
+  import('./components/DiscoverView.tsx').then((m) => ({ default: m.DiscoverView }))
+);
+const MessagesView = lazy(() =>
+  import('./components/MessagesView.tsx').then((m) => ({ default: m.MessagesView }))
+);
+const CreateStudioView = lazy(() =>
+  import('./components/CreateStudioView.tsx').then((m) => ({ default: m.CreateStudioView }))
+);
+const TasksView = lazy(() =>
+  import('./components/TasksView.tsx').then((m) => ({ default: m.TasksView }))
+);
+const WalletView = lazy(() =>
+  import('./components/WalletView.tsx').then((m) => ({ default: m.WalletView }))
+);
+const ReferralsView = lazy(() =>
+  import('./components/ReferralsView.tsx').then((m) => ({ default: m.ReferralsView }))
+);
+const ProfileView = lazy(() =>
+  import('./components/ProfileView.tsx').then((m) => ({ default: m.ProfileView }))
+);
+const NotificationsView = lazy(() =>
+  import('./components/NotificationsView.tsx').then((m) => ({ default: m.NotificationsView }))
+);
+const AdminDashboardView = lazy(() =>
+  import('./components/AdminDashboardView.tsx').then((m) => ({ default: m.AdminDashboardView }))
+);
+const CommunitiesView = lazy(() =>
+  import('./components/CommunitiesView.tsx').then((m) => ({ default: m.CommunitiesView }))
+);
+const LiveStreamView = lazy(() =>
+  import('./components/LiveStreamView.tsx').then((m) => ({ default: m.LiveStreamView }))
+);
 import { UsernameSetupModal } from './components/UsernameSetupModal.tsx';
 import { ModalPortal } from './components/ModalPortal.tsx';
 import { Avatar } from './components/Avatar.tsx';
@@ -146,7 +172,7 @@ function VeloReelsApp() {
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [feedRefreshSignal, setFeedRefreshSignal] = useState(0);
   const [incomingCall, setIncomingCall] = useState<CallRecord | null>(null);
-  const [dismissedCallIds, setDismissedCallIds] = useState<Set<string>>(() => new Set());
+  const dismissedCallIdsRef = useRef<Set<string>>(new Set());
 
   // Connected navigation & shared post modal state
   const [initialReelId, setInitialReelId] = useState<string | null>(initialRoute.reelId);
@@ -182,16 +208,6 @@ function VeloReelsApp() {
     const targetUrl = search ? `${base}?${search}` : base;
     if (window.location.pathname + window.location.search !== targetUrl) {
       window.history.pushState({ view }, '', targetUrl);
-    }
-  }, []);
-
-  // Enforce permanent Light Theme and clear any previously saved dark preference
-  useEffect(() => {
-    document.documentElement.classList.remove('dark');
-    try {
-      localStorage.removeItem('veloreels_theme_v2');
-    } catch {
-      // ignore storage errors
     }
   }, []);
 
@@ -249,14 +265,14 @@ function VeloReelsApp() {
       return;
     }
     const unsub = subscribeIncomingCalls(profile.uid, (call) => {
-      if (!call || dismissedCallIds.has(call.id)) {
+      if (!call || dismissedCallIdsRef.current.has(call.id)) {
         setIncomingCall((prev) => (prev && (!call || prev.id !== call.id) ? prev : null));
         return;
       }
       setIncomingCall(call);
     });
     return () => unsub();
-  }, [profile?.uid, dismissedCallIds]);
+  }, [profile?.uid]);
 
   // Real-time unread direct messages count from Firestore conversations
   useEffect(() => {
@@ -409,6 +425,11 @@ function VeloReelsApp() {
       onOpenCreateMenu={() => setCreateMenuOpen(true)}
       onSearch={() => handleSearchTag('')}
     >
+      <Suspense
+        fallback={
+          <div className="p-8 text-center text-sm text-[var(--vr-muted)]">Loading...</div>
+        }
+      >
       {activeView === 'feed' && (
         <HomeFeedView
           refreshSignal={feedRefreshSignal}
@@ -505,6 +526,7 @@ function VeloReelsApp() {
         />
       )}
       {activeView === 'admin' && <AdminDashboardView />}
+      </Suspense>
 
       <GlobalStoryViewer onViewCreator={handleViewCreator} />
 
@@ -557,7 +579,7 @@ function VeloReelsApp() {
               pushRoute(activeView);
             }}
             aria-label="Close shared post"
-            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1A16]/70 text-white hover:bg-[#0B1A16]"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411]/75 text-white hover:bg-[#0B1411]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -574,7 +596,7 @@ function VeloReelsApp() {
           ) : (
             <div>
               {sharedPostState.post.mediaUrl && (
-                <div className="max-h-[55vh] w-full bg-[#0B1A16]">
+                <div className="max-h-[55vh] w-full bg-[#0B1411]">
                   {sharedPostState.post.mediaType === 'reel' ||
                   /\.(mp4|webm|mov|ogv)(\?|$)/i.test(sharedPostState.post.mediaUrl) ? (
                     <video
@@ -622,12 +644,12 @@ function VeloReelsApp() {
                   </h3>
                 )}
                 {sharedPostState.post.caption && (
-                  <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#46554E]">
+                  <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#E2E8F0]">
                     {sharedPostState.post.caption}
                   </p>
                 )}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#244438] pt-3">
-                  <span className="font-mono text-[11px] tabular-nums text-[#7C9289]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
                     {sharedPostState.post.tipsTotalCoins
                       ? `${sharedPostState.post.tipsTotalCoins.toLocaleString()} coins tipped`
                       : `${(sharedPostState.post.viewsCount || 0).toLocaleString()} views · ${(sharedPostState.post.sharesCount || 0).toLocaleString()} shares`}
@@ -650,7 +672,7 @@ function VeloReelsApp() {
                               ? setTipSharedPost(sharedPostState.post)
                               : setAuthModalOpen(true)
                           }
-                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#172B23]/85 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
+                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#12221B]/90 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
                         >
                           <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                           Tip creator
@@ -795,7 +817,7 @@ function VeloReelsApp() {
           myProfile={profile}
           role="callee"
           onClose={() => {
-            setDismissedCallIds((prev) => new Set(prev).add(incomingCall.id));
+            dismissedCallIdsRef.current.add(incomingCall.id);
             setIncomingCall(null);
           }}
           onToast={(m, t) => showToast(m, t)}
@@ -808,15 +830,17 @@ function VeloReelsApp() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <ToastProvider>
-        <AuthProvider>
-          <TierCacheProvider>
-            <StoriesProvider>
-              <VeloReelsApp />
-            </StoriesProvider>
-          </TierCacheProvider>
-        </AuthProvider>
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <TierCacheProvider>
+              <StoriesProvider>
+                <VeloReelsApp />
+              </StoriesProvider>
+            </TierCacheProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

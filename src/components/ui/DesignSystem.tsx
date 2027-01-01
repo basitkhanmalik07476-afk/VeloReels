@@ -255,7 +255,7 @@ export function NotificationBadge({
       : 'bg-[#2563EB] text-[#F8FAFC]';
   return (
     <span
-      className={`animate-checkin-pop inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 font-mono text-[10px] font-bold leading-none ring-2 ring-[#0B1411] tabular-nums ${palette} ${className}`}
+      className={`animate-checkin-pop inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 font-mono text-[10px] font-bold leading-none ring-2 ring-[var(--vr-bg)] tabular-nums ${palette} ${className}`}
     >
       {count > 9 ? '9+' : count}
     </span>

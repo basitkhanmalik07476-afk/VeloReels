@@ -103,7 +103,7 @@ export function DraftsSchedulerPanel({ open, onClose, onResumeDraft }: DraftsSch
 
         <div className="flex-1 overflow-y-auto p-5">
           {tab === 'scheduled' && schedulerNote && (
-            <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/14 p-3 text-xs text-blue-900">
+            <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/14 p-3 text-xs text-blue-200">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
               <span>{schedulerNote}</span>
             </div>
@@ -119,7 +119,7 @@ export function DraftsSchedulerPanel({ open, onClose, onResumeDraft }: DraftsSch
                 {drafts.map((d) => (
                   <div key={d.id} className="flex items-start justify-between gap-3 rounded-xl border border-[#244438] p-3.5">
                     <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded-md bg-[#172B23] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#064E3B]">
+                      <span className="inline-block rounded-md bg-[#172B23] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#6EE7B7]">
                         {d.mediaType}
                       </span>
                       <p className="mt-1.5 line-clamp-2 text-xs font-medium text-[#F0FDF4]">
@@ -162,7 +162,7 @@ export function DraftsSchedulerPanel({ open, onClose, onResumeDraft }: DraftsSch
               {scheduled.map((item) => (
                 <div key={item.id} className="rounded-xl border border-[#244438] p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#064E3B]">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6EE7B7]">
                       <Clock className="h-3.5 w-3.5 text-[#D4AF37]" />
                       {new Date(item.scheduledForIso).toLocaleString()}
                     </span>

@@ -107,13 +107,23 @@ const isPayoutProviderConfigured = Boolean(
 );
 const isSchedulerWorkerConfigured = Boolean(process.env.SCHEDULER_WORKER_URL);
 
-// Track uploaded hashes in memory for duplicate upload prevention
+// Bounded in-memory caches to prevent unbounded memory growth on long-running servers
+const MAX_MEDIA_CACHE_ENTRIES = 5000;
 const uploadedHashes = new Map<
   string,
   { filename: string; key: string; url: string; mimeType: string; size: number; storage: 'r2' | 'local'; createdAt: string }
 >();
 // Track which authenticated user uploaded each file/key so cleanup can never delete another user's assets
 const uploadedOwners = new Map<string, string>();
+
+function setBoundedMap<K, V>(map: Map<K, V>, key: K, value: V) {
+  if (map.has(key)) map.delete(key);
+  map.set(key, value);
+  if (map.size > MAX_MEDIA_CACHE_ENTRIES) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey !== undefined) map.delete(oldestKey);
+  }
+}
 // Strict image formats allowed for profile avatars & covers
 const PROFILE_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
@@ -482,7 +492,8 @@ app.post('/api/videos/upload-url', requireAuth, (req: AuthenticatedRequest, res:
   const isVideo =
     mediaType === 'reel' ||
     (mediaType === 'story' && ALLOWED_VIDEO_MIMES.has(mimeType)) ||
-    (mediaType === 'post' && ALLOWED_VIDEO_MIMES.has(mimeType));
+    (mediaType === 'post' && ALLOWED_VIDEO_MIMES.has(mimeType)) ||
+    (mediaType === 'attachment' && ALLOWED_VIDEO_MIMES.has(mimeType));
   const isAudio = mediaType === 'voice' || (mediaType === 'attachment' && ALLOWED_AUDIO_MIMES.has(mimeType));
   const isDoc = mediaType === 'attachment' && ALLOWED_DOC_MIMES.has(mimeType);
   const isProfileImage = mediaType === 'avatar' || mediaType === 'cover';
@@ -504,12 +515,12 @@ app.post('/api/videos/upload-url', requireAuth, (req: AuthenticatedRequest, res:
     return;
   }
 
-  const maxBytes =
-    (isVideo ? MAX_VIDEO_MB : isAudio ? MAX_AUDIO_MB : isDoc ? MAX_DOC_MB : MAX_IMAGE_MB) * 1024 * 1024;
+  const maxMb = isVideo ? MAX_VIDEO_MB : isAudio ? MAX_AUDIO_MB : isDoc ? MAX_DOC_MB : MAX_IMAGE_MB;
+  const maxBytes = maxMb * 1024 * 1024;
   if (fileSize > maxBytes) {
     res.status(400).json({
       ok: false,
-      error: `File exceeds the ${isVideo ? MAX_VIDEO_MB : MAX_IMAGE_MB} MB upload limit.`,
+      error: `File exceeds the ${maxMb} MB upload limit.`,
     });
     return;
   }
@@ -522,8 +533,10 @@ app.post('/api/videos/upload-url', requireAuth, (req: AuthenticatedRequest, res:
     return;
   }
 
-  if (fileHash && uploadedHashes.has(fileHash)) {
-    const existing = uploadedHashes.get(fileHash)!;
+  const ownerUid = req.user?.uid;
+  const ownerDigestKey = ownerUid && fileHash ? `${ownerUid}:${fileHash}` : '';
+  if (ownerDigestKey && uploadedHashes.has(ownerDigestKey)) {
+    const existing = uploadedHashes.get(ownerDigestKey)!;
     res.json({
       ok: true,
       duplicate: true,
@@ -705,7 +718,7 @@ app.post(
 
         safeDeleteLocal(file.path);
         const publicUrl = `${R2_PUBLIC_BASE_URL}/${objectKey}`;
-        uploadedHashes.set(ownerDigestKey, {
+        setBoundedMap(uploadedHashes, ownerDigestKey, {
           filename: file.filename,
           key: objectKey,
           url: publicUrl,
@@ -714,8 +727,8 @@ app.post(
           storage: 'r2',
           createdAt: new Date().toISOString(),
         });
-        uploadedOwners.set(objectKey, ownerUid);
-        uploadedOwners.set(file.filename, ownerUid);
+        setBoundedMap(uploadedOwners, objectKey, ownerUid);
+        setBoundedMap(uploadedOwners, file.filename, ownerUid);
 
         res.status(201).json({
           ok: true,
@@ -740,7 +753,7 @@ app.post(
       }
 
       const mediaUrl = `/api/media/${file.filename}`;
-      uploadedHashes.set(ownerDigestKey, {
+      setBoundedMap(uploadedHashes, ownerDigestKey, {
         filename: file.filename,
         key: file.filename,
         url: mediaUrl,
@@ -749,7 +762,7 @@ app.post(
         storage: 'local',
         createdAt: new Date().toISOString(),
       });
-      uploadedOwners.set(file.filename, ownerUid);
+      setBoundedMap(uploadedOwners, file.filename, ownerUid);
 
       res.status(201).json({
         ok: true,
@@ -788,6 +801,12 @@ app.post('/api/media/verify', requireAuth, async (req: AuthenticatedRequest, res
 
   const r2Key = extractOwnedR2Key(key || mediaUrl);
   if (r2Key && r2Client && isR2Enabled) {
+    const parts = r2Key.split('/');
+    const keyOwner = parts.length >= 4 && parts[0] === 'veloreels' ? parts[2] : uploadedOwners.get(r2Key);
+    if (keyOwner && keyOwner !== req.user?.uid) {
+      res.status(403).json({ ok: false, exists: false, error: 'Not authorized to verify this asset.' });
+      return;
+    }
     try {
       const head = await r2Client.send(
         new HeadObjectCommand({ Bucket: R2_BUCKET_NAME, Key: r2Key })
@@ -804,14 +823,18 @@ app.post('/api/media/verify', requireAuth, async (req: AuthenticatedRequest, res
   const localMatch = (key || mediaUrl).match(/\/api\/media\/([a-zA-Z0-9_.\-]+)$/);
   const filename = localMatch ? localMatch[1] : /^[a-zA-Z0-9_.\-]+$/.test(key) ? key : '';
   if (!filename) {
-    res.json({ ok: true, exists: mediaUrl.startsWith('https://'), size: 0, storage: 'external' });
+    res.json({ ok: true, exists: false, size: 0, storage: 'external' });
     return;
   }
   const resolvedPath = path.resolve(UPLOADS_DIR, filename);
-  if (resolvedPath.startsWith(UPLOADS_DIR + path.sep) && fs.existsSync(resolvedPath)) {
-    const stat = fs.statSync(resolvedPath);
-    res.json({ ok: true, exists: stat.size > 0, size: stat.size, storage: 'local' });
-    return;
+  if (resolvedPath.startsWith(UPLOADS_DIR + path.sep)) {
+    try {
+      const stat = fs.statSync(resolvedPath);
+      res.json({ ok: true, exists: stat.size > 0, size: stat.size, storage: 'local' });
+      return;
+    } catch {
+      // fall through
+    }
   }
   res.json({ ok: true, exists: false, size: 0, storage: 'local' });
 });
@@ -851,9 +874,9 @@ app.post(
     }
 
     const { callId, conversationId, participantName } = parsed.data;
-    // Enforce that the authenticated user is strictly one of the two UIDs in the deterministic conversationId (uidA_uidB)
+    // Enforce that the authenticated user is strictly one of the two UIDs in the canonical conversationId (uidA_uidB, uidA < uidB)
     const parts = conversationId.split('_');
-    if (parts.length !== 2 || !parts.includes(uid)) {
+    if (parts.length !== 2 || parts[0] >= parts[1] || !parts.includes(uid)) {
       res.status(403).json({
         ok: false,
         error: 'You are not authorized to join this call room.',
@@ -1011,12 +1034,22 @@ app.get('/api/media/:filename', (req: Request, res: Response) => {
   }
 
   const resolvedPath = path.resolve(UPLOADS_DIR, rawName);
-  if (!resolvedPath.startsWith(UPLOADS_DIR + path.sep) || !fs.existsSync(resolvedPath)) {
+  if (!resolvedPath.startsWith(UPLOADS_DIR + path.sep)) {
     res.status(404).json({ ok: false, error: 'Media asset not found.' });
     return;
   }
 
-  const stat = fs.statSync(resolvedPath);
+  let stat: fs.Stats;
+  try {
+    stat = fs.statSync(resolvedPath);
+    if (!stat.isFile()) {
+      res.status(404).json({ ok: false, error: 'Media asset not found.' });
+      return;
+    }
+  } catch {
+    res.status(404).json({ ok: false, error: 'Media asset not found.' });
+    return;
+  }
   const ext = path.extname(resolvedPath).toLowerCase();
   const contentTypeMap: Record<string, string> = {
     '.mp4': 'video/mp4',
@@ -1071,7 +1104,12 @@ app.get('/api/media/:filename', (req: Request, res: Response) => {
       'Content-Range': `bytes ${start}-${end}/${stat.size}`,
       'Content-Length': chunkSize,
     });
-    fs.createReadStream(resolvedPath, { start, end }).pipe(res);
+    const stream = fs.createReadStream(resolvedPath, { start, end });
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(500).end();
+      else res.end();
+    });
+    stream.pipe(res);
     return;
   }
 
@@ -1079,7 +1117,12 @@ app.get('/api/media/:filename', (req: Request, res: Response) => {
     ...baseHeaders,
     'Content-Length': stat.size,
   });
-  fs.createReadStream(resolvedPath).pipe(res);
+  const stream = fs.createReadStream(resolvedPath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.status(500).end();
+    else res.end();
+  });
+  stream.pipe(res);
 });
 
 // -----------------------------------------------------------------------------

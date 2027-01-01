@@ -81,6 +81,11 @@ export function LiveCallModal({
   const durationRef = useRef<number>(0);
   const closedRef = useRef(false);
   const ringTimerRef = useRef<number | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const callStateRef = useRef<CallRecord>(initialCall);
+  useEffect(() => {
+    callStateRef.current = callState;
+  }, [callState]);
 
   const isVideo = initialCall.callType === 'video';
   const partnerName = role === 'caller' ? initialCall.calleeName : initialCall.callerName;
@@ -115,7 +120,9 @@ export function LiveCallModal({
       cleanupRoom();
       setEndNote(note);
       setPhase('ended');
-      window.setTimeout(() => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = window.setTimeout(() => {
+        closeTimerRef.current = null;
         onClose();
       }, delayMs);
     },
@@ -146,6 +153,10 @@ export function LiveCallModal({
     });
     return () => {
       unsub();
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
       cleanupRoom();
     };
   }, [initialCall.id, cleanupRoom, finishLocally]);
@@ -223,7 +234,7 @@ export function LiveCallModal({
           void updateCallStatus(initialCall.id, 'connected', { markConnected: true }).catch(() => undefined);
         })
         .on(RoomEvent.ParticipantDisconnected, () => {
-          void endCallSignal(callState, 'ended', durationRef.current, 'Peer left the call', myProfile);
+          void endCallSignal(callStateRef.current, 'ended', durationRef.current, 'Peer left the call', myProfile);
           finishLocally(`Call ended · ${formatCallDuration(durationRef.current)}`);
         })
         .on(RoomEvent.Reconnecting, () => {
@@ -294,10 +305,10 @@ export function LiveCallModal({
       setErrorMsg(msg);
       onToast?.(msg, 'error');
       void endCallSignal(initialCall, 'unavailable', 0, msg, myProfile);
+      finishLocally(msg, 2200);
     }
   }, [
     attachRemoteTrack,
-    callState,
     cleanupRoom,
     detachRemoteTrack,
     facingMode,

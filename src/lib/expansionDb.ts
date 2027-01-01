@@ -1072,9 +1072,9 @@ export async function exportUserPersonalData(uid: string): Promise<Record<string
   const [profileSnap, userSnap, draftsSnap, schedSnap, giftsSnap, streakSnap, privacySnap] = await Promise.all([
     getDoc(doc(db, 'publicProfiles', uid)),
     getDoc(doc(db, 'users', uid)),
-    getDocs(query(collection(db, 'drafts'), where('ownerUid', '==', uid))),
-    getDocs(query(collection(db, 'scheduledPosts'), where('ownerUid', '==', uid))),
-    getDocs(query(collection(db, 'giftTransactions'), where('senderUid', '==', uid))),
+    getDocs(query(collection(db, 'drafts'), where('ownerUid', '==', uid), limit(100))),
+    getDocs(query(collection(db, 'scheduledPosts'), where('ownerUid', '==', uid), limit(100))),
+    getDocs(query(collection(db, 'giftTransactions'), where('senderUid', '==', uid), limit(100))),
     getDoc(doc(db, 'dailyStreaks', uid)),
     getDoc(doc(db, 'users', uid, 'privateSettings', 'privacy')),
   ]);

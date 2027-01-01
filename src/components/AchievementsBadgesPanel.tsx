@@ -234,7 +234,7 @@ export function BadgesGalleryPanel({
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
                 style={{
                   backgroundColor: earned ? badge.bgHex : '#172B23',
-                  borderColor: earned ? badge.borderHex : '#DCE5DF',
+                  borderColor: earned ? badge.borderHex : '#244438',
                 }}
               >
                 <SpecialBadgeIcon

@@ -47,16 +47,21 @@ export function LiveStreamView() {
       return;
     }
     if (!title.trim()) return;
-    const session = await createLiveSession(profile, { title, category, liveConfigured });
-    setSessions((prev) => [session, ...prev]);
-    setCreateOpen(false);
-    setTitle('');
-    showToast(
-      liveConfigured ? 'Live session created' : 'Live room created (Provider Setup Required)',
-      liveConfigured ? 'success' : 'info',
-      liveConfigured ? 'Ready to broadcast.' : 'Real video broadcast requires LIVEKIT_* or CLOUDFLARE_STREAM_* credentials.'
-    );
-    await openSession(session);
+    try {
+      const session = await createLiveSession(profile, { title, category, liveConfigured });
+      setSessions((prev) => [session, ...prev]);
+      setCreateOpen(false);
+      setTitle('');
+      showToast(
+        liveConfigured ? 'Live session created' : 'Live room created (Provider Setup Required)',
+        liveConfigured ? 'success' : 'info',
+        liveConfigured ? 'Ready to broadcast.' : 'Real video broadcast requires LIVEKIT_* or CLOUDFLARE_STREAM_* credentials.'
+      );
+      await openSession(session);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Could not create live session.';
+      showToast(msg, 'error');
+    }
   };
 
   return (
@@ -80,7 +85,7 @@ export function LiveStreamView() {
       </div>
 
       {!liveConfigured && (
-        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-500/12 p-4 text-xs text-amber-900">
+        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/12 p-4 text-xs text-amber-200">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <div>
             <p className="font-semibold">Live Video Provider Not Configured</p>
@@ -196,15 +201,15 @@ export function LiveStreamView() {
               key={s.id}
               type="button"
               onClick={() => openSession(s)}
-              className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4 text-left transition-all hover:border-[#064E3B]"
+              className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4 text-left transition-all hover:border-[#10B981]"
             >
               <div className="flex items-center justify-between text-[10px] font-semibold uppercase">
-                <span className={`rounded-full px-2 py-0.5 ${s.status === 'live' ? 'bg-rose-100 text-rose-700' : 'bg-[#172B23] text-[#064E3B]'}`}>
+                <span className={`rounded-full px-2 py-0.5 ${s.status === 'live' ? 'bg-rose-500/20 text-rose-200' : 'bg-[#172B23] text-[#6EE7B7]'}`}>
                   {s.status.replace('_', ' ')}
                 </span>
                 <span className="text-[#94A3B8]">{s.category}</span>
               </div>
-              <p className="mt-2.5 font-display text-sm font-bold text-[#064E3B]">{s.title}</p>
+              <p className="mt-2.5 font-display text-sm font-bold text-[#6EE7B7]">{s.title}</p>
               <p className="mt-1 text-xs text-[#94A3B8]">@{s.hostUsername} · {s.reactionsCount || 0} reactions</p>
             </button>
           ))}
@@ -215,7 +220,7 @@ export function LiveStreamView() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true">
           <div className="w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 p-5 sm:rounded-2xl">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[#064E3B]">Create Live Session</h2>
+              <h2 className="font-display text-base font-bold text-[#6EE7B7]">Create Live Session</h2>
               <button type="button" onClick={() => setCreateOpen(false)}><X className="h-4 w-4" /></button>
             </div>
             <div className="space-y-3">

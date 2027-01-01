@@ -123,7 +123,7 @@ export function CommunitiesView() {
         <button
           type="button"
           onClick={() => setSelected(null)}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#064E3B] hover:underline"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6EE7B7] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> All Communities
         </button>
@@ -171,7 +171,7 @@ export function CommunitiesView() {
           </div>
 
           {selected.announcement && (
-            <div className="flex items-start gap-2 border-b border-[#244438] bg-[#ECFDF5] px-5 py-3 text-xs text-[#064E3B]">
+            <div className="flex items-start gap-2 border-b border-[#244438] bg-[#10B981]/14 px-5 py-3 text-xs text-[#6EE7B7]">
               <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
               <span><strong>Announcement:</strong> {selected.announcement}</span>
             </div>
@@ -195,7 +195,7 @@ export function CommunitiesView() {
           <div className="p-5">
             {!canViewContent ? (
               <div className="py-12 text-center text-sm text-[#94A3B8]">
-                <Lock className="mx-auto mb-2 h-8 w-8 text-[#064E3B]/40" />
+                <Lock className="mx-auto mb-2 h-8 w-8 text-[#6EE7B7]/40" />
                 This is a private community. Request membership to view posts.
               </div>
             ) : subTab === 'feed' ? (
@@ -258,7 +258,7 @@ export function CommunitiesView() {
                           <div className="flex items-center gap-2">
                             <Avatar src={post.authorAvatarUrl || ''} name={post.authorDisplayName} size="sm" />
                             <div>
-                              <p className="text-xs font-semibold text-[#064E3B]">{post.authorDisplayName}</p>
+                              <p className="text-xs font-semibold text-[#6EE7B7]">{post.authorDisplayName}</p>
                               <p className="text-[11px] text-[#94A3B8]">@{post.authorUsername}</p>
                             </div>
                           </div>
@@ -308,7 +308,7 @@ export function CommunitiesView() {
                           <div className="mt-3 space-y-1.5 border-t border-[#244438] pt-2.5">
                             {(post.comments || []).map((c) => (
                               <p key={c.id} className="text-xs text-[#4E5C55]">
-                                <strong className="text-[#064E3B]">@{c.authorUsername}:</strong> {c.body}
+                                <strong className="text-[#6EE7B7]">@{c.authorUsername}:</strong> {c.body}
                               </p>
                             ))}
                           </div>
@@ -342,7 +342,7 @@ export function CommunitiesView() {
                                 );
                                 setCommentDrafts((p) => ({ ...p, [post.id]: '' }));
                               }}
-                              className="rounded-lg bg-[#172B23] px-2.5 py-1 text-[11px] font-semibold text-[#064E3B]"
+                              className="rounded-lg bg-[#172B23] px-2.5 py-1 text-[11px] font-semibold text-[#6EE7B7]"
                             >
                               Reply
                             </button>
@@ -364,7 +364,7 @@ export function CommunitiesView() {
                         <p className="text-[11px] text-[#94A3B8]">@{m.username}</p>
                       </div>
                     </div>
-                    <span className="rounded-md bg-[#172B23] px-2 py-0.5 text-[10px] font-semibold capitalize text-[#064E3B]">{m.role}</span>
+                    <span className="rounded-md bg-[#172B23] px-2 py-0.5 text-[10px] font-semibold capitalize text-[#6EE7B7]">{m.role}</span>
                   </div>
                 ))}
               </div>
@@ -445,8 +445,8 @@ export function CommunitiesView() {
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-12 text-center">
-          <Users className="mx-auto mb-3 h-10 w-10 text-[#064E3B]/35" />
-          <p className="text-sm font-semibold text-[#064E3B]">No communities yet</p>
+          <Users className="mx-auto mb-3 h-10 w-10 text-[#6EE7B7]/35" />
+          <p className="text-sm font-semibold text-[#6EE7B7]">No communities yet</p>
           <p className="mt-1 text-xs text-[#94A3B8]">Start the first creator circle on VeloReels.</p>
         </div>
       ) : (
@@ -459,17 +459,17 @@ export function CommunitiesView() {
               className="flex flex-col rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 text-left transition-all hover:border-[#10B981] hover:shadow-md"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#172B23] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#064E3B]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#172B23] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#6EE7B7]">
                   {comm.privacy === 'private' ? <Lock className="h-3 w-3" /> : <Globe className="h-3 w-3" />}
                   {comm.privacy}
                 </span>
                 <span className="text-[11px] font-medium text-[#94A3B8]">{comm.category}</span>
               </div>
-              <h3 className="mt-3 font-display text-base font-bold text-[#064E3B]">{comm.name}</h3>
+              <h3 className="mt-3 font-display text-base font-bold text-[#6EE7B7]">{comm.name}</h3>
               <p className="mt-1 line-clamp-2 flex-1 text-xs text-[#94A3B8]">{comm.description}</p>
               <div className="mt-4 flex items-center justify-between border-t border-[#244438] pt-3 text-[11px] text-[#94A3B8]">
                 <span>{comm.membersCount || 1} members</span>
-                <span className="font-semibold text-[#064E3B]">Open →</span>
+                <span className="font-semibold text-[#6EE7B7]">Open →</span>
               </div>
             </button>
           ))}
@@ -480,7 +480,7 @@ export function CommunitiesView() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true">
           <div className="w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 p-5 shadow-2xl sm:rounded-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#064E3B]">Create Community</h2>
+              <h2 className="font-display text-lg font-semibold text-[#6EE7B7]">Create Community</h2>
               <button type="button" onClick={() => setCreateOpen(false)} className="rounded-full p-1.5 hover:bg-[#0B1411]">
                 <X className="h-4 w-4" />
               </button>

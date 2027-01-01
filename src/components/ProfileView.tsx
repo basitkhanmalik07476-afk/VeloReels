@@ -93,6 +93,7 @@ import { CloseFriendsModal } from './CloseFriendsModal.tsx';
 import { SettingsSecurityModal } from './SettingsSecurityModal.tsx';
 import { VirtualGiftsModal } from './VirtualGiftsModal.tsx';
 import { ModalPortal } from './ModalPortal.tsx';
+import { AnimatedCounter } from './ui/DesignSystem.tsx';
 
 const RECENTLY_VIEWED_KEY = 'veloreels_recent_profiles_v1';
 
@@ -986,14 +987,14 @@ export function ProfileView({
                 className="vr-focus rounded-lg px-2 py-0.5 transition-colors hover:bg-[#172B23]"
               >
                 <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
-                  {formatCompactNumber(viewedProfile.followersCount)}
+                  <AnimatedCounter value={viewedProfile.followersCount} formatter={formatCompactNumber} />
                 </p>
                 <p className="text-[11px] text-[#94A3B8] sm:text-xs">Followers</p>
               </button>
             ) : (
               <>
                 <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
-                  {formatCompactNumber(viewedProfile.followersCount)}
+                  <AnimatedCounter value={viewedProfile.followersCount} formatter={formatCompactNumber} />
                 </p>
                 <p className="text-[11px] text-[#94A3B8] sm:text-xs">Followers</p>
               </>
@@ -1061,7 +1062,7 @@ export function ProfileView({
 
           <div className="pb-1.5 text-center sm:pb-2">
             <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
-              {formatCompactNumber(viewedProfile.postsCount)}
+              <AnimatedCounter value={viewedProfile.postsCount} formatter={formatCompactNumber} />
             </p>
             <p className="text-[11px] text-[#94A3B8] sm:text-xs">Posts</p>
           </div>
@@ -1122,14 +1123,14 @@ export function ProfileView({
                 className="hover:text-[#F8FAFC] hover:underline"
               >
                 <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                  {formatCompactNumber(viewedProfile.followingCount)}
+                  <AnimatedCounter value={viewedProfile.followingCount} formatter={formatCompactNumber} />
                 </strong>{' '}
                 Following
               </button>
             ) : (
               <span>
                 <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                  {formatCompactNumber(viewedProfile.followingCount)}
+                  <AnimatedCounter value={viewedProfile.followingCount} formatter={formatCompactNumber} />
                 </strong>{' '}
                 Following
               </span>
@@ -1137,7 +1138,7 @@ export function ProfileView({
             <span aria-hidden="true">·</span>
             <span>
               <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
-                {formatCompactNumber(viewedProfile.likesCount)}
+                <AnimatedCounter value={viewedProfile.likesCount} formatter={formatCompactNumber} />
               </strong>{' '}
               Likes
             </span>
@@ -1150,7 +1151,7 @@ export function ProfileView({
                   className="inline-flex items-center gap-1 font-mono font-semibold tabular-nums text-[#F3D986] hover:underline"
                 >
                   <Coins className="h-3 w-3" />
-                  {formatCompactNumber(wallet.availableCoins)} coins
+                  <AnimatedCounter value={wallet.availableCoins} formatter={formatCompactNumber} /> coins
                 </button>
               </>
             )}
@@ -1163,10 +1164,10 @@ export function ProfileView({
             <button
               type="button"
               onClick={() => void handleFollowToggle()}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border px-6 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border px-6 text-xs font-semibold transition-all ${
                 isFollowing
-                  ? 'border-[#2F5A4A] bg-[#172B23] text-[#F8FAFC]'
-                  : 'border-[#10B981]/35 bg-[#064E3B] text-white hover:bg-[#064E3B]'
+                  ? 'border-[#2F5A4A] bg-[#172B23] text-[#F8FAFC] hover:border-[#10B981]/50'
+                  : 'vr-btn-primary border-[#10B981]/40 text-white'
               }`}
             >
               {isFollowing ? <UserCheck className="h-3.5 w-3.5" /> : <UserPlus className="h-3.5 w-3.5" />}
@@ -1379,7 +1380,7 @@ export function ProfileView({
                                 type="button"
                                 aria-label="Delete collection"
                                 onClick={() => void handleDeleteCollection(col.id)}
-                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#94A3B8] hover:bg-[#FCECEB] hover:text-[#FCA5A5]"
+                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#94A3B8] hover:bg-[#EF4444]/16 hover:text-[#FCA5A5]"
                               >
                                 <Trash2 className="h-3 w-3" />
                               </button>
@@ -1643,7 +1644,7 @@ export function ProfileView({
                 <button
                   type="button"
                   onClick={() => setDeletingPost(selectedPost)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#C94A4A]/30 bg-[#FCECEB] px-4 text-xs font-semibold text-[#FCA5A5] hover:brightness-95"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#C94A4A]/30 bg-[#EF4444]/16 px-4 text-xs font-semibold text-[#FCA5A5] hover:brightness-95"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Delete
                 </button>
@@ -1764,7 +1765,7 @@ export function ProfileView({
                 <button
                   type="button"
                   onClick={handleClearRecentProfiles}
-                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#FCA5A5] hover:bg-[#FCECEB]"
+                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#FCA5A5] hover:bg-[#EF4444]/16"
                 >
                   Clear
                 </button>

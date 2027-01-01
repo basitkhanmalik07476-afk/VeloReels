@@ -62,7 +62,7 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
 
         <div className="space-y-5 p-5">
           <div>
-            <p className="mb-2 text-xs font-semibold text-[#064E3B]">Profile Frame</p>
+            <p className="mb-2 text-xs font-semibold text-[#6EE7B7]">Profile Frame</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {PROFILE_FRAMES.map((item) => {
                 const unlocked = canUseTier(item.minTier);
@@ -73,7 +73,7 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
                     disabled={!unlocked}
                     onClick={() => setFrame(item.id)}
                     className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-xs ${
-                      frame === item.id ? 'border-[#064E3B] bg-[#172B23] font-semibold text-[#064E3B]' : 'border-[#244438] text-[#F0FDF4]'
+                      frame === item.id ? 'border-[#10B981] bg-[#172B23] font-semibold text-[#6EE7B7]' : 'border-[#244438] text-[#F0FDF4]'
                     } disabled:opacity-50`}
                   >
                     <span className="truncate">{item.label}</span>
@@ -85,7 +85,7 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-semibold text-[#064E3B]">Banner Theme</p>
+            <p className="mb-2 text-xs font-semibold text-[#6EE7B7]">Banner Theme</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {PROFILE_THEMES.map((item) => {
                 const unlocked = canUseTier(item.minTier);
@@ -99,7 +99,7 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
                       setAccent(item.accent);
                     }}
                     className={`flex items-center gap-3 rounded-xl border p-2.5 text-left text-xs ${
-                      theme === item.id ? 'border-[#064E3B] bg-[#172B23] font-semibold' : 'border-[#244438]'
+                      theme === item.id ? 'border-[#10B981] bg-[#172B23] font-semibold' : 'border-[#244438]'
                     } disabled:opacity-50`}
                   >
                     <span className={`h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br ${item.headerBg}`} />

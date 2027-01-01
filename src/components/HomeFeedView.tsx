@@ -1389,7 +1389,7 @@ export function HomeFeedView({
                         {post.caption && (
                           <div className={post.overlayText ? 'mt-1.5' : ''}>
                             <p
-                              className={`whitespace-pre-wrap text-sm leading-relaxed text-[#46554E] ${
+                              className={`whitespace-pre-wrap text-sm leading-relaxed text-[#E2E8F0] ${
                                 isExpanded || !hasLongCaption ? '' : 'line-clamp-3'
                               }`}
                             >

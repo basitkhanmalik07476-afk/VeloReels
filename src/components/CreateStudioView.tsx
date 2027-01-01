@@ -1479,7 +1479,7 @@ export function CreateStudioView({
                       setSavingDraft(false);
                     }
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#12221B]/90 px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#172B23]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#12221B]/90 px-4 text-xs font-semibold text-[#6EE7B7] hover:bg-[#172B23]"
                 >
                   <Save className="h-3.5 w-3.5" />
                   {savingDraft ? 'Saving...' : 'Save Draft'}
@@ -1487,7 +1487,7 @@ export function CreateStudioView({
                 <button
                   type="button"
                   onClick={() => setDraftsOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#0B1411] px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#172B23]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#0B1411] px-4 text-xs font-semibold text-[#6EE7B7] hover:bg-[#172B23]"
                 >
                   Drafts & Schedule
                 </button>

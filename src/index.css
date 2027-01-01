@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -20,6 +21,9 @@
   --color-vr-blue: #2563EB;
   --color-vr-blue-deep: #1D4ED8;
   --color-vr-blue-soft: rgba(37, 99, 235, 0.15);
+
+  --color-vr-success: #22C55E;
+  --color-vr-error: #EF4444;
 
   /* Semantic Dark Surface & Text Tokens */
   --color-vr-bg: #0B1411;
@@ -47,7 +51,10 @@
   --vr-blue: #2563EB;
   --vr-blue-deep: #1D4ED8;
   --vr-blue-soft: rgba(37, 99, 235, 0.16);
+  --vr-success: #22C55E;
+  --vr-success-soft: rgba(34, 197, 94, 0.14);
   --vr-danger: #EF4444;
+  --vr-error: #EF4444;
   --vr-danger-soft: rgba(239, 68, 68, 0.14);
 
   /* Surfaces & Borders */
@@ -84,6 +91,112 @@
   --vr-shadow-gold: 0 8px 28px rgba(212, 175, 55, 0.24);
   --vr-shadow-emerald: 0 8px 28px rgba(16, 185, 129, 0.22);
   --vr-shadow-blue: 0 8px 26px rgba(37, 99, 235, 0.24);
+}
+
+/* Coordinated Soft-Emerald Light Theme (semantic variable swap, zero !important hacks) */
+html.light {
+  color-scheme: light;
+  --vr-bg: #F2F6F3;
+  --vr-surface: #FFFFFF;
+  --vr-surface-solid: #FFFFFF;
+  --vr-elevated: #E8F1EC;
+  --vr-ivory: #F8FBF9;
+  --vr-muted-surface: #EBF2EE;
+  --vr-border: #CFE0D6;
+  --vr-border-strong: #B4CCBF;
+  --vr-text: #0E261F;
+  --vr-secondary: #4D665C;
+  --vr-muted: #698077;
+  --vr-green-soft: #064E3B;
+  --vr-gold-soft: rgba(212, 175, 55, 0.16);
+  --vr-blue-soft: rgba(37, 99, 235, 0.12);
+  --vr-shadow-xs: 0 1px 2px rgba(6, 78, 59, 0.06);
+  --vr-shadow: 0 2px 12px rgba(6, 78, 59, 0.06), 0 1px 2px rgba(6, 78, 59, 0.04);
+  --vr-shadow-md: 0 8px 28px rgba(6, 78, 59, 0.1), 0 2px 6px rgba(6, 78, 59, 0.05);
+  --vr-shadow-modal: 0 24px 64px rgba(6, 44, 34, 0.22), 0 0 0 1px rgba(207, 224, 214, 0.9);
+}
+
+html.light .vr-glass-l1 {
+  background: linear-gradient(180deg, #EAF3EE 0%, #F2F6F3 45%, #EEF5F1 100%);
+}
+html.light .vr-glass-l2 {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(207, 224, 214, 0.95);
+}
+html.light .vr-glass-l3 {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(180, 204, 191, 0.85);
+}
+html.light .vr-glass-l4 {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0.96) 58%, rgba(212, 175, 55, 0.16) 100%);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08), 0 0 24px rgba(212, 175, 55, 0.12);
+}
+html.light .vr-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: #CFE0D6;
+}
+html.light .vr-card-ivory {
+  background-color: #F8FBF9;
+  border-color: #CFE0D6;
+}
+html.light .vr-card-soft {
+  background-color: #EBF2EE;
+  border-color: #CFE0D6;
+}
+html.light .vr-card-gold {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.14) 0%, #FFFFFF 72%);
+  border-color: rgba(212, 175, 55, 0.55);
+}
+html.light .vr-btn-secondary {
+  background-color: #E8F1EC;
+  color: #064E3B;
+  border-color: #CFE0D6;
+}
+html.light .vr-btn-secondary:hover:not(:disabled) {
+  background-color: #D7E8DF;
+}
+html.light .vr-btn-outline {
+  color: #064E3B;
+  border-color: #B4CCBF;
+}
+html.light .vr-btn-ghost:hover:not(:disabled) {
+  background-color: #E8F1EC;
+  color: #064E3B;
+}
+html.light .vr-btn-social:hover:not(:disabled) {
+  background-color: #E8F1EC;
+  color: #064E3B;
+}
+html.light .vr-input {
+  background-color: #F8FBF9;
+  color: #0E261F;
+  border-color: #CFE0D6;
+}
+html.light .vr-input:focus {
+  background-color: #FFFFFF;
+}
+html.light .vr-badge-emerald {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #064E3B;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+html.light .vr-badge-gold {
+  background-color: rgba(212, 175, 55, 0.18);
+  color: #7A5C12;
+  border-color: rgba(212, 175, 55, 0.45);
+}
+html.light .vr-badge-blue {
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #1D4ED8;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+html.light .vr-skeleton {
+  background: linear-gradient(90deg, #E6EFEA 0%, #F2F7F4 45%, #E6EFEA 90%);
+  background-size: 220% 100%;
+}
+html.light .cover-diagonal-pattern {
+  background-color: #E6F0EA;
 }
 
 @layer base {

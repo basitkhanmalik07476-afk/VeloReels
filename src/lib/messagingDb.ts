@@ -732,7 +732,7 @@ export function formatFileSize(bytes?: number): string {
 }
 
 export function buildDownloadUrl(url: string): string {
-  if (!url) return '';
+  if (!url || !isSafeHttpOrMediaUrl(url)) return '';
   if (url.startsWith('/api/media/')) {
     return url.includes('?') ? `${url}&download=1` : `${url}?download=1`;
   }

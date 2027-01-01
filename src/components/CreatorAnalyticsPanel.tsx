@@ -49,9 +49,9 @@ export function CreatorAnalyticsPanel({ creatorUid }: CreatorAnalyticsPanelProps
     <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 shadow-xs">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-[#064E3B]" />
+          <BarChart3 className="h-4 w-4 text-[#6EE7B7]" />
           <div>
-            <h3 className="text-sm font-semibold text-[#064E3B]">Creator & Profile Analytics</h3>
+            <h3 className="text-sm font-semibold text-[#6EE7B7]">Creator & Profile Analytics</h3>
             <p className="text-[11px] text-[#94A3B8]">Real recorded events · Private visitor identities hidden</p>
           </div>
         </div>
@@ -82,7 +82,7 @@ export function CreatorAnalyticsPanel({ creatorUid }: CreatorAnalyticsPanelProps
             <div className="flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
               <Icon className="h-3.5 w-3.5 text-[#10B981]" /> {label}
             </div>
-            <p className="mt-1 font-mono text-lg font-bold text-[#064E3B]">{loading ? '—' : value}</p>
+            <p className="mt-1 font-mono text-lg font-bold text-[#6EE7B7]">{loading ? '—' : value}</p>
           </div>
         ))}
       </div>

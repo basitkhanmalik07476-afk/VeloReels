@@ -17,7 +17,7 @@ export const REACTIONS: ReactionMeta[] = [
   { type: 'haha', label: 'Haha', emoji: '😂', colorClass: 'text-[#B88218]', bgClass: 'bg-[#FDF4DF]' },
   { type: 'wow', label: 'Wow', emoji: '😮', colorClass: 'text-[#B88218]', bgClass: 'bg-[#FDF4DF]' },
   { type: 'sad', label: 'Sad', emoji: '😢', colorClass: 'text-[#4F6B94]', bgClass: 'bg-[#EDF3FB]' },
-  { type: 'angry', label: 'Angry', emoji: '😡', colorClass: 'text-[#FCA5A5]', bgClass: 'bg-[#FCECEB]' },
+  { type: 'angry', label: 'Angry', emoji: '😡', colorClass: 'text-[#FCA5A5]', bgClass: 'bg-[#EF4444]/16' },
 ];
 
 export function getReactionMeta(type: ReactionType | null | undefined): ReactionMeta | null {

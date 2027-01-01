@@ -135,7 +135,7 @@ export function AiCreatorAssistant({
             <Sparkles className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-[#064E3B]">AI Creator Assistant</h3>
+            <h3 className="text-sm font-semibold text-[#6EE7B7]">AI Creator Assistant</h3>
             <p className="text-[11px] text-[#94A3B8]">Powered by server-side Gemini</p>
           </div>
         </div>
@@ -153,7 +153,7 @@ export function AiCreatorAssistant({
                 setError(null);
               }}
               className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
-                tab === id ? 'bg-[#064E3B] text-white' : 'text-[#94A3B8] hover:text-[#064E3B]'
+                tab === id ? 'bg-[#064E3B] text-white' : 'text-[#94A3B8] hover:text-[#6EE7B7]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function AiCreatorAssistant({
                   type="button"
                   onClick={() => setLength(len)}
                   className={`flex-1 rounded-lg border py-1.5 text-[11px] font-semibold capitalize transition-colors ${
-                    length === len ? 'border-[#064E3B] bg-[#064E3B]/10 text-[#064E3B]' : 'border-[#244438] text-[#94A3B8]'
+                    length === len ? 'border-[#10B981] bg-[#064E3B]/10 text-[#6EE7B7]' : 'border-[#244438] text-[#94A3B8]'
                   }`}
                 >
                   {len}
@@ -251,7 +251,7 @@ export function AiCreatorAssistant({
       </button>
 
       {error && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/12 p-3 text-xs text-amber-900">
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/12 p-3 text-xs text-amber-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>{error}</span>
         </div>
@@ -300,7 +300,7 @@ export function AiCreatorAssistant({
                   type="button"
                   onClick={() => toggleTag(tag)}
                   className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
-                    active ? 'border-[#064E3B] bg-[#064E3B] text-white' : 'border-[#244438] bg-[#0B1411] text-[#94A3B8]'
+                    active ? 'border-[#10B981] bg-[#064E3B] text-white' : 'border-[#244438] bg-[#0B1411] text-[#94A3B8]'
                   }`}
                 >
                   {tag}
@@ -339,7 +339,7 @@ export function AiCreatorAssistant({
           {ideas.map((item, idx) => (
             <div key={idx} className="rounded-xl border border-[#244438] bg-[#0B1411] p-3">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold text-[#064E3B]">{item.title}</p>
+                <p className="text-xs font-semibold text-[#6EE7B7]">{item.title}</p>
                 {onApplyCaption && (
                   <button
                     type="button"
@@ -354,7 +354,7 @@ export function AiCreatorAssistant({
             </div>
           ))}
           {audienceTip && (
-            <p className="rounded-xl bg-[#172B23] px-3 py-2 text-[11px] text-[#064E3B]">
+            <p className="rounded-xl bg-[#172B23] px-3 py-2 text-[11px] text-[#6EE7B7]">
               <strong>Audience tip:</strong> {audienceTip}
             </p>
           )}

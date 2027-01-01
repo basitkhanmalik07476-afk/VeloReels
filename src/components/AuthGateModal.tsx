@@ -137,7 +137,7 @@ export function AuthGateModal({
                 type="button"
                 onClick={handleCheckReferral}
                 disabled={checkingRef || referralCode.length < 6}
-                className="shrink-0 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 py-2.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] disabled:opacity-50"
+                className="shrink-0 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 py-2.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-50"
               >
                 {checkingRef ? 'Checking' : 'Verify'}
               </button>

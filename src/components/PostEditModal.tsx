@@ -239,7 +239,7 @@ export function ConfirmDeleteModal({
         onClick={(e) => e.stopPropagation()}
         className="animate-modal-pop vr-shadow-modal w-full max-w-xs rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-center"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FCECEB] text-[#FCA5A5]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EF4444]/16 text-[#FCA5A5]">
           <Trash2 className="h-5 w-5" />
         </div>
         <h3 className="mt-3 font-display text-base font-bold text-[#F8FAFC]">{title}</h3>

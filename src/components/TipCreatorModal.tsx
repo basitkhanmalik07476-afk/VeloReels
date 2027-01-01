@@ -419,7 +419,7 @@ export function TipCreatorModal({
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-[#C94A4A]/30 bg-[#FCECEB] px-3.5 py-2.5 text-xs text-[#A63535]"
+                  className="flex items-start gap-2 rounded-xl border border-[#C94A4A]/30 bg-[#EF4444]/16 px-3.5 py-2.5 text-xs text-[#A63535]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>

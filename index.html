@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#064E3B" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('veloreels_theme');
+          if (t === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>VeloReels — Short Video & Rewards Social Platform</title>
     <meta name="description" content="Create, edit, and share 15–45 second reels, complete challenges, earn virtual coins, invite friends, and manage communities." />
     <meta property="og:title" content="VeloReels — Short Video & Rewards Social Platform" />
@@ -18,7 +34,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#0B1411] text-[#F8FAFC] antialiased selection:bg-[#10B981]/30 selection:text-[#F0FDF4]">
+  <body class="bg-[var(--vr-bg)] text-[var(--vr-text)] antialiased selection:bg-[#10B981]/30 selection:text-[#F0FDF4]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

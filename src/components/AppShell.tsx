@@ -10,10 +10,13 @@ import {
   CheckSquare,
   User,
   ChevronDown,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import type { AppView } from '../types.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
 import { useStories } from '../contexts/StoriesContext.tsx';
+import { useTheme } from '../contexts/ThemeContext.tsx';
 import { Avatar } from './Avatar.tsx';
 import { FloatingNav } from './FloatingNav.tsx';
 import { IconButton, LoadingSkeleton, NotificationBadge } from './ui/DesignSystem.tsx';
@@ -43,6 +46,7 @@ export function AppShell({
 }: AppShellProps) {
   const { profile, isModerator, logout, authReady } = useAuth();
   const { getUserStoryState } = useStories();
+  const { isDark, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -72,7 +76,7 @@ export function AppShell({
   }, [menuOpen]);
 
   return (
-    <div className="vr-glass-l1 vr-ambient-canvas flex min-h-screen flex-col overflow-x-clip text-[#F8FAFC]">
+    <div className="vr-glass-l1 vr-ambient-canvas flex min-h-screen flex-col overflow-x-clip text-[var(--vr-text)]">
       {/* Principle 5: Subtle Ambient Lighting Layer (compositor-friendly, non-blocking) */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="vr-ambient-orb-emerald absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full opacity-90" />
@@ -82,7 +86,7 @@ export function AppShell({
 
       {/* Global Sticky Glass Header (Layer 3): Logo + Brand | Search | Rewards | Notifications | Desktop Profile Menu */}
       <header
-        className={`vr-glass-l3 sticky top-0 z-40 border-x-0 border-t-0 border-b border-[#244438]/80 pt-safe ${
+        className={`vr-glass-l3 sticky top-0 z-40 border-x-0 border-t-0 border-b border-[var(--vr-border)] pt-safe ${
           isImmersiveReels ? 'hidden lg:block' : 'block'
         }`}
       >
@@ -100,7 +104,7 @@ export function AppShell({
                 className="h-full w-full object-cover scale-105"
               />
             </span>
-            <span className="truncate font-display text-[17px] font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+            <span className="hidden truncate font-display text-[17px] font-bold tracking-tight text-[var(--vr-text)] min-[360px]:inline sm:text-xl">
               Velo<span className="text-[#10B981]">Reels</span>
             </span>
           </button>
@@ -139,7 +143,7 @@ export function AppShell({
             >
               <Bell
                 className={`vr-bell-wiggle h-[18px] w-[18px] ${
-                  unreadNotifications > 0 && !isNotificationsActive ? 'text-[#F0FDF4]' : ''
+                  unreadNotifications > 0 && !isNotificationsActive ? 'text-[var(--vr-text)]' : ''
                 }`}
                 strokeWidth={1.9}
               />
@@ -152,8 +156,8 @@ export function AppShell({
               )}
             </IconButton>
 
-            {/* Desktop Account / Settings Dropdown (never crowds mobile header) */}
-            <div ref={menuRef} className="relative ml-1 hidden lg:block">
+            {/* Account / Settings Dropdown (accessible on mobile, tablet & desktop) */}
+            <div ref={menuRef} className="relative ml-0.5 sm:ml-1">
               {!authReady ? (
                 <LoadingSkeleton className="h-9 w-9 rounded-full" />
               ) : profile ? (
@@ -163,7 +167,11 @@ export function AppShell({
                     onClick={() => setMenuOpen((o) => !o)}
                     aria-label="Account menu"
                     aria-expanded={menuOpen}
-                    className="vr-focus flex h-10 items-center gap-2 rounded-full border border-[#244438] bg-[#12221B]/85 pl-1 pr-3 text-xs font-medium text-[#F0FDF4] transition-all duration-150 hover:border-[#10B981]/50 hover:bg-[#172B23] active:scale-[0.98]"
+                    className={`vr-focus flex h-9 items-center gap-1.5 rounded-full border pl-1 pr-2 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:h-10 sm:gap-2 sm:pr-3 ${
+                      isDark
+                        ? 'border-[#244438] bg-[#12221B]/85 text-[#F0FDF4] hover:border-[#10B981]/50 hover:bg-[#172B23]'
+                        : 'border-[#CFE0D6] bg-white/90 text-[#064E3B] hover:border-[#10B981]/60 hover:bg-[#F0FDF4]'
+                    }`}
                   >
                     <Avatar
                       src={profile.avatarUrl}
@@ -172,16 +180,16 @@ export function AppShell({
                       storyRing={getUserStoryState(profile.uid)}
                       className="h-7 w-7"
                     />
-                    <ChevronDown className={`h-3.5 w-3.5 text-[#94A3B8] transition-transform ${menuOpen ? 'rotate-180 text-[#10B981]' : ''}`} />
+                    <ChevronDown className={`hidden h-3.5 w-3.5 transition-transform sm:block ${menuOpen ? 'rotate-180 text-[#10B981]' : 'text-[var(--vr-muted)]'}`} />
                   </button>
 
                   {menuOpen && (
-                    <div className="animate-view-in vr-glass-l3 absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-2xl py-2 text-left text-sm">
-                      <div className="border-b border-[#244438] px-4 py-3">
-                        <p className="truncate text-sm font-semibold text-[#F8FAFC]">
+                    <div className="animate-view-in vr-glass-l3 absolute right-0 top-12 z-50 w-60 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-[var(--vr-border)] py-2 text-left text-sm">
+                      <div className="border-b border-[var(--vr-border)] px-4 py-3">
+                        <p className="truncate text-sm font-semibold text-[var(--vr-text)]">
                           {profile.displayName}
                         </p>
-                        <p className="truncate text-xs text-[#94A3B8]">@{profile.username}</p>
+                        <p className="truncate text-xs text-[var(--vr-muted)]">@{profile.username}</p>
                       </div>
                       <div className="py-1">
                         <button
@@ -190,7 +198,7 @@ export function AppShell({
                             setMenuOpen(false);
                             onNavigate('profile');
                           }}
-                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#10B981]/12"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
                         >
                           <User className="h-4 w-4 text-[#10B981]" />
                           View Profile
@@ -201,7 +209,7 @@ export function AppShell({
                             setMenuOpen(false);
                             onNavigate('tasks');
                           }}
-                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#10B981]/12"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
                         >
                           <CheckSquare className="h-4 w-4 text-[#10B981]" />
                           Missions & Tasks
@@ -212,9 +220,9 @@ export function AppShell({
                             setMenuOpen(false);
                             onNavigate('communities');
                           }}
-                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#10B981]/12"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
                         >
-                          <Users className="h-4 w-4 text-[#34D399]" />
+                          <Users className="h-4 w-4 text-[#10B981]" />
                           Communities
                         </button>
                         <button
@@ -223,7 +231,7 @@ export function AppShell({
                             setMenuOpen(false);
                             onNavigate('live');
                           }}
-                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#10B981]/12"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
                         >
                           <span className="ml-0.5 mr-0.5 h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
                           Live Hub
@@ -234,9 +242,9 @@ export function AppShell({
                             setMenuOpen(false);
                             onNavigate('referrals');
                           }}
-                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#10B981]/12"
+                          className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
                         >
-                          <Users className="h-4 w-4 text-[#60A5FA]" />
+                          <Users className="h-4 w-4 text-[#2563EB]" />
                           Referrals
                         </button>
                         {isModerator && (
@@ -246,21 +254,37 @@ export function AppShell({
                               setMenuOpen(false);
                               onNavigate('admin');
                             }}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#F3D986] transition-colors hover:bg-[#D4AF37]/12"
+                            className={`flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium transition-colors hover:bg-[#D4AF37]/12 ${
+                              isDark ? 'text-[#F3D986]' : 'text-[#8C6D1F]'
+                            }`}
                           >
                             <Shield className="h-4 w-4 text-[#D4AF37]" />
                             Admin Dashboard
                           </button>
                         )}
                       </div>
-                      <div className="my-1 border-t border-[#244438]" />
+                      <div className="my-1 border-t border-[var(--vr-border)]" />
+                      <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-medium text-[var(--vr-text)] transition-colors hover:bg-[#10B981]/12"
+                      >
+                        <span className="flex items-center gap-3">
+                          {isDark ? (
+                            <Sun className="h-4 w-4 text-[#D4AF37]" />
+                          ) : (
+                            <Moon className="h-4 w-4 text-[#2563EB]" />
+                          )}
+                          {isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                        </span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => {
                           setMenuOpen(false);
                           void logout();
                         }}
-                        className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#FCA5A5] transition-colors hover:bg-[#EF4444]/12"
+                        className="flex w-full items-center gap-3 px-4 py-2.5 text-xs font-medium text-[#EF4444] transition-colors hover:bg-[#EF4444]/12"
                       >
                         <LogOut className="h-4 w-4" />
                         Sign out
@@ -272,10 +296,10 @@ export function AppShell({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="vr-btn-primary vr-focus inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-semibold"
+                  className="vr-btn-primary vr-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold sm:gap-2 sm:px-4"
                 >
                   <LogIn className="h-3.5 w-3.5" strokeWidth={1.9} />
-                  Sign in
+                  <span className="hidden min-[380px]:inline">Sign in</span>
                 </button>
               )}
             </div>

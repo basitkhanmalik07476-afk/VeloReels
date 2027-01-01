@@ -445,7 +445,7 @@ export function CreatePostModal({
               type="button"
               disabled={publishing}
               onClick={() => videoInputRef.current?.click()}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] disabled:opacity-40"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
             >
               <Video className="h-3.5 w-3.5" />
               Video

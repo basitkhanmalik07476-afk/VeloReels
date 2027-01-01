@@ -634,7 +634,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   type="button"
                   disabled={saving}
                   onClick={() => coverInputRef.current?.click()}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] disabled:opacity-40"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {hasVisibleCover ? 'Change Cover' : 'Upload Cover'}
@@ -695,7 +695,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                       type="button"
                       disabled={saving}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] disabled:opacity-40"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {hasVisibleAvatar ? 'Change Photo' : 'Upload Photo'}

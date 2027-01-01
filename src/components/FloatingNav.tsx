@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Film, Home, MessageCircle, Plus, User } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext.tsx';
 import type { AppView } from '../types.ts';
 
 interface FloatingNavProps {
@@ -68,6 +69,7 @@ export function FloatingNav({
   onNavigate,
   onOpenCreateMenu,
 }: FloatingNavProps) {
+  const { isDark } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [barWidth, setBarWidth] = useState(380);
 
@@ -118,7 +120,7 @@ export function FloatingNav({
           className="relative mx-auto w-full select-none"
           style={{ height: `${BAR_HEIGHT}px` }}
         >
-          {/* Layer 1: Dark-emerald frosted glass pill with sliding curved concave notch */}
+          {/* Layer 1: Theme-aware frosted glass pill with sliding curved concave notch */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]"
             style={{
@@ -126,7 +128,9 @@ export function FloatingNav({
               WebkitBackdropFilter: 'blur(18px)',
               filter: isImmersiveReels
                 ? 'drop-shadow(0 16px 36px rgba(0, 8, 6, 0.72))'
-                : 'drop-shadow(0 14px 32px rgba(0, 12, 8, 0.6)) drop-shadow(0 2px 6px rgba(16, 185, 129, 0.08))',
+                : isDark
+                ? 'drop-shadow(0 14px 32px rgba(0, 12, 8, 0.6)) drop-shadow(0 2px 6px rgba(16, 185, 129, 0.08))'
+                : 'drop-shadow(0 10px 26px rgba(6, 78, 59, 0.14)) drop-shadow(0 2px 4px rgba(6, 78, 59, 0.06))',
             }}
           >
             {hasActiveSlot ? (
@@ -143,18 +147,20 @@ export function FloatingNav({
               >
                 <path
                   d={buildNotchPath(svgWidth, BAR_HEIGHT, notchCenterInSvg, notchHalfWidth, notchShoulder)}
-                  fill="rgba(14, 28, 22, 0.92)"
+                  fill={isDark ? 'rgba(14, 28, 22, 0.92)' : 'rgba(255, 255, 255, 0.95)'}
                 />
               </svg>
             ) : (
-              <div className="h-full w-full bg-[#0E1C16]/92" />
+              <div className={`h-full w-full ${isDark ? 'bg-[#0E1C16]/92' : 'bg-white/95'}`} />
             )}
           </div>
 
           {/* Hairline border masking cleanly around notch */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[26px] border border-[#244438]/90"
+            className={`pointer-events-none absolute inset-0 rounded-[26px] border ${
+              isDark ? 'border-[#244438]/90' : 'border-[#CFE0D6]/90'
+            }`}
             style={{
               maskImage: hasActiveSlot
                 ? `radial-gradient(circle ${maskRadius}px at ${activeCenterX}px 0px, transparent 98%, black 100%)`
@@ -182,7 +188,9 @@ export function FloatingNav({
           >
             <div
               key={activeView}
-              className="animate-nav-circle-pop flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#10B981] via-[#064E3B] to-[#022C22] text-[#F8FAFC] ring-[4px] ring-[#0B1411]"
+              className={`animate-nav-circle-pop flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#10B981] via-[#064E3B] to-[#022C22] text-[#F8FAFC] ring-[4px] ${
+                isDark ? 'ring-[#0B1411]' : 'ring-[#F2F6F3]'
+              }`}
               style={{
                 boxShadow: isImmersiveReels
                   ? '0 10px 26px rgba(16, 185, 129, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.45)'
@@ -192,7 +200,7 @@ export function FloatingNav({
               <ActiveIcon className="h-[21px] w-[21px]" strokeWidth={2.1} />
             </div>
             {activeItem && getBadgeCount(activeItem.id) > 0 && (
-              <span className="animate-checkin-pop absolute -right-0.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#D4AF37] px-1 font-mono text-[10px] font-bold leading-none text-[#022C22] tabular-nums ring-2 ring-[#0B1411]">
+              <span className="animate-checkin-pop absolute -right-0.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#D4AF37] px-1 font-mono text-[10px] font-bold leading-none text-[#022C22] tabular-nums ring-2 ring-[var(--vr-bg)]">
                 {getBadgeCount(activeItem.id) > 9 ? '9+' : getBadgeCount(activeItem.id)}
               </span>
             )}
@@ -226,8 +234,12 @@ export function FloatingNav({
                     <span
                       className={`text-[10px] leading-none transition-colors sm:text-[10.5px] ${
                         createMenuOpen
-                          ? 'font-bold text-[#F0FDF4]'
-                          : 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
+                          ? isDark
+                            ? 'font-bold text-[#F0FDF4]'
+                            : 'font-bold text-[#064E3B]'
+                          : isDark
+                          ? 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
+                          : 'font-medium text-[#4D665C] group-hover:text-[#064E3B]'
                       }`}
                     >
                       {item.label}
@@ -249,12 +261,14 @@ export function FloatingNav({
                     className={`relative mb-1 flex items-center justify-center transition-all duration-200 ${
                       isActive
                         ? 'pointer-events-none -translate-y-4 scale-50 opacity-0'
-                        : 'translate-y-0 scale-100 text-[#94A3B8] opacity-100 group-hover:-translate-y-0.5 group-hover:text-[#10B981]'
+                        : isDark
+                        ? 'translate-y-0 scale-100 text-[#94A3B8] opacity-100 group-hover:-translate-y-0.5 group-hover:text-[#10B981]'
+                        : 'translate-y-0 scale-100 text-[#4D665C] opacity-100 group-hover:-translate-y-0.5 group-hover:text-[#064E3B]'
                     }`}
                   >
                     <Icon className="h-[20px] w-[20px]" strokeWidth={1.9} />
                     {badge > 0 && !isActive && (
-                      <span className="animate-checkin-pop absolute -right-2 -top-1.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#2563EB] px-1 font-mono text-[9px] font-bold leading-none text-[#F8FAFC] tabular-nums ring-2 ring-[#0E1C16]">
+                      <span className={`animate-checkin-pop absolute -right-2 -top-1.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#2563EB] px-1 font-mono text-[9px] font-bold leading-none text-[#F8FAFC] tabular-nums ring-2 ${isDark ? 'ring-[#0E1C16]' : 'ring-white'}`}>
                         {badge > 9 ? '9+' : badge}
                       </span>
                     )}
@@ -263,8 +277,12 @@ export function FloatingNav({
                   <span
                     className={`whitespace-nowrap text-[10px] leading-none transition-all duration-200 sm:text-[10.5px] ${
                       isActive
-                        ? 'font-bold tracking-[-0.01em] text-[#F0FDF4]'
-                        : 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
+                        ? isDark
+                          ? 'font-bold tracking-[-0.01em] text-[#F0FDF4]'
+                          : 'font-bold tracking-[-0.01em] text-[#064E3B]'
+                        : isDark
+                        ? 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
+                        : 'font-medium text-[#4D665C] group-hover:text-[#064E3B]'
                     }`}
                   >
                     {item.label}

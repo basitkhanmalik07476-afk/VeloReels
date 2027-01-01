@@ -182,12 +182,33 @@ export const ALLOWED_POST_VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quick
 export const MAX_POST_IMAGE_BYTES = 10 * 1024 * 1024;
 export const MAX_POST_VIDEO_BYTES = 100 * 1024 * 1024;
 
+function inferUploadMime(file: File | Blob): string {
+  if (file.type && file.type.trim()) return file.type.toLowerCase().trim();
+  if (file instanceof File && file.name) {
+    const ext = file.name.toLowerCase().split('.').pop() || '';
+    const map: Record<string, string> = {
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+      gif: 'image/gif',
+      mp4: 'video/mp4',
+      webm: 'video/webm',
+      mov: 'video/quicktime',
+      ogv: 'video/ogg',
+      m4v: 'video/x-m4v',
+    };
+    if (map[ext]) return map[ext];
+  }
+  return 'image/jpeg';
+}
+
 export async function uploadGeneralMedia(
   file: File | Blob,
   mediaType: 'post' | 'photo' | 'story',
   onProgress?: (pct: number) => void
 ): Promise<UploadedImageResult> {
-  const mimeType = file.type || 'image/jpeg';
+  const mimeType = inferUploadMime(file);
   const isVideo = mimeType.startsWith('video/');
 
   if (isVideo) {

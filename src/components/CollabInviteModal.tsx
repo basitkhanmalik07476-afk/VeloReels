@@ -127,7 +127,7 @@ export function CollabInviteModal({ open, onClose, post }: CollabInviteModalProp
             <div className="space-y-2.5">
               {invites.map((inv) => (
                 <div key={inv.id} className="rounded-xl border border-[#244438] p-3">
-                  <p className="text-xs font-semibold text-[#064E3B]">
+                  <p className="text-xs font-semibold text-[#6EE7B7]">
                     @{inv.inviterUsername} invited you to collaborate
                   </p>
                   <p className="mt-1 line-clamp-2 text-[11px] text-[#94A3B8]">{inv.captionPreview}</p>

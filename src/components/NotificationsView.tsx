@@ -246,7 +246,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={() => void handleMarkAllRead()}
-            className="vr-focus inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-all duration-150 hover:bg-[#DDE9FF] active:scale-95 sm:px-4"
+            className="vr-focus inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-all duration-150 hover:bg-[#2563EB]/25 active:scale-95 sm:px-4"
           >
             <CheckCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
             Mark all as read
@@ -344,7 +344,7 @@ export function NotificationsView({
                   disabled={deletingId === n.id}
                   onClick={(e) => void handleDelete(e, n.id)}
                   aria-label="Delete notification"
-                  className="vr-focus flex h-8 w-8 items-center justify-center rounded-full text-[#7C9289] transition-colors hover:bg-[#FCECEB] hover:text-[#FCA5A5] disabled:opacity-40"
+                  className="vr-focus flex h-8 w-8 items-center justify-center rounded-full text-[#7C9289] transition-colors hover:bg-[#EF4444]/16 hover:text-[#FCA5A5] disabled:opacity-40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

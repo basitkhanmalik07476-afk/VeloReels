@@ -355,7 +355,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
               <button
                 type="button"
                 onClick={() => void copyText(inviteLink, 'link')}
-                className="vr-focus inline-flex min-h-[40px] flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] sm:flex-initial"
+                className="vr-focus inline-flex min-h-[40px] flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 sm:flex-initial"
               >
                 {copied === 'link' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied === 'link' ? 'Copied' : 'Copy'}

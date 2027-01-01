@@ -802,7 +802,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       {/* SECTION 1 — VIP 7-Tier Membership Hero */}
       <section aria-labelledby="vip-membership-heading" className="vr-reward-enter vr-delay-1">
         <div
-          className="vr-shadow vr-reward-card overflow-hidden rounded-2xl border border-[#D4AF37]/65 bg-gradient-to-br from-[#D4AF37]/15 via-[#14271F]/95 to-[#172B23]/95 p-6 backdrop-blur-xs sm:p-7"
+          className="vr-glass-l4 vr-reward-card overflow-hidden rounded-2xl p-6 sm:p-8"
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3.5">
