@@ -220,10 +220,10 @@ export function DiscoverView({
 
   return (
     <div className="animate-view-in mx-auto max-w-6xl px-4 py-6 lg:px-8 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-[#DCE5DF] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#244438] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="vr-page-title sm:text-3xl">Explore</h1>
-          <p className="mt-1 text-sm text-[#68756E]">
+          <p className="mt-1 text-sm text-[#94A3B8]">
             Trending hashtags, popular reels, photos, and suggested creators.
           </p>
         </div>
@@ -236,7 +236,7 @@ export function DiscoverView({
           className="relative w-full sm:w-80"
         >
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#68756E]"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
             strokeWidth={1.9}
           />
           <input
@@ -244,25 +244,25 @@ export function DiscoverView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search creators or #hashtags..."
-            className="vr-input w-full rounded-full bg-white py-2.5 pl-11 pr-4 text-sm"
+            className="vr-input w-full rounded-full bg-[#12221B]/90 py-2.5 pl-11 pr-4 text-sm"
           />
         </form>
       </div>
 
       {recentSearches.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#68756E]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#94A3B8]">
             <Clock className="h-3.5 w-3.5" /> Recent:
           </span>
           {recentSearches.map((term) => (
             <span
               key={term}
-              className="inline-flex items-center gap-1 rounded-full border border-[#DCE5DF] bg-white px-2.5 py-1 text-xs text-[#17251F]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#244438] bg-[#12221B]/90 px-2.5 py-1 text-xs text-[#F0FDF4]"
             >
               <button
                 type="button"
                 onClick={() => setQuery(term)}
-                className="font-medium hover:text-[#1769E8]"
+                className="font-medium hover:text-[#60A5FA]"
               >
                 {term}
               </button>
@@ -270,7 +270,7 @@ export function DiscoverView({
                 type="button"
                 aria-label={`Remove ${term}`}
                 onClick={() => removeRecentSearch(term)}
-                className="text-[#84928B] hover:text-[#C94A4A]"
+                className="text-[#7C9289] hover:text-[#FCA5A5]"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -282,8 +282,8 @@ export function DiscoverView({
       {/* Trending Hashtags Strip */}
       {trendingHashtags.length > 0 && (
         <section className="mt-5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#123C32]">
-            <Flame className="h-3.5 w-3.5 text-[#B89446]" />
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
+            <Flame className="h-3.5 w-3.5 text-[#D4AF37]" />
             Trending Hashtags
           </div>
           <div className="no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-1">
@@ -291,7 +291,7 @@ export function DiscoverView({
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="vr-focus inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DCE5DF] bg-[#EAF2ED] px-3 py-1.5 text-xs font-semibold text-[#123C32]"
+                className="vr-focus inline-flex shrink-0 items-center gap-1 rounded-full border border-[#244438] bg-[#172B23] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC]"
               >
                 <X className="h-3 w-3" />
                 Clear
@@ -310,15 +310,15 @@ export function DiscoverView({
                   }}
                   className={`vr-focus inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     isSelected
-                      ? 'border-[#123C32] bg-[#123C32] text-white'
-                      : 'border-[#DCE5DF] bg-white text-[#123C32] hover:border-[#26845F]/45 hover:bg-[#EAF2ED]'
+                      ? 'border-[#10B981]/35 bg-[#064E3B] text-white'
+                      : 'border-[#244438] bg-[#12221B]/90 text-[#F8FAFC] hover:border-[#10B981]/45 hover:bg-[#172B23]'
                   }`}
                 >
-                  <Hash className={`h-3 w-3 ${isSelected ? 'text-[#D6B76A]' : 'text-[#26845F]'}`} />
+                  <Hash className={`h-3 w-3 ${isSelected ? 'text-[#D4AF37]' : 'text-[#34D399]'}`} />
                   <span>{item.tag}</span>
                   <span
                     className={`font-mono text-[10px] tabular-nums ${
-                      isSelected ? 'text-white/75' : 'text-[#68756E]'
+                      isSelected ? 'text-white/75' : 'text-[#94A3B8]'
                     }`}
                   >
                     {item.count}
@@ -334,11 +334,11 @@ export function DiscoverView({
       {!query.trim() && trendingReels.length > 0 && (
         <section className="mt-6">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#123C32]">
-              <Film className="h-4 w-4 text-[#1769E8]" />
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+              <Film className="h-4 w-4 text-[#60A5FA]" />
               Trending Reels
             </h2>
-            <span className="text-xs text-[#68756E]">Top engagement</span>
+            <span className="text-xs text-[#94A3B8]">Top engagement</span>
           </div>
           <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-1">
             {trendingReels.map((reel) => (
@@ -346,7 +346,7 @@ export function DiscoverView({
                 key={reel.id}
                 type="button"
                 onClick={() => onOpenReel?.(reel.id)}
-                className="vr-card-interactive group relative h-56 w-36 shrink-0 overflow-hidden rounded-2xl border border-[#DCE5DF] bg-[#123C32] text-left sm:h-64 sm:w-40"
+                className="vr-card-interactive group relative h-56 w-36 shrink-0 overflow-hidden rounded-2xl border border-[#244438] bg-[#064E3B] text-left sm:h-64 sm:w-40"
               >
                 {reel.thumbnailUrl ? (
                   <img
@@ -369,7 +369,7 @@ export function DiscoverView({
                 )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5 text-white">
                   <p className="truncate text-[11px] font-semibold">@{reel.authorUsername}</p>
-                  <p className="font-mono text-[10px] tabular-nums text-[#EAF2ED]/85">
+                  <p className="font-mono text-[10px] tabular-nums text-[#E2F5EB]/85">
                     {formatCompactNumber(reel.viewsCount)} views · {formatCompactNumber(reel.likesCount)} likes
                   </p>
                 </div>
@@ -382,11 +382,11 @@ export function DiscoverView({
       {/* Suggested Creators Row */}
       <section className="mt-7">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#123C32]">
-            <Users className="h-4 w-4 text-[#26845F]" />
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+            <Users className="h-4 w-4 text-[#34D399]" />
             {query.trim() ? 'Matching Creators' : 'Suggested Creators'}
           </h2>
-          <span className="text-xs text-[#68756E]">{filteredCreators.length} public</span>
+          <span className="text-xs text-[#94A3B8]">{filteredCreators.length} public</span>
         </div>
 
         {loading ? (
@@ -396,7 +396,7 @@ export function DiscoverView({
             ))}
           </div>
         ) : filteredCreators.length === 0 ? (
-          <p className="mt-3 text-sm text-[#68756E]">No public creators match your search yet.</p>
+          <p className="mt-3 text-sm text-[#94A3B8]">No public creators match your search yet.</p>
         ) : (
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {filteredCreators.map((c) => {
@@ -419,7 +419,7 @@ export function DiscoverView({
                       storyRing={getUserStoryState(c.uid)}
                     />
                     <div className="min-w-0">
-                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#17251F]">
+                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#F0FDF4]">
                         <span className="truncate">{c.displayName}</span>
                         <TierBadge
                           tier={c.activeTier || getUserTier(c.uid)}
@@ -428,10 +428,10 @@ export function DiscoverView({
                           interactive={false}
                         />
                         {c.isVerified && (
-                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1769E8]" aria-label="Verified" />
+                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-label="Verified" />
                         )}
                       </p>
-                      <p className="truncate text-xs text-[#68756E]">
+                      <p className="truncate text-xs text-[#94A3B8]">
                         @{c.username} · {formatCompactNumber(c.followersCount)}
                       </p>
                     </div>
@@ -443,8 +443,8 @@ export function DiscoverView({
                       aria-label={isFollowing ? 'Unfollow creator' : 'Follow creator'}
                       className={`vr-focus flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-150 active:scale-95 ${
                         isFollowing
-                          ? 'border-[#DCE5DF] bg-[#EAF2ED] text-[#26845F] hover:bg-[#D8EAE0]'
-                          : 'border-[#123C32] bg-[#123C32] text-white hover:bg-[#164B3D]'
+                          ? 'border-[#244438] bg-[#172B23] text-[#34D399] hover:bg-[#1C382C]'
+                          : 'border-[#10B981]/35 bg-[#064E3B] text-white hover:bg-[#064E3B]'
                       }`}
                     >
                       {isFollowing ? (
@@ -464,9 +464,9 @@ export function DiscoverView({
       {/* Media Filter & Grid */}
       <section className="mt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-[#123C32]">Community Media</h2>
+          <h2 className="text-sm font-semibold text-[#F8FAFC]">Community Media</h2>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-full border border-[#DCE5DF] bg-white p-0.5">
+            <div className="flex items-center gap-1 rounded-full border border-[#244438] bg-[#12221B]/90 p-0.5">
               {(
                 [
                   { id: 'trending', label: 'Popular' },
@@ -479,15 +479,15 @@ export function DiscoverView({
                   onClick={() => setSortBy(s.id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     sortBy === s.id
-                      ? 'bg-[#123C32] text-white'
-                      : 'text-[#68756E] hover:text-[#123C32]'
+                      ? 'bg-[#064E3B] text-white'
+                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
                   {s.label}
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-1 rounded-full border border-[#DCE5DF] bg-white p-0.5">
+            <div className="flex items-center gap-1 rounded-full border border-[#244438] bg-[#12221B]/90 p-0.5">
               {(
                 [
                   { id: 'all', label: 'All' },
@@ -501,8 +501,8 @@ export function DiscoverView({
                   onClick={() => setFilter(tab.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     filter === tab.id
-                      ? 'bg-[#1769E8] text-white'
-                      : 'text-[#68756E] hover:text-[#123C32]'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
                   {tab.label}
@@ -521,7 +521,7 @@ export function DiscoverView({
         ) : filteredPosts.length === 0 ? (
           <div className="vr-card mt-4 px-6 py-12 text-center">
             <p className="vr-card-title">No matching posts found</p>
-            <p className="mt-1 text-xs text-[#68756E]">
+            <p className="mt-1 text-xs text-[#94A3B8]">
               Try clearing your hashtag filter or check back after creators publish new posts.
             </p>
           </div>
@@ -538,7 +538,7 @@ export function DiscoverView({
                     setSelectedPost(post);
                   }
                 }}
-                className="vr-card-interactive vr-card-enter group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#DCE5DF] bg-[#123C32] text-left"
+                className="vr-card-interactive vr-card-enter group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#244438] bg-[#064E3B] text-left"
               >
                 {post.thumbnailUrl || (post.mediaType !== 'reel' && post.mediaUrl) ? (
                   <img
@@ -566,7 +566,7 @@ export function DiscoverView({
                   </div>
                 )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-white">
-                  <div className="flex items-center justify-between text-[11px] text-[#EAF2ED]">
+                  <div className="flex items-center justify-between text-[11px] text-[#E2F5EB]">
                     <span className="truncate font-medium">@{post.authorUsername}</span>
                     {post.mediaType === 'reel' ? (
                       <Film className="h-3.5 w-3.5 shrink-0" />
@@ -594,7 +594,7 @@ export function DiscoverView({
           onClick={() => setSelectedPost(null)}
         >
           <div
-            className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-[#17251F]"
+            className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -631,17 +631,17 @@ export function DiscoverView({
                     setSelectedPost(null);
                     onViewCreator(selectedPost.authorUid);
                   }}
-                  className="text-xs font-semibold text-[#123C32] hover:underline"
+                  className="text-xs font-semibold text-[#F8FAFC] hover:underline"
                 >
                   {selectedPost.authorDisplayName} · @{selectedPost.authorUsername}
                 </button>
                 {selectedPost.overlayText && (
-                  <h3 className="mt-2 text-sm font-semibold text-[#17251F]">
+                  <h3 className="mt-2 text-sm font-semibold text-[#F0FDF4]">
                     {selectedPost.overlayText}
                   </h3>
                 )}
                 {selectedPost.caption && (
-                  <p className="mt-1 text-xs leading-relaxed text-[#68756E]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
                     {selectedPost.caption}
                   </p>
                 )}
@@ -650,7 +650,7 @@ export function DiscoverView({
                 type="button"
                 onClick={() => setSharePost(selectedPost)}
                 aria-label="Share post"
-                className="vr-focus flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DCE5DF] text-[#1769E8] hover:bg-[#EAF1FF]"
+                className="vr-focus flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#244438] text-[#60A5FA] hover:bg-[#2563EB]/16"
               >
                 <Share2 className="h-4 w-4" />
               </button>

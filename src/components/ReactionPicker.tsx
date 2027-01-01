@@ -12,12 +12,12 @@ export interface ReactionMeta {
 }
 
 export const REACTIONS: ReactionMeta[] = [
-  { type: 'like', label: 'Like', emoji: '👍', colorClass: 'text-[#1769E8]', bgClass: 'bg-[#EAF1FF]' },
+  { type: 'like', label: 'Like', emoji: '👍', colorClass: 'text-[#60A5FA]', bgClass: 'bg-[#2563EB]/16' },
   { type: 'love', label: 'Love', emoji: '❤️', colorClass: 'text-[#D63649]', bgClass: 'bg-[#FDECEF]' },
   { type: 'haha', label: 'Haha', emoji: '😂', colorClass: 'text-[#B88218]', bgClass: 'bg-[#FDF4DF]' },
   { type: 'wow', label: 'Wow', emoji: '😮', colorClass: 'text-[#B88218]', bgClass: 'bg-[#FDF4DF]' },
   { type: 'sad', label: 'Sad', emoji: '😢', colorClass: 'text-[#4F6B94]', bgClass: 'bg-[#EDF3FB]' },
-  { type: 'angry', label: 'Angry', emoji: '😡', colorClass: 'text-[#C94A4A]', bgClass: 'bg-[#FCECEB]' },
+  { type: 'angry', label: 'Angry', emoji: '😡', colorClass: 'text-[#FCA5A5]', bgClass: 'bg-[#FCECEB]' },
 ];
 
 export function getReactionMeta(type: ReactionType | null | undefined): ReactionMeta | null {
@@ -142,7 +142,7 @@ export function ReactionButton({
         <div
           role="menu"
           aria-label="Choose reaction"
-          className={`animate-checkin-pop vr-shadow-md absolute z-40 flex items-center gap-0.5 rounded-full border border-[#DCE5DF] bg-white px-1.5 py-1.5 sm:gap-1 sm:px-2 ${
+          className={`animate-checkin-pop vr-shadow-md absolute z-40 flex items-center gap-0.5 rounded-full border border-[#244438] bg-[#12221B]/90 px-1.5 py-1.5 sm:gap-1 sm:px-2 ${
             variant === 'rail'
               ? 'right-11 top-1/2 -translate-y-1/2 sm:right-12'
               : 'bottom-full left-0 mb-2'
@@ -162,7 +162,7 @@ export function ReactionButton({
                   handlePick(item.type);
                 }}
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-lg transition-transform duration-150 hover:-translate-y-1 hover:scale-125 sm:h-9 sm:w-9 sm:text-xl ${
-                  active ? `${item.bgClass} ring-2 ring-[#123C32]/25` : 'hover:bg-[#F5F7F5]'
+                  active ? `${item.bgClass} ring-2 ring-[#10B981]/25` : 'hover:bg-[#0B1411]'
                 }`}
               >
                 <span aria-hidden="true">{item.emoji}</span>
@@ -188,7 +188,7 @@ export function ReactionButton({
         >
           <span
             className={`relative flex h-10 w-10 items-center justify-center rounded-full border border-white/25 backdrop-blur-sm transition-transform active:scale-90 sm:h-11 sm:w-11 ${
-              meta ? 'bg-white/90 text-lg sm:text-xl' : 'bg-[#0B1A16]/45 text-white hover:bg-[#0B1A16]/65'
+              meta ? 'bg-[#12221B]/92 text-lg sm:text-xl' : 'bg-[#0B1A16]/45 text-white hover:bg-[#0B1A16]/65'
             }`}
           >
             {heartPulseKey > 0 && (
@@ -238,8 +238,8 @@ export function ReactionButton({
             meta
               ? `${meta.colorClass} ${meta.bgClass}`
               : defaultReaction === 'love'
-              ? 'text-[#4F6159] hover:bg-[#FDECEF] hover:text-[#D63649]'
-              : 'text-[#4F6159] hover:bg-[#EAF2ED]'
+              ? 'text-[#CBD5E1] hover:bg-[#FDECEF] hover:text-[#D63649]'
+              : 'text-[#CBD5E1] hover:bg-[#172B23]'
           }`}
         >
           {heartPulseKey > 0 && (
@@ -251,7 +251,7 @@ export function ReactionButton({
               <span className="animate-heart-ring absolute h-8 w-8 rounded-full border-2 border-[#D63649]/75" />
               <span className="animate-heart-spark-tl absolute h-1.5 w-1.5 rounded-full bg-[#D63649]" />
               <span className="animate-heart-spark-tr absolute h-1.5 w-1.5 rounded-full bg-[#FF6B81]" />
-              <span className="animate-heart-spark-up absolute h-1.5 w-1.5 rounded-full bg-[#D6B76A]" />
+              <span className="animate-heart-spark-up absolute h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
               <span className="animate-heart-spark-side absolute h-1.5 w-1.5 rounded-full bg-[#D63649]" />
             </span>
           )}
@@ -318,14 +318,14 @@ export function ReactionSummary({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1.5 rounded-full py-0.5 text-xs text-[#68756E] transition-colors hover:text-[#123C32]"
+        className="inline-flex items-center gap-1.5 rounded-full py-0.5 text-xs text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
         aria-label="View reaction breakdown"
       >
         <span className="flex -space-x-1">
           {topIcons.map((r) => (
             <span
               key={r.type}
-              className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-white bg-[#F5F7F5] text-[11px] leading-none shadow-xs"
+              className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#12221B] bg-[#172B23] text-[11px] leading-none shadow-xs"
             >
               {r.emoji}
             </span>
@@ -336,10 +336,10 @@ export function ReactionSummary({
 
       {open && (
         <div
-          className="absolute bottom-full left-0 z-30 mb-1.5 min-w-[160px] rounded-2xl border border-[#DCE5DF] bg-white p-2.5 shadow-[0_10px_30px_rgba(18,60,50,0.16)]"
+          className="absolute bottom-full left-0 z-30 mb-1.5 min-w-[160px] rounded-2xl border border-[#244438] bg-[#12221B]/90 p-2.5 shadow-[0_10px_30px_rgba(18,60,50,0.16)]"
           onMouseLeave={() => setOpen(false)}
         >
-          <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#68756E]">
+          <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
             Reactions
           </p>
           {entries.length > 0 ? (
@@ -349,18 +349,18 @@ export function ReactionSummary({
                   key={item.type}
                   className="flex items-center justify-between gap-3 rounded-lg px-1.5 py-1 text-xs"
                 >
-                  <span className="flex items-center gap-1.5 font-medium text-[#17251F]">
+                  <span className="flex items-center gap-1.5 font-medium text-[#F0FDF4]">
                     <span>{item.emoji}</span>
                     {item.label}
                   </span>
-                  <span className="font-mono font-semibold tabular-nums text-[#123C32]">
+                  <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
                     {item.count}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="px-1 text-xs text-[#68756E]">
+            <p className="px-1 text-xs text-[#94A3B8]">
               {total.toLocaleString()} total {total === 1 ? 'reaction' : 'reactions'}
             </p>
           )}

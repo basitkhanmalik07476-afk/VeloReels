@@ -238,11 +238,11 @@ export function AdminDashboardView() {
   if (!isModerator || !profile) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DCE5DF] bg-[#EAF2ED] text-[#123C32]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#244438] bg-[#172B23] text-[#F8FAFC]">
           <Shield className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#123C32]">Restricted Area</h1>
-        <p className="mt-2 text-sm text-[#68756E]">
+        <h1 className="mt-4 font-display text-2xl font-bold text-[#F8FAFC]">Restricted Area</h1>
+        <p className="mt-2 text-sm text-[#94A3B8]">
           This dashboard requires Moderator or Administrator privileges.
         </p>
       </div>
@@ -390,12 +390,12 @@ export function AdminDashboardView() {
 
   return (
     <div className="animate-view-in mx-auto max-w-6xl px-4 py-6 lg:px-8 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-[#DCE5DF] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#244438] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="vr-page-title sm:text-3xl">
             Admin Console
           </h1>
-          <p className="mt-1 text-sm text-[#68756E]">
+          <p className="mt-1 text-sm text-[#94A3B8]">
             Moderation, reward rules, challenges, users, and audit logs.
           </p>
         </div>
@@ -405,7 +405,7 @@ export function AdminDashboardView() {
             type="button"
             disabled={seeding}
             onClick={() => void handleSeedDefaults()}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#D6B76A]/45 bg-[#F5F0E4] px-4 text-xs font-semibold text-[#9A782C] transition-colors hover:bg-[#EFE7D2] disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/14 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#EFE7D2] disabled:opacity-60"
           >
             <Database className="h-3.5 w-3.5" />
             {seeding ? 'Initializing...' : 'Initialize Starter Tasks & Rules'}
@@ -414,7 +414,7 @@ export function AdminDashboardView() {
       </div>
 
       {/* Tabs */}
-      <div className="mt-5 flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE5DF] bg-[#EEF2EF] p-1">
+      <div className="mt-5 flex flex-wrap items-center gap-1 rounded-xl border border-[#244438] bg-[#162821] p-1">
         {tabs.map((t) => {
           const Icon = t.icon;
           return (
@@ -424,8 +424,8 @@ export function AdminDashboardView() {
               onClick={() => setTab(t.id)}
               className={`flex min-h-[38px] items-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap ${
  tab === t.id
- ? 'bg-[#EAF1FF] text-[#1769E8] shadow-sm'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB]/16 text-[#60A5FA] shadow-sm'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -444,37 +444,37 @@ export function AdminDashboardView() {
             <>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { label: 'Total Users', value: isAdmin ? users.length : 'Staff', accent: 'text-[#123C32]' },
-                  { label: 'Total Posts', value: posts.length, accent: 'text-[#1769E8]' },
-                  { label: 'Total Views', value: formatCompactNumber(totalViews), accent: 'text-[#26845F]' },
-                  { label: 'Coins Distributed', value: isAdmin ? formatCompactNumber(totalCoins) : 'Staff', accent: 'text-[#9A782C]' },
+                  { label: 'Total Users', value: isAdmin ? users.length : 'Staff', accent: 'text-[#F8FAFC]' },
+                  { label: 'Total Posts', value: posts.length, accent: 'text-[#60A5FA]' },
+                  { label: 'Total Views', value: formatCompactNumber(totalViews), accent: 'text-[#34D399]' },
+                  { label: 'Coins Distributed', value: isAdmin ? formatCompactNumber(totalCoins) : 'Staff', accent: 'text-[#F3D986]' },
                 ].map((stat) => (
                   <div
                     key={stat.label}
                     className="vr-card vr-card-interactive vr-card-enter p-5"
                   >
-                    <p className="text-xs text-[#68756E]">{stat.label}</p>
+                    <p className="text-xs text-[#94A3B8]">{stat.label}</p>
                     <p className={`mt-2 font-mono text-2xl font-bold tabular-nums ${stat.accent}`}>{stat.value}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
-                <h2 className="font-display text-base font-semibold text-[#123C32]">Content Moderation Breakdown</h2>
+              <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
+                <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Content Moderation Breakdown</h2>
                 <div className="mt-4 h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#26845F" opacity={0.2} />
-                      <XAxis dataKey="status" tick={{ fontSize: 12, fill: '#68756E' }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#68756E' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#10B981" opacity={0.2} />
+                      <XAxis dataKey="status" tick={{ fontSize: 12, fill: '#94A3B8' }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#94A3B8' }} />
                       <Tooltip
                         contentStyle={{
                           borderRadius: '12px',
-                          border: '1px solid #DCE5DF',
+                          border: '1px solid #244438',
                           fontSize: '12px',
                         }}
                       />
-                      <Bar dataKey="count" fill="#26845F" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="count" fill="#10B981" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -485,16 +485,16 @@ export function AdminDashboardView() {
           {/* MODERATION */}
           {tab === 'moderation' && (
             <div className="space-y-6">
-              <section className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
-                <div className="border-b border-[#DCE5DF] p-5">
-                  <h2 className="font-display text-base font-semibold text-[#123C32]">Uploaded Posts Queue</h2>
+              <section className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
+                <div className="border-b border-[#244438] p-5">
+                  <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Uploaded Posts Queue</h2>
                 </div>
                 {posts.length === 0 ? (
-                  <p className="p-8 text-center text-sm text-[#68756E]">No uploads yet.</p>
+                  <p className="p-8 text-center text-sm text-[#94A3B8]">No uploads yet.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-[#DCE5DF] bg-[#FAF9F5] text-xs text-[#68756E]">
+                      <thead className="border-b border-[#244438] bg-[#14271F]/88 text-xs text-[#94A3B8]">
                         <tr>
                           <th className="px-5 py-3 font-medium">Creator</th>
                           <th className="px-5 py-3 font-medium">Type</th>
@@ -503,17 +503,17 @@ export function AdminDashboardView() {
                           <th className="px-5 py-3 text-right font-medium">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DCE5DF]">
+                      <tbody className="divide-y divide-[#244438]">
                         {posts.map((p) => (
-                          <tr key={p.id} className="hover:bg-[#F5F7F5]">
-                            <td className="px-5 py-3 font-medium text-[#123C32]">@{p.authorUsername}</td>
-                            <td className="px-5 py-3 text-xs capitalize text-[#68756E]">
+                          <tr key={p.id} className="hover:bg-[#0B1411]">
+                            <td className="px-5 py-3 font-medium text-[#F8FAFC]">@{p.authorUsername}</td>
+                            <td className="px-5 py-3 text-xs capitalize text-[#94A3B8]">
                               {p.mediaType} {p.mediaType === 'reel' ? `(${Math.round(p.durationSec)}s)` : ''}
                             </td>
-                            <td className="max-w-xs truncate px-5 py-3 text-xs text-[#68756E]">
+                            <td className="max-w-xs truncate px-5 py-3 text-xs text-[#94A3B8]">
                               {p.caption || 'No caption'}
                             </td>
-                            <td className="px-5 py-3 text-xs font-medium capitalize text-[#17251F]">
+                            <td className="px-5 py-3 text-xs font-medium capitalize text-[#F0FDF4]">
                               {p.moderationStatus}
                             </td>
                             <td className="px-5 py-3 text-right">
@@ -522,7 +522,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Approve"
                                   onClick={() => void handleModerate(p, 'approved')}
-                                  className="rounded-lg bg-[#EAF2ED] p-1.5 text-[#26845F] hover:bg-[#D8EAE0]"
+                                  className="rounded-lg bg-[#172B23] p-1.5 text-[#34D399] hover:bg-[#1C382C]"
                                 >
                                   <Check className="h-3.5 w-3.5" />
                                 </button>
@@ -530,7 +530,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Reject"
                                   onClick={() => void handleModerate(p, 'rejected')}
-                                  className="rounded-lg bg-[#F5F0E4] p-1.5 text-[#9A782C] hover:bg-[#EFE7D2]"
+                                  className="rounded-lg bg-[#D4AF37]/14 p-1.5 text-[#F3D986] hover:bg-[#EFE7D2]"
                                 >
                                   <X className="h-3.5 w-3.5" />
                                 </button>
@@ -538,7 +538,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Remove"
                                   onClick={() => void handleModerate(p, 'removed')}
-                                  className="rounded-lg bg-[#C94A4A]/12 p-1.5 text-[#C94A4A] hover:bg-[#C94A4A]/20"
+                                  className="rounded-lg bg-[#C94A4A]/12 p-1.5 text-[#FCA5A5] hover:bg-[#C94A4A]/20"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -552,21 +552,21 @@ export function AdminDashboardView() {
                 )}
               </section>
 
-              <section className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
-                <div className="border-b border-[#DCE5DF] p-5">
-                  <h2 className="font-display text-base font-semibold text-[#123C32]">User Reports ({reports.length})</h2>
+              <section className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
+                <div className="border-b border-[#244438] p-5">
+                  <h2 className="font-display text-base font-semibold text-[#F8FAFC]">User Reports ({reports.length})</h2>
                 </div>
                 {reports.length === 0 ? (
-                  <p className="p-8 text-center text-sm text-[#68756E]">No reports open.</p>
+                  <p className="p-8 text-center text-sm text-[#94A3B8]">No reports open.</p>
                 ) : (
-                  <div className="divide-y divide-[#DCE5DF]">
+                  <div className="divide-y divide-[#244438]">
                     {reports.map((r) => (
                       <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                         <div>
-                          <p className="text-sm font-medium text-[#17251F]">
-                            {r.reason} · <span className="text-xs text-[#68756E]">{r.targetType} {r.targetId}</span>
+                          <p className="text-sm font-medium text-[#F0FDF4]">
+                            {r.reason} · <span className="text-xs text-[#94A3B8]">{r.targetType} {r.targetId}</span>
                           </p>
-                          <p className="text-xs text-[#68756E]">
+                          <p className="text-xs text-[#94A3B8]">
                             {r.details || 'No additional details'} · Status: {r.status}
                           </p>
                         </div>
@@ -581,7 +581,7 @@ export function AdminDashboardView() {
                                 );
                                 showToast('Report resolved', 'success');
                               }}
-                              className="rounded-lg bg-[#26845F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E6D4E]"
+                              className="rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E6D4E]"
                             >
                               Resolve
                             </button>
@@ -594,7 +594,7 @@ export function AdminDashboardView() {
                                 );
                                 showToast('Report dismissed', 'info');
                               }}
-                              className="rounded-lg border border-[#DCE5DF] px-3 py-1.5 text-xs font-medium text-[#17251F] hover:bg-[#F5F7F5]"
+                              className="rounded-lg border border-[#244438] px-3 py-1.5 text-xs font-medium text-[#F0FDF4] hover:bg-[#0B1411]"
                             >
                               Dismiss
                             </button>
@@ -610,9 +610,9 @@ export function AdminDashboardView() {
 
           {/* USERS */}
           {tab === 'users' && isAdmin && (
-            <section className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
-              <div className="flex flex-col gap-3 border-b border-[#DCE5DF] p-5 sm:flex-row sm:items-center sm:justify-between">
-                <h2 className="font-display text-base font-semibold text-[#123C32]">Registered Users ({users.length})</h2>
+            <section className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
+              <div className="flex flex-col gap-3 border-b border-[#244438] p-5 sm:flex-row sm:items-center sm:justify-between">
+                <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Registered Users ({users.length})</h2>
                 <input
                   type="search"
                   value={userSearch}
@@ -623,7 +623,7 @@ export function AdminDashboardView() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-[#DCE5DF] bg-[#FAF9F5] text-xs text-[#68756E]">
+                  <thead className="border-b border-[#244438] bg-[#14271F]/88 text-xs text-[#94A3B8]">
                     <tr>
                       <th className="px-5 py-3 font-medium">Email</th>
                       <th className="px-5 py-3 font-medium">Verified</th>
@@ -631,17 +631,17 @@ export function AdminDashboardView() {
                       <th className="px-5 py-3 text-right font-medium">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DCE5DF]">
+                  <tbody className="divide-y divide-[#244438]">
                     {filteredUsers.map((u) => (
-                      <tr key={u.uid} className="hover:bg-[#F5F7F5]">
-                        <td className="px-5 py-3 font-medium text-[#17251F]">{u.email}</td>
-                        <td className="px-5 py-3 text-xs text-[#68756E]">{u.emailVerified ? 'Yes' : 'No'}</td>
-                        <td className="px-5 py-3 text-xs capitalize text-[#68756E]">{u.status}</td>
+                      <tr key={u.uid} className="hover:bg-[#0B1411]">
+                        <td className="px-5 py-3 font-medium text-[#F0FDF4]">{u.email}</td>
+                        <td className="px-5 py-3 text-xs text-[#94A3B8]">{u.emailVerified ? 'Yes' : 'No'}</td>
+                        <td className="px-5 py-3 text-xs capitalize text-[#94A3B8]">{u.status}</td>
                         <td className="px-5 py-3 text-right">
                           <select
                             value={u.status}
                             onChange={(e) => void handleUserStatus(u.uid, e.target.value as PrivateUser['status'])}
-                            className="rounded-lg border border-[#DCE5DF] bg-[#F5F7F5] px-2.5 py-1 text-xs text-[#17251F] focus:border-[#26845F] focus:outline-none"
+                            className="rounded-lg border border-[#244438] bg-[#0B1411] px-2.5 py-1 text-xs text-[#F0FDF4] focus:border-[#10B981] focus:outline-none"
                           >
                             <option value="active">Active</option>
                             <option value="suspended">Suspended</option>
@@ -658,8 +658,8 @@ export function AdminDashboardView() {
 
           {/* REWARDS CONFIG */}
           {tab === 'rewards' && isAdmin && (
-            <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
-              <h2 className="font-display text-base font-semibold text-[#123C32]">Reward Amounts & Limits</h2>
+            <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
+              <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Reward Amounts & Limits</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {([
                   ['signupReward', 'Welcome Signup Reward'],
@@ -670,7 +670,7 @@ export function AdminDashboardView() {
                   ['referralReward', 'Referral Reward'],
                   ['dailyEarnLimit', 'Daily Earn Cap'],
                 ] as const).map(([key, label]) => (
-                  <label key={key} className="block text-xs font-medium text-[#68756E]">
+                  <label key={key} className="block text-xs font-medium text-[#94A3B8]">
                     {label}
                     <input
                       type="number"
@@ -688,7 +688,7 @@ export function AdminDashboardView() {
                 type="button"
                 disabled={savingRules}
                 onClick={() => void handleSaveRules()}
-                className="mt-6 min-h-[42px] rounded-xl bg-[#123C32] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-60"
+                className="mt-6 min-h-[42px] rounded-xl bg-[#064E3B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-60"
               >
                 {savingRules ? 'Saving...' : 'Save Reward Rules'}
               </button>
@@ -698,31 +698,31 @@ export function AdminDashboardView() {
           {/* REFERRALS MANAGEMENT */}
           {tab === 'referrals' && isAdmin && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
+              <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-[#123C32]">
+                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                       Referral Program Settings
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#68756E]">
+                    <p className="mt-0.5 text-xs text-[#94A3B8]">
                       Configure dual rewards for both the inviter and the new member.
                     </p>
                   </div>
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-1.5 text-xs font-semibold text-[#123C32]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#244438] bg-[#0B1411] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={rules.referralsEnabled ?? true}
                       onChange={(e) =>
                         setRules((prev) => ({ ...prev, referralsEnabled: e.target.checked }))
                       }
-                      className="h-4 w-4 accent-[#26845F]"
+                      className="h-4 w-4 accent-[#10B981]"
                     />
                     Referrals Enabled
                   </label>
                 </div>
 
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <label className="block text-xs font-medium text-[#68756E]">
+                  <label className="block text-xs font-medium text-[#94A3B8]">
                     Inviter Reward Coins
                     <input
                       type="number"
@@ -736,7 +736,7 @@ export function AdminDashboardView() {
                       className="vr-input mt-1 w-full px-3.5 py-2.5 font-mono text-sm tabular-nums"
                     />
                   </label>
-                  <label className="block text-xs font-medium text-[#68756E]">
+                  <label className="block text-xs font-medium text-[#94A3B8]">
                     New Member Welcome Coins
                     <input
                       type="number"
@@ -752,14 +752,14 @@ export function AdminDashboardView() {
                       className="vr-input mt-1 w-full px-3.5 py-2.5 font-mono text-sm tabular-nums"
                     />
                   </label>
-                  <label className="flex items-center gap-2 self-end rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-3 text-xs font-medium text-[#123C32]">
+                  <label className="flex items-center gap-2 self-end rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-3 text-xs font-medium text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={rules.referralRequireVerified ?? true}
                       onChange={(e) =>
                         setRules((prev) => ({ ...prev, referralRequireVerified: e.target.checked }))
                       }
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Require verified email
                   </label>
@@ -769,24 +769,24 @@ export function AdminDashboardView() {
                   type="button"
                   disabled={savingRules}
                   onClick={() => void handleSaveRules()}
-                  className="mt-5 min-h-[42px] rounded-xl bg-[#123C32] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-60"
+                  className="mt-5 min-h-[42px] rounded-xl bg-[#064E3B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-60"
                 >
                   {savingRules ? 'Saving...' : 'Save Referral Settings'}
                 </button>
               </section>
 
-              <section className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
-                <div className="border-b border-[#DCE5DF] p-5">
-                  <h2 className="font-display text-base font-semibold text-[#123C32]">
+              <section className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
+                <div className="border-b border-[#244438] p-5">
+                  <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                     Referral Records ({referrals.length})
                   </h2>
                 </div>
                 {referrals.length === 0 ? (
-                  <p className="p-8 text-center text-sm text-[#68756E]">No referral records yet.</p>
+                  <p className="p-8 text-center text-sm text-[#94A3B8]">No referral records yet.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-[#DCE5DF] bg-[#FAF9F5] text-xs text-[#68756E]">
+                      <thead className="border-b border-[#244438] bg-[#14271F]/88 text-xs text-[#94A3B8]">
                         <tr>
                           <th className="px-5 py-3 font-medium">Invited User</th>
                           <th className="px-5 py-3 font-medium">Code / Source</th>
@@ -795,22 +795,22 @@ export function AdminDashboardView() {
                           <th className="px-5 py-3 text-right font-medium">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DCE5DF]">
+                      <tbody className="divide-y divide-[#244438]">
                         {referrals.map((r) => (
-                          <tr key={r.referredUid} className="hover:bg-[#F5F7F5]">
+                          <tr key={r.referredUid} className="hover:bg-[#0B1411]">
                             <td className="px-5 py-3">
-                              <p className="font-medium text-[#123C32]">@{r.referredUsername}</p>
-                              <p className="text-[11px] text-[#84928B]">{formatTimestamp(r.createdAt)}</p>
+                              <p className="font-medium text-[#F8FAFC]">@{r.referredUsername}</p>
+                              <p className="text-[11px] text-[#7C9289]">{formatTimestamp(r.createdAt)}</p>
                             </td>
-                            <td className="px-5 py-3 text-xs text-[#68756E]">
-                              <span className="font-mono font-semibold text-[#17251F]">{r.referralCode}</span>
+                            <td className="px-5 py-3 text-xs text-[#94A3B8]">
+                              <span className="font-mono font-semibold text-[#F0FDF4]">{r.referralCode}</span>
                               {r.source && <span className="block capitalize">{r.source}</span>}
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs tabular-nums text-[#9A782C]">
+                            <td className="px-5 py-3 font-mono text-xs tabular-nums text-[#F3D986]">
                               <div>Inviter: {r.inviterRewardCoins ?? r.rewardCoins} {r.inviterClaimed ? '(Claimed)' : ''}</div>
                               <div>Friend: {r.referredRewardCoins ?? 0} {r.referredClaimed ? '(Claimed)' : ''}</div>
                             </td>
-                            <td className="px-5 py-3 text-xs font-semibold capitalize text-[#123C32]">
+                            <td className="px-5 py-3 text-xs font-semibold capitalize text-[#F8FAFC]">
                               {r.status}
                             </td>
                             <td className="px-5 py-3 text-right">
@@ -819,7 +819,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Approve as Eligible"
                                   onClick={() => void handleReferralStatus(r.referredUid, 'eligible')}
-                                  className="rounded-lg bg-[#EAF2ED] px-2.5 py-1 text-[11px] font-semibold text-[#26845F] hover:bg-[#D8EAE0]"
+                                  className="rounded-lg bg-[#172B23] px-2.5 py-1 text-[11px] font-semibold text-[#34D399] hover:bg-[#1C382C]"
                                 >
                                   Approve
                                 </button>
@@ -827,7 +827,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Flag as Suspicious"
                                   onClick={() => void handleReferralStatus(r.referredUid, 'flagged')}
-                                  className="rounded-lg bg-[#F5F0E4] px-2.5 py-1 text-[11px] font-semibold text-[#9A782C] hover:bg-[#EFE7D2]"
+                                  className="rounded-lg bg-[#D4AF37]/14 px-2.5 py-1 text-[11px] font-semibold text-[#F3D986] hover:bg-[#EFE7D2]"
                                 >
                                   Flag
                                 </button>
@@ -835,7 +835,7 @@ export function AdminDashboardView() {
                                   type="button"
                                   title="Reject"
                                   onClick={() => void handleReferralStatus(r.referredUid, 'rejected')}
-                                  className="rounded-lg bg-[#C94A4A]/12 px-2.5 py-1 text-[11px] font-semibold text-[#C94A4A] hover:bg-[#C94A4A]/20"
+                                  className="rounded-lg bg-[#C94A4A]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FCA5A5] hover:bg-[#C94A4A]/20"
                                 >
                                   Reject
                                 </button>
@@ -855,13 +855,13 @@ export function AdminDashboardView() {
           {tab === 'tiers' && isAdmin && (
             <div className="space-y-6">
               {/* 7-Tier Editor */}
-              <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
+              <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-[#123C32]">
+                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                       VIP Membership Tiers (7 Levels)
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#68756E]">
+                    <p className="mt-0.5 text-xs text-[#94A3B8]">
                       Customize thresholds, upgrade bonus coins, and benefits across Bronze through Legend.
                     </p>
                   </div>
@@ -869,7 +869,7 @@ export function AdminDashboardView() {
                     type="button"
                     disabled={savingTiers}
                     onClick={() => void handleSaveTiers()}
-                    className="min-h-[40px] rounded-xl bg-[#123C32] px-5 text-xs font-semibold text-white hover:bg-[#164B3D] disabled:opacity-60"
+                    className="min-h-[40px] rounded-xl bg-[#064E3B] px-5 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                   >
                     {savingTiers ? 'Saving...' : 'Save All Tiers'}
                   </button>
@@ -879,12 +879,12 @@ export function AdminDashboardView() {
                   {tierDrafts.map((t, idx) => (
                     <div
                       key={t.id}
-                      className="rounded-2xl border border-[#DCE5DF] bg-[#FAFBF9] p-4"
+                      className="rounded-2xl border border-[#244438] bg-[#FAFBF9] p-4"
                     >
                       <div className="flex items-center gap-3">
                         <TierBadgeArtwork tier={t.id} className="h-9 w-9 shrink-0" />
                         <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#68756E]">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
                             Tier {idx + 1} · {t.id}
                           </p>
                           <input
@@ -895,13 +895,13 @@ export function AdminDashboardView() {
                                 prev.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x))
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2.5 py-1 text-xs font-semibold text-[#123C32]"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2.5 py-1 text-xs font-semibold text-[#F8FAFC]"
                           />
                         </div>
                       </div>
 
                       <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                        <label className="text-[11px] text-[#68756E]">
+                        <label className="text-[11px] text-[#94A3B8]">
                           Min Coins
                           <input
                             type="number"
@@ -914,10 +914,10 @@ export function AdminDashboardView() {
                                 )
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2 py-1 font-mono text-xs tabular-nums"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2 py-1 font-mono text-xs tabular-nums"
                           />
                         </label>
-                        <label className="text-[11px] text-[#68756E]">
+                        <label className="text-[11px] text-[#94A3B8]">
                           Min Referrals
                           <input
                             type="number"
@@ -930,10 +930,10 @@ export function AdminDashboardView() {
                                 )
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2 py-1 font-mono text-xs tabular-nums"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2 py-1 font-mono text-xs tabular-nums"
                           />
                         </label>
-                        <label className="text-[11px] text-[#68756E]">
+                        <label className="text-[11px] text-[#94A3B8]">
                           Min Posts
                           <input
                             type="number"
@@ -946,10 +946,10 @@ export function AdminDashboardView() {
                                 )
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2 py-1 font-mono text-xs tabular-nums"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2 py-1 font-mono text-xs tabular-nums"
                           />
                         </label>
-                        <label className="text-[11px] text-[#68756E]">
+                        <label className="text-[11px] text-[#94A3B8]">
                           Min Likes
                           <input
                             type="number"
@@ -962,10 +962,10 @@ export function AdminDashboardView() {
                                 )
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2 py-1 font-mono text-xs tabular-nums"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2 py-1 font-mono text-xs tabular-nums"
                           />
                         </label>
-                        <label className="text-[11px] text-[#68756E] sm:col-span-2">
+                        <label className="text-[11px] text-[#94A3B8] sm:col-span-2">
                           Upgrade Bonus Coins
                           <input
                             type="number"
@@ -981,12 +981,12 @@ export function AdminDashboardView() {
                                 )
                               )
                             }
-                            className="vr-input mt-0.5 w-full bg-white px-2 py-1 font-mono text-xs tabular-nums"
+                            className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2 py-1 font-mono text-xs tabular-nums"
                           />
                         </label>
                       </div>
 
-                      <label className="mt-2.5 block text-[11px] text-[#68756E]">
+                      <label className="mt-2.5 block text-[11px] text-[#94A3B8]">
                         Benefits (one per line)
                         <textarea
                           rows={2}
@@ -1000,7 +1000,7 @@ export function AdminDashboardView() {
                               )
                             )
                           }
-                          className="vr-input mt-0.5 w-full bg-white px-2.5 py-1.5 text-[11px]"
+                          className="vr-input mt-0.5 w-full bg-[#12221B]/90 px-2.5 py-1.5 text-[11px]"
                         />
                       </label>
                     </div>
@@ -1009,14 +1009,14 @@ export function AdminDashboardView() {
               </section>
 
               {/* Special Badges & Verification Assignment */}
-              <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
+              <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#123C32]">
-                      <Award className="h-4 w-4 text-[#B89446]" />
+                    <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#F8FAFC]">
+                      <Award className="h-4 w-4 text-[#D4AF37]" />
                       Grant Special Badges &amp; Verification
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#68756E]">
+                    <p className="mt-0.5 text-xs text-[#94A3B8]">
                       Select a member to award or revoke official recognition badges.
                     </p>
                   </div>
@@ -1048,9 +1048,9 @@ export function AdminDashboardView() {
 
                   return (
                     <div className="mt-4 grid gap-4 lg:grid-cols-[260px_1fr]">
-                      <div className="max-h-72 space-y-1 overflow-y-auto rounded-xl border border-[#DCE5DF] bg-[#FAFBF9] p-2">
+                      <div className="max-h-72 space-y-1 overflow-y-auto rounded-xl border border-[#244438] bg-[#FAFBF9] p-2">
                         {filtered.length === 0 ? (
-                          <p className="p-4 text-center text-xs text-[#68756E]">No members found.</p>
+                          <p className="p-4 text-center text-xs text-[#94A3B8]">No members found.</p>
                         ) : (
                           filtered.map((c) => (
                             <button
@@ -1059,33 +1059,33 @@ export function AdminDashboardView() {
                               onClick={() => setSelectedBadgeUid(c.uid)}
                               className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
                                 target?.uid === c.uid
-                                  ? 'bg-[#EAF1FF] font-semibold text-[#1769E8]'
-                                  : 'text-[#17251F] hover:bg-white'
+                                  ? 'bg-[#2563EB]/16 font-semibold text-[#60A5FA]'
+                                  : 'text-[#F0FDF4] hover:bg-[#12221B]/90'
                               }`}
                             >
                               <span className="truncate">
-                                {c.displayName} <span className="text-[#68756E]">@{c.username}</span>
+                                {c.displayName} <span className="text-[#94A3B8]">@{c.username}</span>
                               </span>
-                              {c.isVerified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1769E8]" />}
+                              {c.isVerified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />}
                             </button>
                           ))
                         )}
                       </div>
 
                       {target ? (
-                        <div className="rounded-xl border border-[#DCE5DF] bg-[#FAFBF9] p-4">
-                          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5DF] pb-3">
+                        <div className="rounded-xl border border-[#244438] bg-[#FAFBF9] p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#244438] pb-3">
                             <div>
-                              <p className="text-sm font-bold text-[#123C32]">{target.displayName}</p>
-                              <p className="text-xs text-[#68756E]">@{target.username}</p>
+                              <p className="text-sm font-bold text-[#F8FAFC]">{target.displayName}</p>
+                              <p className="text-xs text-[#94A3B8]">@{target.username}</p>
                             </div>
                             <button
                               type="button"
                               onClick={() => void handleToggleVerified(target)}
                               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                                 target.isVerified
-                                  ? 'border-[#1769E8] bg-[#EAF1FF] text-[#1769E8]'
-                                  : 'border-[#DCE5DF] bg-white text-[#123C32] hover:bg-[#EAF1FF]'
+                                  ? 'border-[#2563EB] bg-[#2563EB]/16 text-[#60A5FA]'
+                                  : 'border-[#244438] bg-[#12221B]/90 text-[#F8FAFC] hover:bg-[#2563EB]/16'
                               }`}
                             >
                               <BadgeCheck className="h-3.5 w-3.5" />
@@ -1103,14 +1103,14 @@ export function AdminDashboardView() {
                                   onClick={() => void handleToggleSpecialBadge(target.uid, b.id, b.name, has)}
                                   className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                                     has
-                                      ? 'border-[#26845F] bg-[#EAF2ED] text-[#123C32]'
-                                      : 'border-[#DCE5DF] bg-white text-[#4F6159] hover:border-[#26845F]/45'
+                                      ? 'border-[#10B981] bg-[#172B23] text-[#F8FAFC]'
+                                      : 'border-[#244438] bg-[#12221B]/90 text-[#CBD5E1] hover:border-[#10B981]/45'
                                   }`}
                                 >
                                   <span className="truncate font-semibold">{b.name}</span>
                                   <span
                                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                      has ? 'bg-[#26845F] text-white' : 'bg-[#EEF2EF] text-[#68756E]'
+                                      has ? 'bg-[#10B981] text-white' : 'bg-[#162821] text-[#94A3B8]'
                                     }`}
                                   >
                                     {has ? 'Granted' : 'Grant'}
@@ -1121,7 +1121,7 @@ export function AdminDashboardView() {
                           </div>
                         </div>
                       ) : (
-                        <p className="p-6 text-center text-xs text-[#68756E]">Select a user to manage badges.</p>
+                        <p className="p-6 text-center text-xs text-[#94A3B8]">Select a user to manage badges.</p>
                       )}
                     </div>
                   );
@@ -1129,13 +1129,13 @@ export function AdminDashboardView() {
               </section>
 
               {/* Leaderboard Settings */}
-              <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
+              <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-[#123C32]">
+                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                       Leaderboard Settings
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#68756E]">
+                    <p className="mt-0.5 text-xs text-[#94A3B8]">
                       Control visibility of public rankings and how many creators appear.
                     </p>
                   </div>
@@ -1143,68 +1143,68 @@ export function AdminDashboardView() {
                     type="button"
                     disabled={savingLb}
                     onClick={() => void handleSaveLbConfig()}
-                    className="min-h-[40px] rounded-xl bg-[#123C32] px-5 text-xs font-semibold text-white hover:bg-[#164B3D] disabled:opacity-60"
+                    className="min-h-[40px] rounded-xl bg-[#064E3B] px-5 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                   >
                     {savingLb ? 'Saving...' : 'Save Leaderboard Config'}
                   </button>
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs font-semibold text-[#123C32]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs font-semibold text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={lbConfig.enabled}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, enabled: e.target.checked }))}
-                      className="h-4 w-4 accent-[#26845F]"
+                      className="h-4 w-4 accent-[#10B981]"
                     />
                     Leaderboards Enabled
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs text-[#17251F]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={lbConfig.showCreators}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, showCreators: e.target.checked }))}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Show Top Creators
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs text-[#17251F]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={lbConfig.showReferrals}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, showReferrals: e.target.checked }))}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Show Most Referrals
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs text-[#17251F]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={lbConfig.showEngagement}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, showEngagement: e.target.checked }))}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Show Top Engagement
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs text-[#17251F]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={lbConfig.showActive}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, showActive: e.target.checked }))}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Show Most Active
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-xs text-[#17251F]">
+                  <label className="flex items-center gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={lbConfig.showContributors}
                       onChange={(e) => setLbConfig((prev) => ({ ...prev, showContributors: e.target.checked }))}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Show Top Contributors
                   </label>
-                  <label className="text-xs font-medium text-[#68756E]">
+                  <label className="text-xs font-medium text-[#94A3B8]">
                     Max Ranked Entries (5–100)
                     <input
                       type="number"
@@ -1228,9 +1228,9 @@ export function AdminDashboardView() {
           {/* TASKS */}
           {tab === 'tasks' && isAdmin && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-[#DCE5DF] bg-white p-6 shadow-[var(--vr-shadow)]">
-                <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#123C32]">
-                  <Plus className="h-4 w-4 text-[#26845F]" />
+              <section className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 shadow-[var(--vr-shadow)]">
+                <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#F8FAFC]">
+                  <Plus className="h-4 w-4 text-[#34D399]" />
                   Create Challenge
                 </h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -1239,12 +1239,12 @@ export function AdminDashboardView() {
                     placeholder="Task title"
                     value={newTaskTitle}
                     onChange={(e) => setNewTaskTitle(e.target.value)}
-                    className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none"
+                    className="rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-sm text-[#F0FDF4] placeholder:text-[#7C9289] focus:border-[#10B981] focus:outline-none"
                   />
                   <select
                     value={newTaskCategory}
                     onChange={(e) => setNewTaskCategory(e.target.value as TaskItem['category'])}
-                    className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-sm text-[#17251F] focus:border-[#26845F] focus:outline-none"
+                    className="rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-sm text-[#F0FDF4] focus:border-[#10B981] focus:outline-none"
                   >
                     <option value="daily">Daily</option>
                     <option value="profile">Profile</option>
@@ -1259,59 +1259,59 @@ export function AdminDashboardView() {
                     placeholder="Short description"
                     value={newTaskDesc}
                     onChange={(e) => setNewTaskDesc(e.target.value)}
-                    className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2.5 text-sm text-[#17251F] placeholder:text-[#84928B] focus:border-[#26845F] focus:outline-none sm:col-span-2"
+                    className="rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-sm text-[#F0FDF4] placeholder:text-[#7C9289] focus:border-[#10B981] focus:outline-none sm:col-span-2"
                   />
-                  <label className="text-xs text-[#68756E]">
+                  <label className="text-xs text-[#94A3B8]">
                     Target Count
                     <input
                       type="number"
                       min={1}
                       value={newTaskTarget}
                       onChange={(e) => setNewTaskTarget(Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2 font-mono text-sm text-[#17251F] focus:border-[#26845F] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2 font-mono text-sm text-[#F0FDF4] focus:border-[#10B981] focus:outline-none"
                     />
                   </label>
-                  <label className="text-xs text-[#68756E]">
+                  <label className="text-xs text-[#94A3B8]">
                     Reward Coins
                     <input
                       type="number"
                       min={1}
                       value={newTaskReward}
                       onChange={(e) => setNewTaskReward(Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 py-2 font-mono text-sm text-[#17251F] focus:border-[#26845F] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2 font-mono text-sm text-[#F0FDF4] focus:border-[#10B981] focus:outline-none"
                     />
                   </label>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <label className="inline-flex items-center gap-2 text-xs text-[#17251F]">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#F0FDF4]">
                     <input
                       type="checkbox"
                       checked={newTaskDaily}
                       onChange={(e) => setNewTaskDaily(e.target.checked)}
-                      className="h-4 w-4 accent-[#1769E8]"
+                      className="h-4 w-4 accent-[#2563EB]"
                     />
                     Repeatable daily
                   </label>
                   <button
                     type="button"
                     onClick={() => void handleCreateTask()}
-                    className="rounded-xl bg-[#123C32] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D]"
+                    className="rounded-xl bg-[#064E3B] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B]"
                   >
                     Create Task
                   </button>
                 </div>
               </section>
 
-              <section className="divide-y divide-[#DCE5DF] overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
+              <section className="divide-y divide-[#244438] overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
                 {tasks.length === 0 ? (
-                  <p className="p-8 text-center text-sm text-[#68756E]">No tasks created yet.</p>
+                  <p className="p-8 text-center text-sm text-[#94A3B8]">No tasks created yet.</p>
                 ) : (
                   tasks.map((t) => (
                     <div key={t.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                       <div>
-                        <p className="text-sm font-semibold text-[#123C32]">{t.title}</p>
-                        <p className="text-xs text-[#68756E]">
-                          {t.category} · <span className="text-[#9A782C]">+{t.rewardCoins} coins</span> · Target {t.targetCount}
+                        <p className="text-sm font-semibold text-[#F8FAFC]">{t.title}</p>
+                        <p className="text-xs text-[#94A3B8]">
+                          {t.category} · <span className="text-[#F3D986]">+{t.rewardCoins} coins</span> · Target {t.targetCount}
                         </p>
                       </div>
                       <button
@@ -1324,8 +1324,8 @@ export function AdminDashboardView() {
                         }}
                         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
  t.isActive
- ? 'bg-[#EAF2ED] text-[#26845F]'
- : 'bg-[#EEF2EF] text-[#68756E]'
+ ? 'bg-[#172B23] text-[#34D399]'
+ : 'bg-[#162821] text-[#94A3B8]'
  }`}
                       >
                         {t.isActive ? 'Active' : 'Inactive'}
@@ -1342,18 +1342,18 @@ export function AdminDashboardView() {
 
           {/* AUDIT LOGS */}
           {tab === 'logs' && isAdmin && (
-            <section className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white shadow-[var(--vr-shadow)]">
-              <div className="border-b border-[#DCE5DF] p-5">
-                <h2 className="font-display text-base font-semibold text-[#123C32]">Admin Activity Logs</h2>
+            <section className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 shadow-[var(--vr-shadow)]">
+              <div className="border-b border-[#244438] p-5">
+                <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Admin Activity Logs</h2>
               </div>
               {logs.length === 0 ? (
-                <p className="p-8 text-center text-sm text-[#68756E]">No admin actions recorded yet.</p>
+                <p className="p-8 text-center text-sm text-[#94A3B8]">No admin actions recorded yet.</p>
               ) : (
-                <div className="divide-y divide-[#DCE5DF]">
+                <div className="divide-y divide-[#244438]">
                   {logs.map((l) => (
                     <div key={l.id} className="px-5 py-3.5">
-                      <p className="text-sm font-medium capitalize text-[#17251F]">{l.action.replace(/_/g, ' ')}</p>
-                      <p className="text-xs text-[#68756E]">
+                      <p className="text-sm font-medium capitalize text-[#F0FDF4]">{l.action.replace(/_/g, ' ')}</p>
+                      <p className="text-xs text-[#94A3B8]">
                         {l.details} · {l.actorEmail} · {formatTimestamp(l.createdAt)}
                       </p>
                     </div>

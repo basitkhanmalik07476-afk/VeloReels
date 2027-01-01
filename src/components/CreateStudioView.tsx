@@ -625,7 +625,7 @@ export function CreateStudioView({
   if (!profile) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white">
+        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90">
           <div className="grid items-stretch md:grid-cols-2">
             <img
               src={ASSET_IMAGES.creatorStudio}
@@ -634,16 +634,16 @@ export function CreateStudioView({
               className="h-64 w-full object-cover md:h-full"
             />
             <div className="flex flex-col justify-center p-8">
-              <h1 className="font-display text-3xl font-bold tracking-tight text-[#123C32]">
+              <h1 className="font-display text-3xl font-bold tracking-tight text-[#F8FAFC]">
                 Creator Studio
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#68756E]">
+              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
                 Record 15–45 second vertical reels with your camera, apply filters, adjust playback speed, add headings, and publish photos or reels straight to moderation.
               </p>
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="mt-6 inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-[#123C32] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#164B3D]"
+                className="mt-6 inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-[#064E3B] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#064E3B]"
               >
                 Sign in to create
               </button>
@@ -663,17 +663,17 @@ export function CreateStudioView({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 lg:px-8 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-[#DCE5DF] pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#244438] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#123C32] sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
             Creator Studio
           </h1>
-          <p className="mt-1 text-sm text-[#68756E]">
+          <p className="mt-1 text-sm text-[#94A3B8]">
             Reels require 15–45 seconds · Max 100 MB video · Max 10 MB photo
           </p>
         </div>
 
-        <div className="flex items-center gap-1 rounded-xl border border-[#DCE5DF] bg-[#EAF2ED] p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-[#244438] bg-[#172B23] p-1">
           <button
             type="button"
             onClick={() => {
@@ -682,8 +682,8 @@ export function CreateStudioView({
             }}
             className={`flex min-h-[38px] items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
  mode === 'record'
- ? 'bg-[#1769E8] text-white shadow-xs'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB] text-white shadow-xs'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
           >
             <Camera className="h-3.5 w-3.5" />
@@ -698,8 +698,8 @@ export function CreateStudioView({
             }}
             className={`flex min-h-[38px] items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
  mode === 'upload'
- ? 'bg-[#1769E8] text-white shadow-xs'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB] text-white shadow-xs'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
           >
             <Upload className="h-3.5 w-3.5" />
@@ -717,7 +717,7 @@ export function CreateStudioView({
               <div
                 role="tablist"
                 aria-label="Filter comparison view"
-                className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE5DF] bg-[#EAF2ED] p-1"
+                className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#244438] bg-[#172B23] p-1"
               >
                 <button
                   type="button"
@@ -726,8 +726,8 @@ export function CreateStudioView({
                   onClick={() => setCompareMode('single')}
                   className={`flex min-h-[32px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
  compareMode === 'single'
- ? 'bg-[#1769E8] text-white shadow-xs'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB] text-white shadow-xs'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
                 >
                   <Eye className="h-3.5 w-3.5" />
@@ -743,8 +743,8 @@ export function CreateStudioView({
                   }}
                   className={`flex min-h-[32px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
  compareMode === 'split'
- ? 'bg-[#1769E8] text-white shadow-xs'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB] text-white shadow-xs'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
                 >
                   <SplitSquareHorizontal className="h-3.5 w-3.5" />
@@ -760,8 +760,8 @@ export function CreateStudioView({
                   }}
                   className={`flex min-h-[32px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
  compareMode === 'sideBySide'
- ? 'bg-[#1769E8] text-white shadow-xs'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'bg-[#2563EB] text-white shadow-xs'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
                 >
                   <Columns2 className="h-3.5 w-3.5" />
@@ -782,8 +782,8 @@ export function CreateStudioView({
                   onKeyUp={() => setPeekOriginal(false)}
                   className={`inline-flex min-h-[32px] select-none items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
  peekOriginal
- ? 'border-[#D6B76A] bg-[#F5F0E4] text-[#9A782C]'
- : 'border-[#DCE5DF] bg-white text-[#68756E] hover:bg-[#EAF2ED]'
+ ? 'border-[#D4AF37] bg-[#D4AF37]/14 text-[#F3D986]'
+ : 'border-[#244438] bg-[#12221B]/90 text-[#94A3B8] hover:bg-[#172B23]'
  }`}
                 >
                   <Eye className="h-3.5 w-3.5" />
@@ -795,7 +795,7 @@ export function CreateStudioView({
 
           {/* Camera / Upload empty stage */}
           {!previewUrl && (
-            <div className={`relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#DCE5DF] bg-[#0B1A16] ${aspectClass}`}>
+            <div className={`relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#244438] bg-[#0B1A16] ${aspectClass}`}>
               {mode === 'record' && (
                 <>
                   <video
@@ -806,8 +806,8 @@ export function CreateStudioView({
                     style={{ filter: FILTER_PRESETS[activeFilter].cssFilter }}
                   />
                   {!cameraActive && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#123C32] to-[#0B1A16] p-6 text-center text-[#F1F6F3]">
-                      <Camera className="h-10 w-10 text-[#D6B76A]" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#064E3B] to-[#0B1A16] p-6 text-center text-[#F1F6F3]">
+                      <Camera className="h-10 w-10 text-[#D4AF37]" />
                       <p className="mt-3 text-sm font-semibold">Ready to record a reel</p>
                       <p className="mt-1 text-xs text-[#9CB4A9]">
                         Allow camera and microphone access to start filming.
@@ -820,7 +820,7 @@ export function CreateStudioView({
                       <button
                         type="button"
                         onClick={() => void startCamera(facingMode)}
-                        className="mt-5 min-h-[42px] rounded-xl bg-[#D6B76A] px-5 text-xs font-bold text-[#0B1A16] transition-opacity hover:opacity-90"
+                        className="mt-5 min-h-[42px] rounded-xl bg-[#D4AF37] px-5 text-xs font-bold text-[#0B1A16] transition-opacity hover:opacity-90"
                       >
                         Enable Camera
                       </button>
@@ -853,7 +853,7 @@ export function CreateStudioView({
                             type="button"
                             onClick={startRecording}
                             aria-label="Start recording"
-                            className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[#123C32] transition-transform active:scale-95"
+                            className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[#064E3B] transition-transform active:scale-95"
                           />
                         ) : (
                           <button
@@ -872,10 +872,10 @@ export function CreateStudioView({
               )}
 
               {mode === 'upload' && (
-                <label className="flex h-full w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed border-[#1769E8]/35 bg-gradient-to-br from-[#EAF2ED] to-[#EAF1FF] p-8 text-center text-[#123C32] transition-colors hover:border-[#1769E8]/65">
-                  <Upload className="h-10 w-10 text-[#1769E8]" />
+                <label className="flex h-full w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed border-[#2563EB]/35 bg-gradient-to-br from-[#172B23] to-[#2563EB]/16 p-8 text-center text-[#F8FAFC] transition-colors hover:border-[#2563EB]/65">
+                  <Upload className="h-10 w-10 text-[#60A5FA]" />
                   <p className="mt-3 text-sm font-bold">Select a video or photo</p>
-                  <p className="mt-1.5 text-xs text-[#68756E]">
+                  <p className="mt-1.5 text-xs text-[#94A3B8]">
                     Reels: MP4, WebM, MOV (15–45s, max 100 MB)
                     <br />
                     Photos: JPEG, PNG, WebP (max 10 MB)
@@ -899,7 +899,7 @@ export function CreateStudioView({
                 className={
                   compareMode === 'sideBySide'
                     ? 'grid grid-cols-2 gap-3'
-                    : `relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#DCE5DF] bg-[#0B1A16] ${aspectClass}`
+                    : `relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#244438] bg-[#0B1A16] ${aspectClass}`
                 }
               >
                 {/* Original Layer (rendered underneath in Split, or as left pane in Side-by-Side) */}
@@ -907,7 +907,7 @@ export function CreateStudioView({
                   <div
                     className={
                       compareMode === 'sideBySide'
-                        ? `relative overflow-hidden rounded-2xl border border-[#DCE5DF] bg-[#0B1A16] ${aspectClass}`
+                        ? `relative overflow-hidden rounded-2xl border border-[#244438] bg-[#0B1A16] ${aspectClass}`
                         : 'absolute inset-0'
                     }
                   >
@@ -948,7 +948,7 @@ export function CreateStudioView({
                 <div
                   className={
                     compareMode === 'sideBySide'
-                      ? `relative overflow-hidden rounded-2xl border border-[#1769E8]/70 bg-[#0B1A16] ${aspectClass}`
+                      ? `relative overflow-hidden rounded-2xl border border-[#2563EB]/70 bg-[#0B1A16] ${aspectClass}`
                       : 'relative h-full w-full'
                   }
                   style={
@@ -1014,7 +1014,7 @@ export function CreateStudioView({
 
                   {/* Active filter label */}
                   {compareMode !== 'single' ? (
-                    <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-md bg-[#123C32]/90 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                    <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-md bg-[#064E3B]/90 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                       {FILTER_PRESETS[activeFilter].label}
                     </span>
                   ) : (
@@ -1030,7 +1030,7 @@ export function CreateStudioView({
                 {compareMode === 'split' && (
                   <>
                     <div
-                      className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.65)]"
+                      className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-[#12221B]/90 shadow-[0_0_10px_rgba(0,0,0,0.65)]"
                       style={{ left: `${splitPosition}%` }}
                     >
                       <button
@@ -1053,7 +1053,7 @@ export function CreateStudioView({
                             setSplitPosition((p) => Math.min(96, p + 4));
                           }
                         }}
-                        className="pointer-events-auto absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border-2 border-white bg-[#123C32]/90 text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
+                        className="pointer-events-auto absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full border-2 border-white bg-[#064E3B]/90 text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95"
                       >
                         <MoveHorizontal className="h-4 w-4" />
                       </button>
@@ -1064,12 +1064,12 @@ export function CreateStudioView({
 
               {/* Synchronized compact playback bar for Split & Side-by-Side video modes */}
               {mediaType === 'reel' && compareMode !== 'single' && (
-                <div className="mx-auto mt-3 flex max-w-[520px] items-center gap-3 rounded-xl border border-[#DCE5DF] bg-white px-3.5 py-2.5 shadow-[var(--vr-shadow)]">
+                <div className="mx-auto mt-3 flex max-w-[520px] items-center gap-3 rounded-xl border border-[#244438] bg-[#12221B]/90 px-3.5 py-2.5 shadow-[var(--vr-shadow)]">
                   <button
                     type="button"
                     onClick={handleTogglePlayback}
                     aria-label={isPlaying ? 'Pause synchronized videos' : 'Play synchronized videos'}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#123C32] text-white transition-colors hover:bg-[#164B3D]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#064E3B] text-white transition-colors hover:bg-[#064E3B]"
                   >
                     {isPlaying ? (
                       <Pause className="h-3.5 w-3.5 fill-white" />
@@ -1077,7 +1077,7 @@ export function CreateStudioView({
                       <Play className="h-3.5 w-3.5 translate-x-[1px] fill-white" />
                     )}
                   </button>
-                  <span className="w-10 shrink-0 font-mono text-[11px] tabular-nums text-[#68756E]">
+                  <span className="w-10 shrink-0 font-mono text-[11px] tabular-nums text-[#94A3B8]">
                     {formatDuration(currentTime)}
                   </span>
                   <input
@@ -1088,9 +1088,9 @@ export function CreateStudioView({
                     value={Math.min(currentTime, Math.max(rawDurationSec, 1))}
                     onChange={(e) => handleSeek(Number(e.target.value))}
                     aria-label="Seek synchronized video timeline"
-                    className="w-full accent-[#1769E8]"
+                    className="w-full accent-[#2563EB]"
                   />
-                  <span className="w-10 shrink-0 text-right font-mono text-[11px] tabular-nums text-[#68756E]">
+                  <span className="w-10 shrink-0 text-right font-mono text-[11px] tabular-nums text-[#94A3B8]">
                     {formatDuration(rawDurationSec)}
                   </span>
                 </div>
@@ -1098,12 +1098,12 @@ export function CreateStudioView({
 
               {/* Split wipe hint */}
               {compareMode === 'split' && (
-                <p className="mt-2 text-center text-[11px] text-[#68756E]">
+                <p className="mt-2 text-center text-[11px] text-[#94A3B8]">
                   Drag the divider handle left or right to compare Original vs {FILTER_PRESETS[activeFilter].label}
                 </p>
               )}
 
-              <div className={`mx-auto mt-3 flex items-center justify-between text-xs text-[#68756E] ${compareMode === 'sideBySide' ? 'max-w-[520px]' : 'max-w-[360px]'}`}>
+              <div className={`mx-auto mt-3 flex items-center justify-between text-xs text-[#94A3B8] ${compareMode === 'sideBySide' ? 'max-w-[520px]' : 'max-w-[360px]'}`}>
                 <span className="flex items-center gap-1.5">
                   {mediaType === 'reel' ? <Film className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
                   {mediaType === 'reel'
@@ -1113,7 +1113,7 @@ export function CreateStudioView({
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1769E8] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#60A5FA] hover:underline"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Retake
@@ -1126,22 +1126,22 @@ export function CreateStudioView({
         {/* Right: Editor & Publish Controls */}
         <div className="space-y-6 lg:col-span-6">
           {/* Post Format & Aspect */}
-          <section className="vr-shadow rounded-2xl border border-[#DCE5DF] bg-white p-5">
+          <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[#123C32]">Edit & Formatting</h2>
+              <h2 className="font-display text-base font-bold text-[#F8FAFC]">Edit & Formatting</h2>
               <div className="flex items-center gap-2 text-xs">
                 <button
                   type="button"
                   onClick={loadDraftMeta}
-                  className="text-[#68756E] hover:text-[#123C32]"
+                  className="text-[#94A3B8] hover:text-[#F8FAFC]"
                 >
                   Load draft
                 </button>
-                <span aria-hidden="true" className="text-[#DCE5DF]">·</span>
+                <span aria-hidden="true" className="text-[#2F5A4A]">·</span>
                 <button
                   type="button"
                   onClick={saveDraftMeta}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1769E8] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#60A5FA] hover:underline"
                 >
                   <Save className="h-3 w-3" />
                   Save draft
@@ -1151,7 +1151,7 @@ export function CreateStudioView({
 
             {/* Crop Aspect Ratio */}
             <div className="mt-4">
-              <span className="text-xs font-medium text-[#68756E]">Crop Aspect Ratio</span>
+              <span className="text-xs font-medium text-[#94A3B8]">Crop Aspect Ratio</span>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {(['9:16', '4:5', '1:1'] as const).map((ratio) => (
                   <button
@@ -1160,8 +1160,8 @@ export function CreateStudioView({
                     onClick={() => setAspectRatio(ratio)}
                     className={`min-h-[38px] rounded-xl border text-xs font-semibold transition-colors ${
  aspectRatio === ratio
- ? 'border-[#1769E8] bg-[#EAF1FF] text-[#1769E8]'
- : 'border-[#DCE5DF] text-[#68756E] hover:bg-[#EAF2ED]'
+ ? 'border-[#2563EB] bg-[#2563EB]/16 text-[#60A5FA]'
+ : 'border-[#244438] text-[#94A3B8] hover:bg-[#172B23]'
  }`}
                   >
                     {ratio}
@@ -1173,12 +1173,12 @@ export function CreateStudioView({
             {/* Interactive Visual Filter Preview Tiles */}
             <div className="mt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-xs font-medium text-[#68756E]">
+                <span className="flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Visual Filter
                 </span>
                 <div className="flex items-center gap-2 text-[11px]">
-                  <span className="text-[#68756E]">
+                  <span className="text-[#94A3B8]">
                     {hoveredFilter
                       ? `Previewing ${FILTER_PRESETS[hoveredFilter].label}`
                       : FILTER_PRESETS[filterPreset].description}
@@ -1187,7 +1187,7 @@ export function CreateStudioView({
                     <button
                       type="button"
                       onClick={() => setFilterPreset('natural')}
-                      className="font-semibold text-[#1769E8] hover:underline"
+                      className="font-semibold text-[#60A5FA] hover:underline"
                     >
                       Reset
                     </button>
@@ -1218,8 +1218,8 @@ export function CreateStudioView({
                       aria-label={`${preset.label} filter: ${preset.description}`}
                       className={`group relative overflow-hidden rounded-xl border text-left transition-all ${
  isSelected
- ? 'border-[#1769E8] ring-2 ring-[#1769E8]/25'
- : 'border-[#DCE5DF] hover:border-[#26845F]/60'
+ ? 'border-[#2563EB] ring-2 ring-[#2563EB]/25'
+ : 'border-[#244438] hover:border-[#10B981]/60'
  }`}
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B1A16]">
@@ -1237,7 +1237,7 @@ export function CreateStudioView({
                           </span>
                         </div>
                         {isSelected && (
-                          <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#1769E8] text-white shadow-sm">
+                          <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-sm">
                             <Check className="h-3 w-3 stroke-[3]" />
                           </span>
                         )}
@@ -1247,7 +1247,7 @@ export function CreateStudioView({
                 })}
               </div>
               {previewUrl && (
-                <p className="mt-2 text-[11px] text-[#84928B]">
+                <p className="mt-2 text-[11px] text-[#7C9289]">
                   Hover any tile to live-preview · Click to apply · Switch to Split or Side-by-Side above to compare against original
                 </p>
               )}
@@ -1255,9 +1255,9 @@ export function CreateStudioView({
 
             {/* Video-only controls: speed, trim, volume */}
             {mediaType === 'reel' && (
-              <div className="mt-5 space-y-4 border-t border-[#DCE5DF] pt-5">
+              <div className="mt-5 space-y-4 border-t border-[#244438] pt-5">
                 <div>
-                  <span className="text-xs font-medium text-[#68756E]">Playback Speed</span>
+                  <span className="text-xs font-medium text-[#94A3B8]">Playback Speed</span>
                   <div className="mt-2 grid grid-cols-4 gap-2">
                     {[0.5, 1, 1.5, 2].map((speed) => (
                       <button
@@ -1266,8 +1266,8 @@ export function CreateStudioView({
                         onClick={() => setPlaybackSpeed(speed)}
                         className={`min-h-[38px] rounded-xl border font-mono text-xs font-semibold tabular-nums transition-colors ${
  playbackSpeed === speed
- ? 'border-[#1769E8] bg-[#EAF1FF] text-[#1769E8]'
- : 'border-[#DCE5DF] text-[#68756E] hover:bg-[#EAF2ED]'
+ ? 'border-[#2563EB] bg-[#2563EB]/16 text-[#60A5FA]'
+ : 'border-[#244438] text-[#94A3B8] hover:bg-[#172B23]'
  }`}
                       >
                         {speed}x
@@ -1278,7 +1278,7 @@ export function CreateStudioView({
 
                 {rawDurationSec > 0 && (
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#68756E]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
                       <span className="flex items-center gap-1.5 font-medium">
                         <Scissors className="h-3.5 w-3.5" />
                         Trim Clip
@@ -1288,7 +1288,7 @@ export function CreateStudioView({
                       </span>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-3">
-                      <label className="text-[11px] text-[#68756E]">
+                      <label className="text-[11px] text-[#94A3B8]">
                         Start ({trimStart}s)
                         <input
                           type="range"
@@ -1296,10 +1296,10 @@ export function CreateStudioView({
                           max={Math.max(0, trimEnd - 1)}
                           value={trimStart}
                           onChange={(e) => setTrimStart(Number(e.target.value))}
-                          className="mt-1 w-full accent-[#1769E8]"
+                          className="mt-1 w-full accent-[#2563EB]"
                         />
                       </label>
-                      <label className="text-[11px] text-[#68756E]">
+                      <label className="text-[11px] text-[#94A3B8]">
                         End ({trimEnd}s)
                         <input
                           type="range"
@@ -1307,7 +1307,7 @@ export function CreateStudioView({
                           max={Math.max(rawDurationSec, 1)}
                           value={trimEnd}
                           onChange={(e) => setTrimEnd(Number(e.target.value))}
-                          className="mt-1 w-full accent-[#1769E8]"
+                          className="mt-1 w-full accent-[#2563EB]"
                         />
                       </label>
                     </div>
@@ -1315,7 +1315,7 @@ export function CreateStudioView({
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#68756E]">
+                  <div className="flex items-center justify-between text-xs text-[#94A3B8]">
                     <span className="flex items-center gap-1.5 font-medium">
                       <Volume2 className="h-3.5 w-3.5" />
                       Audio Volume
@@ -1329,7 +1329,7 @@ export function CreateStudioView({
                     step={0.05}
                     value={volume}
                     onChange={(e) => setVolume(Number(e.target.value))}
-                    className="mt-2 w-full accent-[#1769E8]"
+                    className="mt-2 w-full accent-[#2563EB]"
                   />
                 </div>
               </div>
@@ -1339,7 +1339,7 @@ export function CreateStudioView({
             <div className="mt-5">
               <label
                 htmlFor="overlay-text"
-                className="flex items-center gap-1.5 text-xs font-medium text-[#68756E]"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]"
               >
                 <Type className="h-3.5 w-3.5" />
                 Post Heading / Title (optional)
@@ -1357,8 +1357,8 @@ export function CreateStudioView({
           </section>
 
           {/* Caption & Publish */}
-          <section className="vr-shadow rounded-2xl border border-[#DCE5DF] bg-white p-5">
-            <label htmlFor="post-caption" className="block text-sm font-bold text-[#123C32]">
+          <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5">
+            <label htmlFor="post-caption" className="block text-sm font-bold text-[#F8FAFC]">
               Caption & Hashtags
             </label>
             <textarea
@@ -1370,13 +1370,13 @@ export function CreateStudioView({
               placeholder="Write a story, credit original audio, and add #hashtags..."
               className="vr-input mt-2 w-full px-3.5 py-2.5 text-sm"
             />
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#68756E]">
-              <span className="break-words text-[#1769E8]">{extractHashtags(caption).join(' ') || 'Use #tags for discovery'}</span>
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#94A3B8]">
+              <span className="break-words text-[#60A5FA]">{extractHashtags(caption).join(' ') || 'Use #tags for discovery'}</span>
               <span className="shrink-0 font-mono tabular-nums">{caption.length}/500</span>
             </div>
 
             {mediaType === 'reel' && previewUrl && !isDurationValid && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#D6B76A]/55 bg-[#F5F0E4] px-3.5 py-2.5 text-xs text-[#8E6D28]">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#D4AF37]/55 bg-[#D4AF37]/14 px-3.5 py-2.5 text-xs text-[#F3D986]">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   Reels must be between {MIN_REEL_SEC} and {MAX_REEL_SEC} seconds long (currently {effectiveDuration}s). Record longer or trim to fit.
@@ -1386,13 +1386,13 @@ export function CreateStudioView({
 
             {uploading && (
               <div className="mt-4 space-y-1.5">
-                <div className="flex justify-between text-xs text-[#68756E]">
+                <div className="flex justify-between text-xs text-[#94A3B8]">
                   <span>Uploading media...</span>
                   <span className="font-mono tabular-nums">{uploadProgress}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EAF2ED]">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#172B23]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#123C32] to-[#1769E8] transition-all duration-200"
+                    className="h-full rounded-full bg-gradient-to-r from-[#064E3B] to-[#2563EB] transition-all duration-200"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -1400,7 +1400,7 @@ export function CreateStudioView({
             )}
 
             {uploadError && (
-              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#C94A4A]/10 px-3.5 py-2.5 text-xs text-[#C94A4A]">
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#C94A4A]/10 px-3.5 py-2.5 text-xs text-[#FCA5A5]">
                 <span>{uploadError}</span>
                 <button
                   type="button"
@@ -1413,8 +1413,8 @@ export function CreateStudioView({
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-3 py-2">
-              <span className="text-xs font-semibold text-[#17251F]">Visibility</span>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#244438] bg-[#0B1411] px-3 py-2">
+              <span className="text-xs font-semibold text-[#F0FDF4]">Visibility</span>
               <div className="inline-flex flex-wrap gap-1">
                 {(
                   [
@@ -1432,8 +1432,8 @@ export function CreateStudioView({
                       onClick={() => setVisibility(opt.value)}
                       className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                         active
-                          ? 'bg-white text-[#123C32] shadow-xs'
-                          : 'text-[#68756E] hover:text-[#123C32]'
+                          ? 'bg-[#12221B]/90 text-[#F8FAFC] shadow-xs'
+                          : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                       }`}
                     >
                       <Icon className="h-3 w-3" />
@@ -1445,8 +1445,8 @@ export function CreateStudioView({
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <span className="flex items-center gap-1.5 text-xs text-[#68756E]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#26845F]" />
+              <span className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
                 {visibility === 'public'
                   ? 'Publishes immediately to global feed'
                   : visibility === 'followers'
@@ -1479,7 +1479,7 @@ export function CreateStudioView({
                       setSavingDraft(false);
                     }
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-white px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#EAF2ED]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#12221B]/90 px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#172B23]"
                 >
                   <Save className="h-3.5 w-3.5" />
                   {savingDraft ? 'Saving...' : 'Save Draft'}
@@ -1487,7 +1487,7 @@ export function CreateStudioView({
                 <button
                   type="button"
                   onClick={() => setDraftsOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#EAF2ED]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#0B1411] px-4 text-xs font-semibold text-[#064E3B] hover:bg-[#172B23]"
                 >
                   Drafts & Schedule
                 </button>
@@ -1495,7 +1495,7 @@ export function CreateStudioView({
                   type="button"
                   onClick={() => void handlePublish()}
                   disabled={uploading || !selectedFile || !isDurationValid}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-50 sm:flex-none"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-50 sm:flex-none"
                 >
                   <Send className="h-4 w-4" />
                   {uploading ? 'Publishing...' : mediaType === 'reel' ? 'Publish Reel' : 'Publish Photo'}

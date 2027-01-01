@@ -37,27 +37,27 @@ const STATUS_BADGE: Record<
 > = {
   eligible: {
     label: 'Eligible',
-    className: 'border-[#26845F]/30 bg-[#EAF2ED] text-[#123C32]',
+    className: 'border-[#10B981]/30 bg-[#172B23] text-[#F8FAFC]',
     icon: CheckCircle2,
   },
   rewarded: {
     label: 'Rewarded',
-    className: 'border-[#D6B76A]/55 bg-[#FAF3DC] text-[#8E6D28]',
+    className: 'border-[#D4AF37]/55 bg-[#FAF3DC] text-[#F3D986]',
     icon: Sparkles,
   },
   pending: {
     label: 'Pending Verification',
-    className: 'border-[#DCE5DF] bg-[#F5F7F5] text-[#68756E]',
+    className: 'border-[#244438] bg-[#0B1411] text-[#94A3B8]',
     icon: Clock,
   },
   flagged: {
     label: 'Under Review',
-    className: 'border-[#D6B76A]/50 bg-[#FFF8EB] text-[#9A782C]',
+    className: 'border-[#D4AF37]/50 bg-[#FFF8EB] text-[#F3D986]',
     icon: ShieldAlert,
   },
   rejected: {
     label: 'Rejected',
-    className: 'border-[#C94A4A]/30 bg-[#FDF2F2] text-[#C94A4A]',
+    className: 'border-[#C94A4A]/30 bg-[#EF4444]/14 text-[#FCA5A5]',
     icon: XCircle,
   },
 };
@@ -140,13 +140,13 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
   if (!profile) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D6B76A]/45 bg-[#FAF3DC] text-[#8E6D28]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#FAF3DC] text-[#F3D986]">
           <Gift className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#123C32]">
+        <h1 className="mt-4 font-display text-2xl font-bold text-[#F8FAFC]">
           Invite Friends &amp; Earn Coins
         </h1>
-        <p className="mt-2 text-sm text-[#68756E]">
+        <p className="mt-2 text-sm text-[#94A3B8]">
           Sign in to unlock your unique referral code, share your link across social apps, and earn bonus Coins together with every friend who joins.
         </p>
         <button
@@ -207,11 +207,11 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
   return (
     <div className="animate-view-in mx-auto max-w-5xl px-4 py-6 lg:px-8 lg:py-8">
       {/* Premium Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-[#D6B76A]/50 bg-[linear-gradient(135deg,#123C32_0%,#164B3D_58%,#1F6652_100%)] p-6 text-white shadow-[var(--vr-shadow-md)] sm:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#D6B76A]/20 blur-2xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/50 bg-[linear-gradient(135deg,#022C22_0%,#064E3B_55%,#0C3D2E_100%)] p-6 text-white shadow-[var(--vr-shadow-md)] sm:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#D4AF37]/20 blur-2xl" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6B76A]/50 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F5E0A3]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F5E0A3]">
               <Gift className="h-3.5 w-3.5" />
               Invite Friends &amp; Earn Coins
             </span>
@@ -234,7 +234,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-2xl px-6 text-sm font-bold text-[#123C32]"
+            className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-2xl px-6 text-sm font-bold text-[#F8FAFC]"
           >
             <Share2 className="h-4 w-4" />
             Share Invite Link
@@ -246,18 +246,18 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
       {(hasUnclaimedWelcome || unclaimedInviterRefs.length > 0) && (
         <section className="mt-6 space-y-3">
           {hasUnclaimedWelcome && myReferredRecord && (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D6B76A]/65 bg-[#FAF3DC] p-4 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/65 bg-[#FAF3DC] p-4 shadow-xs">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#B89446] shadow-xs">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#12221B]/90 text-[#D4AF37] shadow-xs">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-[#123C32]">
+                  <p className="text-sm font-bold text-[#F8FAFC]">
                     Welcome Referral Bonus Ready!
                   </p>
-                  <p className="text-xs text-[#68756E]">
-                    You joined with code <span className="font-mono font-semibold text-[#123C32]">{myReferredRecord.referralCode}</span> — claim{' '}
-                    <span className="font-bold text-[#8E6D28]">+{myReferredRecord.referredRewardCoins} Coins</span>.
+                  <p className="text-xs text-[#94A3B8]">
+                    You joined with code <span className="font-mono font-semibold text-[#F8FAFC]">{myReferredRecord.referralCode}</span> — claim{' '}
+                    <span className="font-bold text-[#F3D986]">+{myReferredRecord.referredRewardCoins} Coins</span>.
                   </p>
                 </div>
               </div>
@@ -265,7 +265,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                 type="button"
                 disabled={claimingKey === `referred_${myReferredRecord.referredUid}`}
                 onClick={() => void handleClaim(myReferredRecord, 'referred')}
-                className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold text-[#123C32] disabled:opacity-60"
+                className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
               >
                 {claimingKey === `referred_${myReferredRecord.referredUid}` ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -283,19 +283,19 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
             return (
               <div
                 key={refItem.referredUid}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#26845F]/35 bg-[#EAF2ED] p-4 shadow-xs"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#10B981]/35 bg-[#172B23] p-4 shadow-xs"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#26845F] shadow-xs">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#12221B]/90 text-[#34D399] shadow-xs">
                     <Gift className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-[#123C32]">
+                    <p className="text-sm font-bold text-[#F8FAFC]">
                       @{refItem.referredUsername} joined using your link!
                     </p>
-                    <p className="text-xs text-[#68756E]">
+                    <p className="text-xs text-[#94A3B8]">
                       Your invitation reward of{' '}
-                      <span className="font-bold text-[#8E6D28]">+{coins} Coins</span> is ready to collect.
+                      <span className="font-bold text-[#F3D986]">+{coins} Coins</span> is ready to collect.
                     </p>
                   </div>
                 </div>
@@ -303,7 +303,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                   type="button"
                   disabled={busy}
                   onClick={() => void handleClaim(refItem, 'inviter')}
-                  className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold text-[#123C32] disabled:opacity-60"
+                  className="vr-btn-gold-shimmer vr-focus inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
                 >
                   {busy ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -322,14 +322,14 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
       <div className="mt-6 grid gap-5 lg:grid-cols-3">
         <div className="vr-card p-6 lg:col-span-2">
           <div className="flex items-center justify-between gap-2">
-            <p className="vr-label text-[#68756E]">Your unique referral code</p>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#26845F]">
+            <p className="vr-label text-[#94A3B8]">Your unique referral code</p>
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#34D399]">
               <ShieldCheck className="h-3.5 w-3.5" />
               Anti-fraud protected
             </span>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE5DF] bg-[#FAF9F5] px-4 py-3">
-            <span className="font-mono text-2xl font-bold tracking-widest text-[#123C32]">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#244438] bg-[#14271F]/88 px-4 py-3">
+            <span className="font-mono text-2xl font-bold tracking-widest text-[#F8FAFC]">
               {profile.referralCode}
             </span>
             <button
@@ -342,7 +342,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
             </button>
           </div>
 
-          <p className="vr-label mt-5 text-[#68756E]">Shareable invite link</p>
+          <p className="vr-label mt-5 text-[#94A3B8]">Shareable invite link</p>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
@@ -355,7 +355,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
               <button
                 type="button"
                 onClick={() => void copyText(inviteLink, 'link')}
-                className="vr-focus inline-flex min-h-[40px] flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#1769E8]/30 bg-[#EAF1FF] px-4 text-xs font-semibold text-[#1769E8] transition-colors hover:bg-[#DDE9FF] sm:flex-initial"
+                className="vr-focus inline-flex min-h-[40px] flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] sm:flex-initial"
               >
                 {copied === 'link' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied === 'link' ? 'Copied' : 'Copy'}
@@ -370,7 +370,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
               </button>
             </div>
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[#84928B]">
+          <p className="mt-3 text-[11px] leading-relaxed text-[#7C9289]">
             Self-referrals, duplicate accounts, and unverified registrations are automatically excluded from referral rewards.
           </p>
         </div>
@@ -379,46 +379,46 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
           <div className="vr-card flex items-center justify-between p-4">
             <div>
-              <p className="text-[11px] font-medium text-[#68756E]">Total Invites</p>
-              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#123C32]">
+              <p className="text-[11px] font-medium text-[#94A3B8]">Total Invites</p>
+              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#F8FAFC]">
                 {referrals.length}
               </p>
             </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF2ED] text-[#123C32]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#172B23] text-[#F8FAFC]">
               <Users className="h-5 w-5" />
             </span>
           </div>
           <div className="vr-card flex items-center justify-between p-4">
             <div>
-              <p className="text-[11px] font-medium text-[#68756E]">Successful</p>
-              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#26845F]">
+              <p className="text-[11px] font-medium text-[#94A3B8]">Successful</p>
+              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#34D399]">
                 {successfulCount}
               </p>
             </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF2ED] text-[#26845F]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#172B23] text-[#34D399]">
               <CheckCircle2 className="h-5 w-5" />
             </span>
           </div>
           <div className="vr-card flex items-center justify-between p-4">
             <div>
-              <p className="text-[11px] font-medium text-[#68756E]">Pending / Rejected</p>
-              <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#17251F]">
+              <p className="text-[11px] font-medium text-[#94A3B8]">Pending / Rejected</p>
+              <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#F0FDF4]">
                 {pendingCount}{' '}
-                <span className="text-xs font-normal text-[#84928B]">/ {rejectedCount}</span>
+                <span className="text-xs font-normal text-[#7C9289]">/ {rejectedCount}</span>
               </p>
             </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F7F5] text-[#68756E]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1411] text-[#94A3B8]">
               <Clock className="h-5 w-5" />
             </span>
           </div>
           <div className="vr-card-gold flex items-center justify-between p-4">
             <div>
-              <p className="text-[11px] font-medium text-[#8E6D28]">Coins Earned</p>
-              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#123C32]">
+              <p className="text-[11px] font-medium text-[#F3D986]">Coins Earned</p>
+              <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[#F8FAFC]">
                 {totalReferralCoins}
               </p>
             </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#B89446] shadow-xs">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#12221B]/90 text-[#D4AF37] shadow-xs">
               <Coins className="h-5 w-5" />
             </span>
           </div>
@@ -445,20 +445,20 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
           },
         ].map((item) => (
           <div key={item.step} className="vr-card-ivory p-4">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#123C32] font-mono text-xs font-bold text-[#F5E0A3]">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#064E3B] font-mono text-xs font-bold text-[#F5E0A3]">
               {item.step}
             </span>
-            <p className="mt-2.5 text-sm font-bold text-[#123C32]">{item.title}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#68756E]">{item.desc}</p>
+            <p className="mt-2.5 text-sm font-bold text-[#F8FAFC]">{item.title}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{item.desc}</p>
           </div>
         ))}
       </section>
 
       {/* Referral History Table */}
       <section className="vr-card mt-8 overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] p-5">
+        <div className="flex items-center justify-between border-b border-[#244438] p-5">
           <h2 className="vr-card-title text-base">Referral History</h2>
-          <span className="font-mono text-xs text-[#68756E] tabular-nums">
+          <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
             {referrals.length} {referrals.length === 1 ? 'record' : 'records'}
           </span>
         </div>
@@ -470,8 +470,8 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
           </div>
         ) : referrals.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#123C32]">No referrals yet</p>
-            <p className="mt-1 text-xs text-[#68756E]">
+            <p className="text-sm font-semibold text-[#F8FAFC]">No referrals yet</p>
+            <p className="mt-1 text-xs text-[#94A3B8]">
               Share your invite link with friends to start earning referral Coins together.
             </p>
             <button
@@ -486,7 +486,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#DCE5DF] bg-[#FAF9F5] text-xs text-[#68756E]">
+              <thead className="border-b border-[#244438] bg-[#14271F]/88 text-xs text-[#94A3B8]">
                 <tr>
                   <th className="px-5 py-3 font-medium">Invited User</th>
                   <th className="px-4 py-3 font-medium">Source</th>
@@ -496,7 +496,7 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                   <th className="px-5 py-3 text-right font-medium">Collection</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE5DF]">
+              <tbody className="divide-y divide-[#244438]">
                 {referrals.map((r) => {
                   const badge = STATUS_BADGE[r.status] || STATUS_BADGE.pending;
                   const BadgeIcon = badge.icon;
@@ -507,11 +507,11 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                     coins > 0;
                   const busy = claimingKey === `inviter_${r.referredUid}`;
                   return (
-                    <tr key={r.referredUid} className="hover:bg-[#F5F7F5]">
-                      <td className="px-5 py-3.5 font-semibold text-[#123C32]">
+                    <tr key={r.referredUid} className="hover:bg-[#0B1411]">
+                      <td className="px-5 py-3.5 font-semibold text-[#F8FAFC]">
                         @{r.referredUsername}
                       </td>
-                      <td className="px-4 py-3.5 text-xs capitalize text-[#68756E]">
+                      <td className="px-4 py-3.5 text-xs capitalize text-[#94A3B8]">
                         {(r.source || 'direct_link').replace(/_/g, ' ')}
                       </td>
                       <td className="px-4 py-3.5">
@@ -522,15 +522,15 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                           {badge.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#68756E]">
+                      <td className="px-4 py-3.5 text-xs text-[#94A3B8]">
                         {formatTimestamp(r.createdAt)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono font-semibold tabular-nums text-[#8E6D28]">
+                      <td className="px-4 py-3.5 text-right font-mono font-semibold tabular-nums text-[#F3D986]">
                         +{coins}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         {r.inviterClaimed ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#26845F]">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
                             <Check className="h-3.5 w-3.5" />
                             Collected
                           </span>
@@ -539,12 +539,12 @@ export function ReferralsView({ onOpenAuth }: ReferralsViewProps) {
                             type="button"
                             disabled={busy}
                             onClick={() => void handleClaim(r, 'inviter')}
-                            className="vr-btn-gold-shimmer inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-[#123C32] disabled:opacity-60"
+                            className="vr-btn-gold-shimmer inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
                           >
                             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Claim'}
                           </button>
                         ) : (
-                          <span className="text-xs text-[#84928B]">—</span>
+                          <span className="text-xs text-[#7C9289]">—</span>
                         )}
                       </td>
                     </tr>

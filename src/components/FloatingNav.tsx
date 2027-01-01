@@ -118,13 +118,15 @@ export function FloatingNav({
           className="relative mx-auto w-full select-none"
           style={{ height: `${BAR_HEIGHT}px` }}
         >
-          {/* Layer 1: White floating pill with sliding curved concave notch */}
+          {/* Layer 1: Dark-emerald frosted glass pill with sliding curved concave notch */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]"
             style={{
+              backdropFilter: 'blur(18px)',
+              WebkitBackdropFilter: 'blur(18px)',
               filter: isImmersiveReels
-                ? 'drop-shadow(0 12px 28px rgba(11, 26, 22, 0.48))'
-                : 'drop-shadow(0 10px 24px rgba(18, 60, 50, 0.13)) drop-shadow(0 2px 4px rgba(18, 60, 50, 0.06))',
+                ? 'drop-shadow(0 16px 36px rgba(0, 8, 6, 0.72))'
+                : 'drop-shadow(0 14px 32px rgba(0, 12, 8, 0.6)) drop-shadow(0 2px 6px rgba(16, 185, 129, 0.08))',
             }}
           >
             {hasActiveSlot ? (
@@ -141,18 +143,18 @@ export function FloatingNav({
               >
                 <path
                   d={buildNotchPath(svgWidth, BAR_HEIGHT, notchCenterInSvg, notchHalfWidth, notchShoulder)}
-                  fill="#FFFFFF"
+                  fill="rgba(14, 28, 22, 0.92)"
                 />
               </svg>
             ) : (
-              <div className="h-full w-full bg-white" />
+              <div className="h-full w-full bg-[#0E1C16]/92" />
             )}
           </div>
 
           {/* Hairline border masking cleanly around notch */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[26px] border border-[#DCE5DF]/80"
+            className="pointer-events-none absolute inset-0 rounded-[26px] border border-[#244438]/90"
             style={{
               maskImage: hasActiveSlot
                 ? `radial-gradient(circle ${maskRadius}px at ${activeCenterX}px 0px, transparent 98%, black 100%)`
@@ -163,7 +165,7 @@ export function FloatingNav({
             }}
           />
 
-          {/* Layer 2: Floating Active Circular Button */}
+          {/* Layer 2: Floating Active Circular Button (Layer 4 highlighted) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 z-20 will-change-transform"
@@ -180,17 +182,17 @@ export function FloatingNav({
           >
             <div
               key={activeView}
-              className="animate-nav-circle-pop flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#164B3D] to-[#123C32] text-white ring-[4px] ring-[#F5F7F5]"
+              className="animate-nav-circle-pop flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#10B981] via-[#064E3B] to-[#022C22] text-[#F8FAFC] ring-[4px] ring-[#0B1411]"
               style={{
                 boxShadow: isImmersiveReels
-                  ? '0 8px 22px rgba(18, 60, 50, 0.45), 0 0 0 1px rgba(214, 183, 106, 0.35)'
-                  : '0 8px 20px rgba(18, 60, 50, 0.28), 0 2px 6px rgba(18, 60, 50, 0.16)',
+                  ? '0 10px 26px rgba(16, 185, 129, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.45)'
+                  : '0 10px 24px rgba(16, 185, 129, 0.34), 0 0 0 1px rgba(16, 185, 129, 0.35)',
               }}
             >
               <ActiveIcon className="h-[21px] w-[21px]" strokeWidth={2.1} />
             </div>
             {activeItem && getBadgeCount(activeItem.id) > 0 && (
-              <span className="animate-checkin-pop absolute -right-0.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#D6B76A] px-1 font-mono text-[10px] font-bold leading-none text-[#123C32] tabular-nums ring-2 ring-white">
+              <span className="animate-checkin-pop absolute -right-0.5 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#D4AF37] px-1 font-mono text-[10px] font-bold leading-none text-[#022C22] tabular-nums ring-2 ring-[#0B1411]">
                 {getBadgeCount(activeItem.id) > 9 ? '9+' : getBadgeCount(activeItem.id)}
               </span>
             )}
@@ -212,11 +214,11 @@ export function FloatingNav({
                     onClick={onOpenCreateMenu}
                     aria-label="Create content"
                     aria-expanded={createMenuOpen}
-                    className="group flex h-full flex-col items-center justify-center gap-0.5 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#26845F]/50"
+                    className="group flex h-full flex-col items-center justify-center gap-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/50"
                   >
                     <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#123C32] via-[#164B3D] to-[#1769E8] text-white shadow-[0_4px_14px_rgba(23,105,232,0.28)] transition-all duration-200 group-hover:scale-105 group-active:scale-95 ${
-                        createMenuOpen ? 'rotate-45 ring-2 ring-[#D6B76A]' : ''
+                      className={`flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#10B981] via-[#064E3B] to-[#2563EB] text-[#F8FAFC] shadow-[0_6px_18px_rgba(37,99,235,0.34)] ring-1 ring-white/15 transition-all duration-200 group-hover:scale-105 group-active:scale-95 ${
+                        createMenuOpen ? 'rotate-45 ring-2 ring-[#D4AF37]' : ''
                       }`}
                     >
                       <Plus className="h-[18px] w-[18px]" strokeWidth={2.5} />
@@ -224,8 +226,8 @@ export function FloatingNav({
                     <span
                       className={`text-[10px] leading-none transition-colors sm:text-[10.5px] ${
                         createMenuOpen
-                          ? 'font-bold text-[#123C32]'
-                          : 'font-medium text-[#164B3D]/80 group-hover:text-[#123C32]'
+                          ? 'font-bold text-[#F0FDF4]'
+                          : 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
                       }`}
                     >
                       {item.label}
@@ -241,18 +243,18 @@ export function FloatingNav({
                   onClick={() => onNavigate(item.id)}
                   aria-label={item.label}
                   aria-current={isActive ? 'page' : undefined}
-                  className="group relative flex h-full flex-col items-center justify-end rounded-2xl pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#26845F]/50"
+                  className="group relative flex h-full flex-col items-center justify-end rounded-2xl pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/50"
                 >
                   <span
                     className={`relative mb-1 flex items-center justify-center transition-all duration-200 ${
                       isActive
                         ? 'pointer-events-none -translate-y-4 scale-50 opacity-0'
-                        : 'translate-y-0 scale-100 text-[#26845F] opacity-100 group-hover:-translate-y-0.5 group-hover:text-[#123C32]'
+                        : 'translate-y-0 scale-100 text-[#94A3B8] opacity-100 group-hover:-translate-y-0.5 group-hover:text-[#10B981]'
                     }`}
                   >
                     <Icon className="h-[20px] w-[20px]" strokeWidth={1.9} />
                     {badge > 0 && !isActive && (
-                      <span className="animate-checkin-pop absolute -right-2 -top-1.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#1769E8] px-1 font-mono text-[9px] font-bold leading-none text-white tabular-nums ring-2 ring-white">
+                      <span className="animate-checkin-pop absolute -right-2 -top-1.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#2563EB] px-1 font-mono text-[9px] font-bold leading-none text-[#F8FAFC] tabular-nums ring-2 ring-[#0E1C16]">
                         {badge > 9 ? '9+' : badge}
                       </span>
                     )}
@@ -261,8 +263,8 @@ export function FloatingNav({
                   <span
                     className={`whitespace-nowrap text-[10px] leading-none transition-all duration-200 sm:text-[10.5px] ${
                       isActive
-                        ? 'font-bold tracking-[-0.01em] text-[#123C32]'
-                        : 'font-medium text-[#68756E] group-hover:text-[#123C32]'
+                        ? 'font-bold tracking-[-0.01em] text-[#F0FDF4]'
+                        : 'font-medium text-[#94A3B8] group-hover:text-[#F8FAFC]'
                     }`}
                   >
                     {item.label}

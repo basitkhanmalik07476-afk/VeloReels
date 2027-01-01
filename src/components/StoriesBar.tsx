@@ -52,12 +52,12 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
     <section aria-label="Stories" className="py-1">
       <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1">
         {/* Create Story Card (always accessible) */}
-        <div className="vr-card-interactive group relative flex h-40 w-[104px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-left shadow-[var(--vr-shadow)] hover:border-[#26845F]/50">
+        <div className="vr-card-interactive group relative flex h-40 w-[104px] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 text-left shadow-[var(--vr-shadow)] hover:border-[#10B981]/50">
           <button
             type="button"
             onClick={() => (ownGroup ? openStoryViewer(ownGroup.authorUid) : onCreateStory())}
             aria-label={ownGroup ? 'View your story' : 'Create story'}
-            className="vr-focus relative h-24 w-full overflow-hidden bg-[#EAF2ED]"
+            className="vr-focus relative h-24 w-full overflow-hidden bg-[#172B23]"
           >
             {ownGroup ? (
               (() => {
@@ -119,10 +119,10 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
             aria-label="Add new story"
             className="relative flex flex-1 flex-col items-center justify-end px-2 pb-2.5 pt-4 text-center focus:outline-none"
           >
-            <span className="absolute -top-4 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#26845F] to-[#123C32] text-white shadow-sm transition-transform hover:scale-105">
+            <span className="absolute -top-4 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#12221B] bg-gradient-to-br from-[#10B981] to-[#064E3B] text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)] transition-transform hover:scale-105">
               <Plus className="h-4 w-4" />
             </span>
-            <span className="text-[11px] font-semibold leading-tight text-[#123C32]">
+            <span className="text-[11px] font-semibold leading-tight text-[#F8FAFC]">
               {ownGroup ? 'Add Story' : 'Create Story'}
             </span>
           </button>
@@ -137,11 +137,11 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
             />
           ))
         ) : groups.length === 0 ? (
-          <div className="flex h-40 min-w-[200px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#C3D4CA] bg-[#FAF9F5]/80 px-4 text-center">
-            <p className="text-xs font-semibold text-[#123C32]">
+          <div className="flex h-40 min-w-[200px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#2F5A4A] bg-[#14271F]/88 px-4 text-center">
+            <p className="text-xs font-semibold text-[#F8FAFC]">
               No active stories
             </p>
-            <p className="mt-0.5 text-[11px] text-[#68756E]">
+            <p className="mt-0.5 text-[11px] text-[#94A3B8]">
               Share a photo or video moment for 24 hours.
             </p>
           </div>
@@ -154,8 +154,8 @@ export function StoriesBar({ onCreateStory }: StoriesBarProps) {
                 key={group.authorUid}
                 type="button"
                 onClick={() => openStoryViewer(group.authorUid)}
-                className={`vr-card-interactive group relative h-40 w-[104px] shrink-0 overflow-hidden rounded-2xl border bg-[#123C32] text-left shadow-[var(--vr-shadow)] active:scale-[0.98] ${
-                  group.hasUnviewed ? 'border-[#26845F]' : 'border-[#DCE5DF]'
+                className={`vr-card-interactive group relative h-40 w-[104px] shrink-0 overflow-hidden rounded-2xl border bg-[#064E3B] text-left shadow-[var(--vr-shadow)] active:scale-[0.98] ${
+                  group.hasUnviewed ? 'border-[#10B981]' : 'border-[#244438]'
                 }`}
               >
                 {!latest.mediaUrl?.trim() ? (
@@ -458,7 +458,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
               className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/30"
             >
               <div
-                className="h-full bg-[#26845F] transition-[width] duration-75"
+                className="h-full bg-[#10B981] transition-[width] duration-75"
                 style={{
                   width:
                     i < itemIndex
@@ -627,7 +627,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
               onClick={() => void handleOpenViewers()}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/50 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs hover:bg-black/75"
             >
-              <Eye className="h-3.5 w-3.5 text-[#D6B76A]" />
+              <Eye className="h-3.5 w-3.5 text-[#D4AF37]" />
               <span className="font-mono tabular-nums">{viewers.length}</span>
               <span>{viewers.length === 1 ? 'view' : 'views'}</span>
             </button>
@@ -637,19 +637,19 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
         {/* Owner Story Viewers Drawer */}
         {viewersOpen && isOwner && (
           <div
-            className="animate-sheet-up vr-shadow-modal absolute inset-x-0 bottom-0 z-30 flex max-h-[60%] flex-col rounded-t-2xl border-t border-[#DCE5DF] bg-white text-[#17251F]"
+            className="animate-sheet-up vr-shadow-modal absolute inset-x-0 bottom-0 z-30 flex max-h-[60%] flex-col rounded-t-2xl border-t border-[#244438] bg-[#12221B]/90 text-[#F0FDF4]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#DCE5DF] px-4 py-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#123C32]">
-                <Eye className="h-4 w-4 text-[#26845F]" />
+            <div className="flex items-center justify-between border-b border-[#244438] px-4 py-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
+                <Eye className="h-4 w-4 text-[#34D399]" />
                 <span>Viewers ({viewers.length})</span>
               </div>
               <button
                 type="button"
                 onClick={() => setViewersOpen(false)}
                 aria-label="Close viewers"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] hover:bg-[#EAF2ED]"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] hover:bg-[#172B23]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -662,7 +662,7 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
                   ))}
                 </div>
               ) : viewers.length === 0 ? (
-                <p className="py-8 text-center text-xs text-[#68756E]">
+                <p className="py-8 text-center text-xs text-[#94A3B8]">
                   No one has viewed this story yet.
                 </p>
               ) : (
@@ -684,15 +684,15 @@ export function GlobalStoryViewer({ onViewCreator }: GlobalStoryViewerProps) {
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-[#123C32]">
+                          <p className="truncate text-xs font-semibold text-[#F8FAFC]">
                             {v.viewerDisplayName}
                           </p>
-                          <p className="truncate text-[11px] text-[#68756E]">
+                          <p className="truncate text-[11px] text-[#94A3B8]">
                             @{v.viewerUsername}
                           </p>
                         </div>
                       </button>
-                      <span className="shrink-0 text-[10px] text-[#84928B]">
+                      <span className="shrink-0 text-[10px] text-[#7C9289]">
                         {formatTimestamp(v.viewedAt)}
                       </span>
                     </li>
@@ -846,16 +846,16 @@ export function CreateStoryModal({
       aria-label="Create story"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal w-full max-w-sm overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-[#17251F]"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
-          <h2 className="text-sm font-semibold text-[#123C32]">Create Story</h2>
+        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
+          <h2 className="text-sm font-semibold text-[#F8FAFC]">Create Story</h2>
           <button
             type="button"
             onClick={resetAndClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] hover:bg-[#EEF2EF]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] hover:bg-[#162821]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -879,7 +879,7 @@ export function CreateStoryModal({
           />
 
           {previewUrl ? (
-            <div className="relative aspect-[9/14] max-h-72 w-full overflow-hidden rounded-xl border border-[#DCE5DF] bg-[#0B1A16]">
+            <div className="relative aspect-[9/14] max-h-72 w-full overflow-hidden rounded-xl border border-[#244438] bg-[#0B1A16]">
               {isVideo ? (
                 <video src={previewUrl} controls playsInline className="h-full w-full object-contain" />
               ) : (
@@ -899,18 +899,18 @@ export function CreateStoryModal({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="flex h-44 w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#C3D4CA] bg-[#F5F7F5] text-center transition-colors hover:border-[#26845F] hover:bg-[#EAF2ED]/50"
+                className="flex h-44 w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#2F5A4A] bg-[#0B1411] text-center transition-colors hover:border-[#10B981] hover:bg-[#172B23]"
               >
-                <Upload className="h-6 w-6 text-[#26845F]" />
-                <p className="mt-2 text-sm font-semibold text-[#123C32]">Choose photo or video</p>
-                <p className="mt-1 text-xs text-[#68756E]">Visible for 24 hours</p>
+                <Upload className="h-6 w-6 text-[#34D399]" />
+                <p className="mt-2 text-sm font-semibold text-[#F8FAFC]">Choose photo or video</p>
+                <p className="mt-1 text-xs text-[#94A3B8]">Visible for 24 hours</p>
               </button>
               <button
                 type="button"
                 onClick={() => cameraRef.current?.click()}
-                className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5DF] bg-white text-xs font-semibold text-[#123C32] transition-colors hover:border-[#26845F] hover:bg-[#EAF2ED]"
+                className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#244438] bg-[#12221B]/90 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#10B981] hover:bg-[#172B23]"
               >
-                <Camera className="h-4 w-4 text-[#26845F]" />
+                <Camera className="h-4 w-4 text-[#34D399]" />
                 Capture with camera
               </button>
             </div>
@@ -927,13 +927,13 @@ export function CreateStoryModal({
 
           {uploading && (
             <div className="mt-3">
-              <div className="mb-1 flex items-center justify-between text-[11px] font-medium text-[#123C32]">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-medium text-[#F8FAFC]">
                 <span>Uploading story...</span>
                 <span className="font-mono tabular-nums">{Math.round(progress)}%</span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DCE5DF]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#244438]">
                 <div
-                  className="h-full bg-gradient-to-r from-[#26845F] to-[#1769E8] transition-all duration-200"
+                  className="h-full bg-gradient-to-r from-[#10B981] to-[#2563EB] transition-all duration-200"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -943,7 +943,7 @@ export function CreateStoryModal({
           {error && (
             <div className="mt-3 flex items-start justify-between gap-2 rounded-lg border border-[#C94A4A]/40 bg-[#C94A4A]/10 px-3 py-2 text-xs text-[#8C2F2F]">
               <div className="flex items-start gap-2">
-                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C94A4A]" />
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FCA5A5]" />
                 <span>{error}</span>
               </div>
               {file && (
@@ -964,7 +964,7 @@ export function CreateStoryModal({
               type="button"
               disabled={uploading}
               onClick={resetAndClose}
-              className="min-h-[38px] rounded-lg border border-[#DCE5DF] px-4 text-xs font-medium text-[#68756E] hover:bg-[#EEF2EF]"
+              className="min-h-[38px] rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#94A3B8] hover:bg-[#162821]"
             >
               Cancel
             </button>
@@ -972,7 +972,7 @@ export function CreateStoryModal({
               type="button"
               disabled={!file || uploading}
               onClick={() => void handlePublish()}
-              className="min-h-[38px] rounded-lg bg-[#123C32] px-5 text-xs font-semibold text-white hover:bg-[#164B3D] disabled:opacity-40"
+              className="min-h-[38px] rounded-lg bg-[#064E3B] px-5 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-40"
             >
               {uploading ? 'Sharing...' : 'Share Story'}
             </button>

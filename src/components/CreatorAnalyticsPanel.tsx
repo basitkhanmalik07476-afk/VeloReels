@@ -46,23 +46,23 @@ export function CreatorAnalyticsPanel({ creatorUid }: CreatorAnalyticsPanelProps
   }, [events, range]);
 
   return (
-    <div className="rounded-2xl border border-[#DCE5DF] bg-white p-5 shadow-xs">
+    <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 shadow-xs">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-[#064E3B]" />
           <div>
             <h3 className="text-sm font-semibold text-[#064E3B]">Creator & Profile Analytics</h3>
-            <p className="text-[11px] text-[#68756E]">Real recorded events · Private visitor identities hidden</p>
+            <p className="text-[11px] text-[#94A3B8]">Real recorded events · Private visitor identities hidden</p>
           </div>
         </div>
-        <div className="flex gap-1 rounded-xl bg-[#F5F7F5] p-1">
+        <div className="flex gap-1 rounded-xl bg-[#0B1411] p-1">
           {(['daily', 'weekly', 'monthly'] as const).map((r) => (
             <button
               key={r}
               type="button"
               onClick={() => setRange(r)}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold capitalize ${
-                range === r ? 'bg-[#064E3B] text-white' : 'text-[#68756E]'
+                range === r ? 'bg-[#064E3B] text-white' : 'text-[#94A3B8]'
               }`}
             >
               {r}
@@ -78,8 +78,8 @@ export function CreatorAnalyticsPanel({ creatorUid }: CreatorAnalyticsPanelProps
           { label: 'Shares', value: stats.shares, Icon: Share2 },
           { label: 'Gifts Received', value: stats.gifts, Icon: Gift },
         ].map(({ label, value, Icon }) => (
-          <div key={label} className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-3">
-            <div className="flex items-center gap-1.5 text-[11px] text-[#68756E]">
+          <div key={label} className="rounded-xl border border-[#244438] bg-[#0B1411] p-3">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
               <Icon className="h-3.5 w-3.5 text-[#10B981]" /> {label}
             </div>
             <p className="mt-1 font-mono text-lg font-bold text-[#064E3B]">{loading ? '—' : value}</p>
@@ -88,15 +88,15 @@ export function CreatorAnalyticsPanel({ creatorUid }: CreatorAnalyticsPanelProps
       </div>
 
       {stats.chart.length === 0 ? (
-        <p className="rounded-xl bg-[#F5F7F5] py-8 text-center text-xs text-[#68756E]">
+        <p className="rounded-xl bg-[#0B1411] py-8 text-center text-xs text-[#94A3B8]">
           No events recorded in this timeframe yet. Real activity will appear as viewers engage with your profile and posts.
         </p>
       ) : (
         <div className="h-44 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={stats.chart}>
-              <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#68756E' }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#68756E' }} width={28} />
+              <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#94A3B8' }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#94A3B8' }} width={28} />
               <Tooltip />
               <Bar dataKey="count" fill="#064E3B" radius={[6, 6, 0, 0]} />
             </BarChart>

@@ -58,14 +58,14 @@ export function CreateMenuModal({ open, onClose, onSelect }: CreateMenuModalProp
   const iconAccent = (id: CreateLaunchOption) => {
     switch (id) {
       case 'post':
-        return 'bg-[#F5F0E4] text-[#9A782C] border-[#D6B76A]/40';
+        return 'bg-[#D4AF37]/14 text-[#F3D986] border-[#D4AF37]/40';
       case 'reel':
       case 'video':
-        return 'bg-[#EAF1FF] text-[#1769E8] border-[#1769E8]/25';
+        return 'bg-[#2563EB]/16 text-[#60A5FA] border-[#2563EB]/25';
       case 'photo':
       case 'story':
       default:
-        return 'bg-[#EAF2ED] text-[#26845F] border-[#26845F]/25';
+        return 'bg-[#172B23] text-[#34D399] border-[#10B981]/25';
     }
   };
 
@@ -78,22 +78,22 @@ export function CreateMenuModal({ open, onClose, onSelect }: CreateMenuModalProp
       aria-label="Create content"
     >
       <div
-        className="animate-sheet-up vr-shadow-modal w-full overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-md sm:rounded-2xl"
+        className="animate-sheet-up vr-shadow-modal w-full overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] sm:max-w-md sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
-          <h2 className="text-sm font-semibold tracking-tight text-[#123C32]">Create</h2>
+        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
+          <h2 className="text-sm font-semibold tracking-tight text-[#F8FAFC]">Create</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close create menu"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] transition-colors hover:bg-[#EEF2EF] hover:text-[#123C32]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="divide-y divide-[#DCE5DF]">
+        <div className="divide-y divide-[#244438]">
           {CREATE_OPTIONS.map((item) => {
             const Icon = item.icon;
             return (
@@ -104,16 +104,16 @@ export function CreateMenuModal({ open, onClose, onSelect }: CreateMenuModalProp
                   onClose();
                   onSelect(item.id);
                 }}
-                className="flex w-full items-center gap-3.5 px-5 py-3.5 text-left transition-colors hover:bg-[#F5F7F5]"
+                className="flex w-full items-center gap-3.5 px-5 py-3.5 text-left transition-colors hover:bg-[#0B1411]"
               >
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconAccent(item.id)}`}>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[#123C32]">
+                  <span className="block text-sm font-semibold text-[#F8FAFC]">
                     {item.label}
                   </span>
-                  <span className="block text-xs text-[#68756E]">
+                  <span className="block text-xs text-[#94A3B8]">
                     {item.description}
                   </span>
                 </span>

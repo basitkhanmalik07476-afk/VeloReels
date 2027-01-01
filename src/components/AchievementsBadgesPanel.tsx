@@ -80,14 +80,14 @@ export function AchievementsPanel({
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#123C32]">
+          <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
             Achievements &amp; Milestones
           </h2>
-          <p className="mt-0.5 text-xs text-[#68756E]">
+          <p className="mt-0.5 text-xs text-[#94A3B8]">
             Complete real platform milestones to collect bonus Coins
           </p>
         </div>
-        <span className="rounded-full border border-[#D6B76A]/55 bg-[#FAF3DC] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#8E6D28]">
+        <span className="rounded-full border border-[#D4AF37]/55 bg-[#FAF3DC] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#F3D986]">
           {unlockedCount} / {ACHIEVEMENT_DEFS.length} Unlocked
         </span>
       </div>
@@ -105,10 +105,10 @@ export function AchievementsPanel({
               key={ach.id}
               className={`vr-card flex flex-col justify-between p-4 transition-all ${
                 isClaimed
-                  ? 'border-[#26845F]/40 bg-[#EAF2ED]/45'
+                  ? 'border-[#10B981]/40 bg-[#172B23]'
                   : isUnlocked
-                  ? 'border-[#D6B76A] bg-[#FAF3DC]/75 shadow-xs'
-                  : 'bg-white'
+                  ? 'border-[#D4AF37] bg-[#FAF3DC]/75 shadow-xs'
+                  : 'bg-[#12221B]/90'
               }`}
             >
               <div>
@@ -116,37 +116,37 @@ export function AchievementsPanel({
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                       isUnlocked
-                        ? 'border-[#D6B76A]/60 bg-white text-[#B89446]'
-                        : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#68756E]'
+                        ? 'border-[#D4AF37]/60 bg-[#12221B]/90 text-[#D4AF37]'
+                        : 'border-[#244438] bg-[#0B1411] text-[#94A3B8]'
                     }`}
                   >
                     <Trophy className="h-4 w-4" />
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#D6B76A]/45 bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#8E6D28]">
-                    <Coins className="h-3 w-3 text-[#B89446]" />+{ach.rewardCoins}
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/45 bg-[#12221B]/90 px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#F3D986]">
+                    <Coins className="h-3 w-3 text-[#D4AF37]" />+{ach.rewardCoins}
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-sm font-bold text-[#123C32]">{ach.title}</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#68756E]">
+                <h3 className="mt-3 text-sm font-bold text-[#F8FAFC]">{ach.title}</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
                   {ach.description}
                 </p>
 
                 <div className="mt-3">
                   <div className="flex items-center justify-between text-[11px] font-medium">
-                    <span className="text-[#68756E]">Progress</span>
-                    <span className="font-mono tabular-nums text-[#123C32]">
+                    <span className="text-[#94A3B8]">Progress</span>
+                    <span className="font-mono tabular-nums text-[#F8FAFC]">
                       {Math.min(val, ach.target).toLocaleString()} / {ach.target.toLocaleString()}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#DCE5DF]/70">
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#244438]/70">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isClaimed
-                          ? 'bg-[#26845F]'
+                          ? 'bg-[#10B981]'
                           : isUnlocked
-                          ? 'bg-gradient-to-r from-[#26845F] to-[#D6B76A]'
-                          : 'bg-[#123C32]/40'
+                          ? 'bg-gradient-to-r from-[#10B981] to-[#D4AF37]'
+                          : 'bg-[#064E3B]/40'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -156,7 +156,7 @@ export function AchievementsPanel({
 
               <div className="mt-4 pt-2">
                 {isClaimed ? (
-                  <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#EAF2ED] py-2 text-xs font-semibold text-[#26845F]">
+                  <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#172B23] py-2 text-xs font-semibold text-[#34D399]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Reward Collected
                   </div>
@@ -165,7 +165,7 @@ export function AchievementsPanel({
                     type="button"
                     disabled={isBusy}
                     onClick={() => void handleClaim(ach)}
-                    className="vr-btn-gold-shimmer vr-focus inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold text-[#123C32] disabled:opacity-60"
+                    className="vr-btn-gold-shimmer vr-focus inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
                   >
                     {isBusy ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -175,7 +175,7 @@ export function AchievementsPanel({
                     Claim +{ach.rewardCoins} Coins
                   </button>
                 ) : (
-                  <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] py-2 text-xs font-medium text-[#84928B]">
+                  <div className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#244438] bg-[#0B1411] py-2 text-xs font-medium text-[#7C9289]">
                     <Lock className="h-3.5 w-3.5" />
                     {pct}% complete
                   </div>
@@ -205,14 +205,14 @@ export function BadgesGalleryPanel({
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#123C32]">
+          <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
             Special Recognition Badges
           </h2>
-          <p className="mt-0.5 text-xs text-[#68756E]">
+          <p className="mt-0.5 text-xs text-[#94A3B8]">
             Prestigious badges awarded by VeloReels administrators for outstanding community impact
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1769E8]/25 bg-[#EAF1FF] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#1769E8]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2563EB]/25 bg-[#2563EB]/16 px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#60A5FA]">
           <Award className="h-3.5 w-3.5" />
           {earnedSet.size} / {SPECIAL_BADGES.length} Earned
         </span>
@@ -226,14 +226,14 @@ export function BadgesGalleryPanel({
               key={badge.id}
               className={`vr-card flex items-start gap-3.5 p-4 transition-all ${
                 earned
-                  ? 'border-[#D6B76A]/65 bg-white shadow-xs'
-                  : 'border-[#DCE5DF] bg-[#F5F7F5]/75 opacity-78'
+                  ? 'border-[#D4AF37]/65 bg-[#12221B]/90 shadow-xs'
+                  : 'border-[#244438] bg-[#0B1411]/75 opacity-78'
               }`}
             >
               <span
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
                 style={{
-                  backgroundColor: earned ? badge.bgHex : '#EEF2EF',
+                  backgroundColor: earned ? badge.bgHex : '#172B23',
                   borderColor: earned ? badge.borderHex : '#DCE5DF',
                 }}
               >
@@ -244,19 +244,19 @@ export function BadgesGalleryPanel({
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="truncate text-sm font-bold text-[#123C32]">
+                  <h3 className="truncate text-sm font-bold text-[#F8FAFC]">
                     {badge.name}
                   </h3>
                   {earned ? (
-                    <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#EAF2ED] px-2 py-0.5 text-[10px] font-bold text-[#26845F]">
+                    <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#172B23] px-2 py-0.5 text-[10px] font-bold text-[#34D399]">
                       <Check className="h-2.5 w-2.5" strokeWidth={3} />
                       Earned
                     </span>
                   ) : (
-                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#84928B]" />
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#7C9289]" />
                   )}
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#68756E]">
+                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
                   {badge.description}
                 </p>
               </div>

@@ -63,7 +63,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Security and Privacy Settings">
-      <div className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl">
+      <div className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 shadow-2xl sm:rounded-2xl">
         <div className="flex items-center justify-between bg-[#064E3B] px-5 py-4 text-white">
           <div className="flex items-center gap-2">
             <Shield className="h-4 w-4 text-[#D4AF37]" />
@@ -75,19 +75,19 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5 text-xs">
-          <div className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-3.5">
+          <div className="rounded-xl border border-[#244438] bg-[#0B1411] p-3.5">
             <div className="flex items-center gap-2 font-semibold text-[#064E3B]">
               <Lock className="h-4 w-4 text-[#10B981]" />
               Two-Factor Authentication (2FA)
             </div>
-            <p className="mt-1 leading-relaxed text-[#68756E]">
+            <p className="mt-1 leading-relaxed text-[#94A3B8]">
               Your VeloReels login is protected by Google OAuth. Enable 2-Step Verification inside your Google Account security settings for full hardware/app-based protection.
             </p>
           </div>
 
           <div className="space-y-3">
             <label className="flex items-center justify-between gap-3">
-              <span className="font-medium text-[#17251F]">Private Account</span>
+              <span className="font-medium text-[#F0FDF4]">Private Account</span>
               <input
                 type="checkbox"
                 checked={settings.privateAccount}
@@ -96,7 +96,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
               />
             </label>
             <label className="flex items-center justify-between gap-3">
-              <span className="font-medium text-[#17251F]">Show Online Activity Status</span>
+              <span className="font-medium text-[#F0FDF4]">Show Online Activity Status</span>
               <input
                 type="checkbox"
                 checked={settings.showActivityStatus}
@@ -106,7 +106,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
             </label>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block font-medium text-[#68756E]">Message Requests</label>
+                <label className="mb-1 block font-medium text-[#94A3B8]">Message Requests</label>
                 <select
                   value={settings.allowMessageRequests}
                   onChange={(e) => setSettings({ ...settings, allowMessageRequests: e.target.value as PrivacySecuritySettings['allowMessageRequests'] })}
@@ -118,7 +118,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
                 </select>
               </div>
               <div>
-                <label className="mb-1 block font-medium text-[#68756E]">Who Can Comment</label>
+                <label className="mb-1 block font-medium text-[#94A3B8]">Who Can Comment</label>
                 <select
                   value={settings.commentPermission}
                   onChange={(e) => setSettings({ ...settings, commentPermission: e.target.value as PrivacySecuritySettings['commentPermission'] })}
@@ -133,7 +133,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
           </div>
 
           <div>
-            <label className="mb-1.5 block font-medium text-[#17251F]">Hidden Words (Comment Filter)</label>
+            <label className="mb-1.5 block font-medium text-[#F0FDF4]">Hidden Words (Comment Filter)</label>
             <div className="flex gap-2">
               <input
                 value={hiddenWordInput}
@@ -161,7 +161,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
                     key={w}
                     type="button"
                     onClick={() => setSettings({ ...settings, hiddenWords: settings.hiddenWords.filter((x) => x !== w) })}
-                    className="rounded-full bg-[#EAF2ED] px-2.5 py-1 text-[11px] font-medium text-[#064E3B]"
+                    className="rounded-full bg-[#172B23] px-2.5 py-1 text-[11px] font-medium text-[#064E3B]"
                   >
                     {w} ×
                   </button>
@@ -179,12 +179,12 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
             {saving ? 'Saving...' : 'Save Security Preferences'}
           </button>
 
-          <div className="border-t border-[#DCE5DF] pt-4 space-y-2.5">
+          <div className="border-t border-[#244438] pt-4 space-y-2.5">
             <button
               type="button"
               disabled={exporting}
               onClick={handleExport}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE5DF] py-2.5 text-xs font-semibold text-[#064E3B] hover:bg-[#F5F7F5]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#244438] py-2.5 text-xs font-semibold text-[#064E3B] hover:bg-[#0B1411]"
             >
               <Download className="h-4 w-4" />
               {exporting ? 'Preparing archive...' : 'Export My Personal Data (JSON)'}
@@ -194,12 +194,12 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/30 py-2.5 text-xs font-semibold text-red-300 hover:bg-red-500/12"
               >
                 <Trash2 className="h-4 w-4" /> Request Account Deletion
               </button>
             ) : (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-900">
+              <div className="rounded-xl border border-red-500/30 bg-red-500/12 p-3 text-red-900">
                 <p className="font-semibold">Confirm Deletion Notice</p>
                 <p className="mt-1 text-[11px] leading-relaxed">
                   Automated server-side Firebase Auth deletion requires Blaze Admin IAM. Click below to sign out safely and submit a deletion request to your platform administrator.
@@ -216,7 +216,7 @@ export function SettingsSecurityModal({ open, onClose }: SettingsSecurityModalPr
                   >
                     Sign Out & Confirm Notice
                   </button>
-                  <button type="button" onClick={() => setConfirmDelete(false)} className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-[11px]">
+                  <button type="button" onClick={() => setConfirmDelete(false)} className="rounded-lg border border-red-500/30 bg-[#12221B]/90 px-3 py-1.5 text-[11px]">
                     Cancel
                   </button>
                 </div>

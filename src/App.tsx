@@ -548,7 +548,7 @@ function VeloReelsApp() {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white"
+          className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
         >
           <button
             type="button"
@@ -563,11 +563,11 @@ function VeloReelsApp() {
           </button>
 
           {sharedPostState.loading ? (
-            <div className="p-12 text-center text-sm text-[#68756E]">Loading shared post...</div>
+            <div className="p-12 text-center text-sm text-[#94A3B8]">Loading shared post...</div>
           ) : sharedPostState.unavailable || !sharedPostState.post ? (
             <div className="p-10 text-center">
-              <h3 className="font-display text-base font-bold text-[#123C32]">Post unavailable</h3>
-              <p className="mt-1.5 text-xs text-[#68756E]">
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">Post unavailable</h3>
+              <p className="mt-1.5 text-xs text-[#94A3B8]">
                 This post may have been deleted, made private, or you may not have access to view it.
               </p>
             </div>
@@ -608,16 +608,16 @@ function VeloReelsApp() {
                     size="sm"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#123C32] hover:underline">
+                    <p className="text-sm font-semibold text-[#F8FAFC] hover:underline">
                       {sharedPostState.post.authorDisplayName}
                     </p>
-                    <p className="text-xs text-[#68756E]">
+                    <p className="text-xs text-[#94A3B8]">
                       @{sharedPostState.post.authorUsername} · {formatTimestamp(sharedPostState.post.createdAt)}
                     </p>
                   </div>
                 </button>
                 {sharedPostState.post.overlayText && (
-                  <h3 className="mt-3 text-sm font-semibold text-[#123C32]">
+                  <h3 className="mt-3 text-sm font-semibold text-[#F8FAFC]">
                     {sharedPostState.post.overlayText}
                   </h3>
                 )}
@@ -626,8 +626,8 @@ function VeloReelsApp() {
                     {sharedPostState.post.caption}
                   </p>
                 )}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2EF] pt-3">
-                  <span className="font-mono text-[11px] tabular-nums text-[#84928B]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#244438] pt-3">
+                  <span className="font-mono text-[11px] tabular-nums text-[#7C9289]">
                     {sharedPostState.post.tipsTotalCoins
                       ? `${sharedPostState.post.tipsTotalCoins.toLocaleString()} coins tipped`
                       : `${(sharedPostState.post.viewsCount || 0).toLocaleString()} views · ${(sharedPostState.post.sharesCount || 0).toLocaleString()} shares`}
@@ -636,7 +636,7 @@ function VeloReelsApp() {
                     <button
                       type="button"
                       onClick={() => setShareModalPost(sharedPostState.post)}
-                      className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#DCE5DF] bg-[#F5F7F5] px-3.5 text-xs font-semibold text-[#1769E8] transition-colors hover:bg-[#EAF1FF]"
+                      className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#244438] bg-[#0B1411] px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
                     >
                       <Share2 className="h-3.5 w-3.5" />
                       Share
@@ -650,9 +650,9 @@ function VeloReelsApp() {
                               ? setTipSharedPost(sharedPostState.post)
                               : setAuthModalOpen(true)
                           }
-                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D6B76A]/70 bg-[#FAF7EE] px-4 text-xs font-semibold text-[#9A782C] transition-colors hover:bg-[#F5F0E4]"
+                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#172B23]/85 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
                         >
-                          <Coins className="h-3.5 w-3.5 text-[#B89446]" />
+                          <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                           Tip creator
                         </button>
                       )}

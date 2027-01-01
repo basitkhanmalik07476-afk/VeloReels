@@ -1,15 +1,18 @@
-import type {
-  ButtonHTMLAttributes,
-  InputHTMLAttributes,
-  ReactNode,
-  TextareaHTMLAttributes,
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
 } from 'react';
 import { Loader2, type LucideIcon } from 'lucide-react';
 
 /* ---------------------------------------------------------------------------
- * VeloReels Unified Premium Design System Primitives
- * Emerald (#123C32) · Forest (#164B3D / #26845F) · Gold (#D6B76A / #B89446)
- * Electric Blue (#1769E8) · Soft White (#F5F7F5) · Neutral Gray (#DCE5DF)
+ * VeloReels 5-Principle Unified Design System Primitives
+ * Forest (#064E3B) · Emerald (#10B981) · Gold (#D4AF37) · Electric Blue (#2563EB)
+ * Dark Base (#0B1411) · Card Glass (#12221B) · Border (#244438)
  * --------------------------------------------------------------------------- */
 
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -141,17 +144,17 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const ICON_TONE_IDLE: Record<NonNullable<IconButtonProps['tone']>, string> = {
-  neutral: 'border-[#DCE5DF] bg-[#F5F7F5] text-[#123C32] hover:border-[#C3D4CA] hover:bg-[#EAF2ED]',
-  blue: 'border-[#DCE5DF] bg-[#F5F7F5] text-[#1769E8] hover:border-[#1769E8]/35 hover:bg-[#EAF1FF]',
-  gold: 'border-[#D6B76A]/45 bg-[#FAF6EC] text-[#9A782C] hover:border-[#B89446] hover:bg-[#F5F0E4]',
-  emerald: 'border-[#DCE5DF] bg-[#F5F7F5] text-[#123C32] hover:border-[#26845F]/35 hover:bg-[#EAF2ED]',
+  neutral: 'border-[#244438] bg-[#12221B]/80 text-[#F0FDF4] hover:border-[#10B981]/50 hover:bg-[#172B23]',
+  blue: 'border-[#244438] bg-[#12221B]/80 text-[#60A5FA] hover:border-[#2563EB]/55 hover:bg-[#2563EB]/15',
+  gold: 'border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#F3D986] hover:border-[#D4AF37]/65 hover:bg-[#D4AF37]/20',
+  emerald: 'border-[#244438] bg-[#12221B]/80 text-[#34D399] hover:border-[#10B981]/55 hover:bg-[#10B981]/15',
 };
 
 const ICON_TONE_ACTIVE: Record<NonNullable<IconButtonProps['tone']>, string> = {
-  neutral: 'border-[#26845F] bg-[#EAF2ED] text-[#123C32] ring-2 ring-[#26845F]/18',
-  blue: 'border-[#1769E8]/55 bg-[#EAF1FF] text-[#1769E8] ring-2 ring-[#1769E8]/18',
-  gold: 'border-[#B89446] bg-[#F5F0E4] text-[#8E6D28] ring-2 ring-[#D6B76A]/40',
-  emerald: 'border-[#26845F] bg-[#EAF2ED] text-[#123C32] ring-2 ring-[#26845F]/18',
+  neutral: 'border-[#10B981]/70 bg-[#10B981]/20 text-[#F8FAFC] ring-2 ring-[#10B981]/25',
+  blue: 'border-[#2563EB]/75 bg-[#2563EB]/25 text-[#93C5FD] ring-2 ring-[#2563EB]/25',
+  gold: 'border-[#D4AF37]/80 bg-[#D4AF37]/22 text-[#FBE6A2] ring-2 ring-[#D4AF37]/30',
+  emerald: 'border-[#10B981]/75 bg-[#10B981]/22 text-[#6EE7B7] ring-2 ring-[#10B981]/25',
 };
 
 export function IconButton({
@@ -248,11 +251,11 @@ export function NotificationBadge({
   if (count <= 0) return null;
   const palette =
     tone === 'gold'
-      ? 'bg-[#D6B76A] text-[#123C32]'
-      : 'bg-[#1769E8] text-white';
+      ? 'bg-[#D4AF37] text-[#022C22]'
+      : 'bg-[#2563EB] text-[#F8FAFC]';
   return (
     <span
-      className={`animate-checkin-pop inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 font-mono text-[10px] font-bold leading-none ring-2 ring-white tabular-nums ${palette} ${className}`}
+      className={`animate-checkin-pop inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 font-mono text-[10px] font-bold leading-none ring-2 ring-[#0B1411] tabular-nums ${palette} ${className}`}
     >
       {count > 9 ? '9+' : count}
     </span>
@@ -280,10 +283,10 @@ export function EmptyState({
 }: EmptyStateProps) {
   const iconWrap =
     tone === 'gold'
-      ? 'border-[#D6B76A]/55 bg-[#F5F0E4] text-[#9A782C]'
+      ? 'border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#F3D986]'
       : tone === 'neutral'
-      ? 'border-[#DCE5DF] bg-[#EEF2EF] text-[#68756E]'
-      : 'border-[#D8EAE0] bg-[#EAF2ED] text-[#123C32]';
+      ? 'border-[#244438] bg-[#172B23] text-[#94A3B8]'
+      : 'border-[#10B981]/35 bg-[#10B981]/12 text-[#34D399]';
 
   return (
     <div className="vr-card flex flex-col items-center justify-center px-6 py-12 text-center">
@@ -291,8 +294,8 @@ export function EmptyState({
         <Icon className="h-5 w-5" strokeWidth={1.85} />
       </div>
       <h3 className="vr-card-title mt-4">{title}</h3>
-      <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#68756E]">{description}</p>
-      {action && <div className="mt-5">{action}</div>}
+      <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+      {action && <div className="mt-6">{action}</div>}
     </div>
   );
 }
@@ -320,15 +323,15 @@ export function InputField({
       )}
       <input
         id={id}
-        className={`vr-input min-h-[42px] w-full px-3.5 text-sm ${
-          error ? 'border-[#C94A4A] focus:border-[#C94A4A] focus:ring-[#C94A4A]/15' : ''
+        className={`vr-input min-h-[42px] w-full px-4 text-sm ${
+          error ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20' : ''
         } ${className}`}
         {...rest}
       />
       {error ? (
-        <p className="text-xs font-medium text-[#C94A4A]">{error}</p>
+        <p className="text-xs font-medium text-[#FCA5A5]">{error}</p>
       ) : (
-        hint && <p className="text-xs text-[#68756E]">{hint}</p>
+        hint && <p className="text-xs text-[#94A3B8]">{hint}</p>
       )}
     </div>
   );
@@ -357,15 +360,15 @@ export function TextareaField({
       )}
       <textarea
         id={id}
-        className={`vr-input w-full px-3.5 py-2.5 text-sm ${
-          error ? 'border-[#C94A4A] focus:border-[#C94A4A] focus:ring-[#C94A4A]/15' : ''
+        className={`vr-input w-full px-4 py-2.5 text-sm ${
+          error ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20' : ''
         } ${className}`}
         {...rest}
       />
       {error ? (
-        <p className="text-xs font-medium text-[#C94A4A]">{error}</p>
+        <p className="text-xs font-medium text-[#FCA5A5]">{error}</p>
       ) : (
-        hint && <p className="text-xs text-[#68756E]">{hint}</p>
+        hint && <p className="text-xs text-[#94A3B8]">{hint}</p>
       )}
     </div>
   );
@@ -395,6 +398,53 @@ export function GhostButton({
       )}
       {children}
     </button>
+  );
+}
+
+export function AnimatedCounter({
+  value,
+  duration = 680,
+  className = '',
+  formatter,
+}: {
+  value: number;
+  duration?: number;
+  className?: string;
+  formatter?: (val: number) => string;
+}) {
+  const [display, setDisplay] = useState(value);
+  const prevRef = useRef(value);
+
+  useEffect(() => {
+    const start = prevRef.current;
+    prevRef.current = value;
+    if (start === value) {
+      setDisplay(value);
+      return;
+    }
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setDisplay(value);
+      return;
+    }
+    const startTime = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(start + (value - start) * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, duration]);
+
+  return (
+    <span className={`tabular-nums ${className}`}>
+      {formatter ? formatter(display) : display.toLocaleString()}
+    </span>
   );
 }
 

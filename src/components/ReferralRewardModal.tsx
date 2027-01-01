@@ -73,7 +73,7 @@ export function ReferralRewardModal({
       zIndexClass="z-[135]"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#D6B76A]/85 bg-white"
+        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#D4AF37]/85 bg-[#12221B]/90"
         onClick={(e) => e.stopPropagation()}
       >
         {!reducedMotion && (
@@ -92,7 +92,7 @@ export function ReferralRewardModal({
           </div>
         )}
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#123C32] via-[#175142] to-[#26845F] px-6 pb-8 pt-9 text-center text-white">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#175142] to-[#10B981] px-6 pb-8 pt-9 text-center text-white">
           <button
             type="button"
             onClick={onClose}
@@ -135,13 +135,13 @@ export function ReferralRewardModal({
         </div>
 
         <div className="relative space-y-4 px-6 py-6 text-center">
-          <div className="rounded-2xl border border-[#D6B76A]/65 bg-gradient-to-b from-[#FFF9E6] to-[#F7F0DB] px-4 py-4 shadow-inner">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A782C]">
+          <div className="rounded-2xl border border-[#D4AF37]/65 bg-gradient-to-b from-[#FFF9E6] to-[#F7F0DB] px-4 py-4 shadow-inner">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D986]">
               {isInviter ? 'Referral Bonus Ready' : 'Welcome Coins Ready'}
             </p>
-            <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#123C32]">
+            <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8FAFC]">
               +{animatedCoins.toLocaleString()}
-              <span className="ml-1.5 font-sans text-sm font-semibold text-[#B89446]">
+              <span className="ml-1.5 font-sans text-sm font-semibold text-[#D4AF37]">
                 coins
               </span>
             </p>
@@ -151,7 +151,7 @@ export function ReferralRewardModal({
             type="button"
             disabled={claiming}
             onClick={() => void onCollect()}
-            className="vr-btn-gold-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-[#123C32] disabled:opacity-70"
+            className="vr-btn-gold-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-[#F8FAFC] disabled:opacity-70"
           >
             {claiming ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -164,7 +164,7 @@ export function ReferralRewardModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-medium text-[#68756E] hover:text-[#123C32]"
+            className="text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC]"
           >
             Remind me later
           </button>

@@ -46,7 +46,7 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Customize Profile">
-      <div className="w-full max-w-lg overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl">
+      <div className="w-full max-w-lg overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 shadow-2xl sm:rounded-2xl">
         <div className="flex items-center justify-between bg-[#064E3B] px-5 py-4 text-white">
           <div className="flex items-center gap-2">
             <Palette className="h-4 w-4 text-[#D4AF37]" />
@@ -73,11 +73,11 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
                     disabled={!unlocked}
                     onClick={() => setFrame(item.id)}
                     className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-xs ${
-                      frame === item.id ? 'border-[#064E3B] bg-[#EAF2ED] font-semibold text-[#064E3B]' : 'border-[#DCE5DF] text-[#17251F]'
+                      frame === item.id ? 'border-[#064E3B] bg-[#172B23] font-semibold text-[#064E3B]' : 'border-[#244438] text-[#F0FDF4]'
                     } disabled:opacity-50`}
                   >
                     <span className="truncate">{item.label}</span>
-                    {!unlocked && <Lock className="h-3.5 w-3.5 shrink-0 text-[#68756E]" />}
+                    {!unlocked && <Lock className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />}
                   </button>
                 );
               })}
@@ -99,12 +99,12 @@ export function ProfileCustomizationModal({ open, onClose, onSaved }: ProfileCus
                       setAccent(item.accent);
                     }}
                     className={`flex items-center gap-3 rounded-xl border p-2.5 text-left text-xs ${
-                      theme === item.id ? 'border-[#064E3B] bg-[#EAF2ED] font-semibold' : 'border-[#DCE5DF]'
+                      theme === item.id ? 'border-[#064E3B] bg-[#172B23] font-semibold' : 'border-[#244438]'
                     } disabled:opacity-50`}
                   >
                     <span className={`h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br ${item.headerBg}`} />
                     <span className="flex-1 truncate">{item.label}</span>
-                    {!unlocked && <Lock className="h-3.5 w-3.5 text-[#68756E]" />}
+                    {!unlocked && <Lock className="h-3.5 w-3.5 text-[#94A3B8]" />}
                   </button>
                 );
               })}

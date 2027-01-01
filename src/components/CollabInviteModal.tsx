@@ -76,7 +76,7 @@ export function CollabInviteModal({ open, onClose, post }: CollabInviteModalProp
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Collaborations">
-      <div className="flex max-h-[84vh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white shadow-2xl sm:rounded-2xl">
+      <div className="flex max-h-[84vh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 shadow-2xl sm:rounded-2xl">
         <div className="flex items-center justify-between bg-[#064E3B] px-5 py-4 text-white">
           <div className="flex items-center gap-2">
             <Handshake className="h-4 w-4 text-[#D4AF37]" />
@@ -101,12 +101,12 @@ export function CollabInviteModal({ open, onClose, post }: CollabInviteModalProp
               />
               <div className="space-y-2">
                 {filtered.map((u) => (
-                  <div key={u.uid} className="flex items-center justify-between rounded-xl border border-[#DCE5DF] px-3 py-2">
+                  <div key={u.uid} className="flex items-center justify-between rounded-xl border border-[#244438] px-3 py-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Avatar src={u.avatarUrl} name={u.displayName} size="sm" />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[#17251F]">{u.displayName}</p>
-                        <p className="truncate text-[11px] text-[#68756E]">@{u.username}</p>
+                        <p className="truncate text-xs font-semibold text-[#F0FDF4]">{u.displayName}</p>
+                        <p className="truncate text-[11px] text-[#94A3B8]">@{u.username}</p>
                       </div>
                     </div>
                     <button
@@ -122,15 +122,15 @@ export function CollabInviteModal({ open, onClose, post }: CollabInviteModalProp
               </div>
             </>
           ) : invites.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#68756E]">No collaboration invites yet.</p>
+            <p className="py-8 text-center text-sm text-[#94A3B8]">No collaboration invites yet.</p>
           ) : (
             <div className="space-y-2.5">
               {invites.map((inv) => (
-                <div key={inv.id} className="rounded-xl border border-[#DCE5DF] p-3">
+                <div key={inv.id} className="rounded-xl border border-[#244438] p-3">
                   <p className="text-xs font-semibold text-[#064E3B]">
                     @{inv.inviterUsername} invited you to collaborate
                   </p>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-[#68756E]">{inv.captionPreview}</p>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-[#94A3B8]">{inv.captionPreview}</p>
                   {inv.status === 'pending' ? (
                     <div className="mt-2.5 flex gap-2">
                       <button
@@ -145,13 +145,13 @@ export function CollabInviteModal({ open, onClose, post }: CollabInviteModalProp
                         type="button"
                         disabled={busy}
                         onClick={() => handleRespond(inv, false)}
-                        className="rounded-lg border border-[#DCE5DF] px-3 py-1 text-[11px] font-medium text-[#68756E]"
+                        className="rounded-lg border border-[#244438] px-3 py-1 text-[11px] font-medium text-[#94A3B8]"
                       >
                         Decline
                       </button>
                     </div>
                   ) : (
-                    <p className="mt-2 text-[11px] font-semibold capitalize text-[#26845F]">{inv.status}</p>
+                    <p className="mt-2 text-[11px] font-semibold capitalize text-[#34D399]">{inv.status}</p>
                   )}
                 </div>
               ))}

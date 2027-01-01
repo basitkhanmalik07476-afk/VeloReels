@@ -192,12 +192,12 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
       aria-modal="true"
       aria-label={cfg.label}
     >
-      <div className="animate-modal-pop vr-shadow-modal flex max-h-[96vh] w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-lg sm:rounded-2xl">
+      <div className="animate-modal-pop vr-shadow-modal flex max-h-[96vh] w-full flex-col overflow-hidden border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] sm:max-w-lg sm:rounded-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-[#123C32]">{cfg.label}</h3>
-            <p className="mt-0.5 text-xs text-[#68756E]">
+            <h3 className="text-sm font-semibold tracking-tight text-[#F8FAFC]">{cfg.label}</h3>
+            <p className="mt-0.5 text-xs text-[#94A3B8]">
               {kind === 'avatar' ? '1:1 square · drag to reposition' : '16:9 banner · drag to reposition'}
             </p>
           </div>
@@ -205,7 +205,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
             type="button"
             onClick={onCancel}
             aria-label="Cancel crop"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] transition-colors hover:bg-[#EEF2EF] hover:text-[#123C32]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -227,7 +227,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
               onPointerCancel={handlePointerUp}
               onKeyDown={handleKeyDown}
               aria-label="Image crop area. Drag or use arrow keys to reposition."
-              className={`relative w-full cursor-grab select-none overflow-hidden touch-none border border-[#2C5B4D] bg-black active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-[#26845F]/40 ${
+              className={`relative w-full cursor-grab select-none overflow-hidden touch-none border border-[#2C5B4D] bg-black active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-[#10B981]/40 ${
  kind === 'avatar' ? 'max-w-[300px] aspect-square rounded-xl' : 'aspect-video rounded-xl'
  }`}
             >
@@ -261,7 +261,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
               {/* Subtle crop guide overlay */}
               {kind === 'avatar' ? (
                 <div
-                  className="pointer-events-none absolute inset-0 rounded-full border border-[#D6B76A]/85"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-[#D4AF37]/85"
                   style={{ boxShadow: '0 0 0 9999px rgba(11, 26, 22, 0.62)' }}
                 />
               ) : (
@@ -294,7 +294,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
                 value={zoom}
                 onChange={(e) => setZoom(Number(e.target.value))}
                 aria-label="Zoom level"
-                className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-[#2C5B4D] accent-[#1769E8]"
+                className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-[#2C5B4D] accent-[#2563EB]"
               />
               <button
                 type="button"
@@ -318,11 +318,11 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-2.5 border-t border-[#DCE5DF] bg-[#FAF9F5] px-5 py-4">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#244438] bg-[#14271F]/88 px-5 py-4">
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[40px] rounded-lg border border-[#DCE5DF] px-5 text-xs font-medium text-[#68756E] transition-colors hover:bg-[#EEF2EF] hover:text-[#123C32]"
+            className="min-h-[40px] rounded-lg border border-[#244438] px-5 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC]"
           >
             Cancel
           </button>
@@ -330,7 +330,7 @@ export function ImageCropModal({ imageSrc, kind, onCancel, onConfirm }: ImageCro
             type="button"
             onClick={() => void handleConfirm()}
             disabled={!natSize || exporting || Boolean(loadError)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#123C32] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-45"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#064E3B] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-45"
           >
             <Check className="h-3.5 w-3.5" />
             {exporting ? 'Processing...' : 'Confirm crop'}
@@ -428,9 +428,9 @@ export function CameraCaptureModal({ kind, onCancel, onCapture }: CameraCaptureM
       aria-modal="true"
       aria-label="Take photo"
     >
-      <div className="animate-modal-pop vr-shadow-modal flex w-full flex-col overflow-hidden border border-[#DCE5DF] bg-white text-[#17251F] sm:max-w-lg sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
-          <h3 className="text-sm font-semibold text-[#123C32]">
+      <div className="animate-modal-pop vr-shadow-modal flex w-full flex-col overflow-hidden border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] sm:max-w-lg sm:rounded-2xl">
+        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
+          <h3 className="text-sm font-semibold text-[#F8FAFC]">
             {kind === 'avatar' ? 'Take profile photo' : 'Take cover photo'}
           </h3>
           <button
@@ -440,7 +440,7 @@ export function CameraCaptureModal({ kind, onCancel, onCapture }: CameraCaptureM
               onCancel();
             }}
             aria-label="Close camera"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] hover:bg-[#EEF2EF] hover:text-[#123C32]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] hover:bg-[#162821] hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -460,11 +460,11 @@ export function CameraCaptureModal({ kind, onCancel, onCapture }: CameraCaptureM
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#DCE5DF] bg-[#FAF9F5] px-5 py-4">
+        <div className="flex items-center justify-between border-t border-[#244438] bg-[#14271F]/88 px-5 py-4">
           <button
             type="button"
             onClick={() => setFacingMode((m) => (m === 'user' ? 'environment' : 'user'))}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#DCE5DF] px-4 text-xs font-medium text-[#17251F] hover:bg-[#EEF2EF]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#F0FDF4] hover:bg-[#162821]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Flip
@@ -473,7 +473,7 @@ export function CameraCaptureModal({ kind, onCancel, onCapture }: CameraCaptureM
             type="button"
             onClick={handleSnap}
             disabled={!ready || Boolean(error)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#123C32] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-40"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#064E3B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-40"
           >
             <Camera className="h-4 w-4" />
             Capture

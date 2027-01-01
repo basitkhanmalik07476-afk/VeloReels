@@ -678,19 +678,19 @@ export function ProfileView({
   if (!ownProfile && isViewingSelf) {
     return (
       <div className="animate-view-in mx-auto max-w-md px-4 py-20 text-center">
-        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#DCE5DF] bg-white">
+        <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#244438] bg-[#12221B]/90">
           <Avatar name="Creator" size="lg" />
         </div>
-        <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-[#123C32]">
+        <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">
           Your creator profile
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#68756E]">
+        <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
           Sign in to manage your profile, view uploaded reels and saved bookmarks, and track your coin balance.
         </p>
         <button
           type="button"
           onClick={onOpenAuth}
-          className="mt-6 min-h-[44px] rounded-full bg-[#123C32] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#164B3D]"
+          className="mt-6 min-h-[44px] rounded-full bg-[#064E3B] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#064E3B]"
         >
           Sign in with Google
         </button>
@@ -703,7 +703,7 @@ export function ProfileView({
       <div className="mx-auto max-w-3xl">
         <div className="vr-skeleton h-44 w-full sm:h-52" />
         <div className="flex flex-col items-center px-6 pb-10">
-          <div className="vr-skeleton -mt-14 h-28 w-28 rounded-full border-4 border-[#F5F7F5]" />
+          <div className="vr-skeleton -mt-14 h-28 w-28 rounded-full border-4 border-[#0B1411]" />
           <div className="vr-skeleton mt-4 h-6 w-40 rounded-md" />
           <div className="vr-skeleton mt-2 h-4 w-24 rounded-md" />
         </div>
@@ -714,13 +714,13 @@ export function ProfileView({
   if (loadError) {
     return (
       <div className="animate-view-in mx-auto max-w-md px-4 py-20 text-center">
-        <h1 className="font-display text-xl font-bold text-[#123C32]">Unable to load profile</h1>
-        <p className="mt-2 text-sm text-[#68756E]">{loadError}</p>
+        <h1 className="font-display text-xl font-bold text-[#F8FAFC]">Unable to load profile</h1>
+        <p className="mt-2 text-sm text-[#94A3B8]">{loadError}</p>
         <div className="mt-6 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => setReloadTick((t) => t + 1)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#123C32] px-6 text-xs font-semibold text-white hover:bg-[#164B3D]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#064E3B] px-6 text-xs font-semibold text-white hover:bg-[#064E3B]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -729,7 +729,7 @@ export function ProfileView({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#DCE5DF] bg-white px-5 text-xs font-semibold text-[#123C32] hover:bg-[#EAF2ED]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#244438] bg-[#12221B]/90 px-5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#172B23]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
@@ -743,18 +743,18 @@ export function ProfileView({
   if (notFound || !viewedProfile) {
     return (
       <div className="animate-view-in mx-auto max-w-md px-4 py-20 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#DCE5DF] bg-white text-[#68756E]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#244438] bg-[#12221B]/90 text-[#94A3B8]">
           <Avatar name="?" size="md" />
         </div>
-        <h1 className="mt-5 font-display text-xl font-bold text-[#123C32]">Profile not found</h1>
-        <p className="mt-2 text-sm text-[#68756E]">
+        <h1 className="mt-5 font-display text-xl font-bold text-[#F8FAFC]">Profile not found</h1>
+        <p className="mt-2 text-sm text-[#94A3B8]">
           This account may have been removed or the username link may be outdated.
         </p>
         {onBack && (
           <button
             type="button"
             onClick={onBack}
-            className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#123C32] px-6 text-xs font-semibold text-white hover:bg-[#164B3D]"
+            className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#064E3B] px-6 text-xs font-semibold text-white hover:bg-[#064E3B]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Home
@@ -778,7 +778,7 @@ export function ProfileView({
   const avatarStoryState = getUserStoryState(viewedProfile.uid);
 
   return (
-    <div className="animate-view-in mx-auto min-h-screen max-w-3xl bg-[#F5F7F5] pb-16">
+    <div className="animate-view-in mx-auto min-h-screen max-w-3xl bg-[#0B1411] pb-16">
       {/* Profile Cover with Subtle Emerald Diagonal Pattern & Top Actions */}
       <div className="relative h-44 w-full overflow-hidden sm:h-52 lg:rounded-b-2xl">
         {viewedProfile.coverUrl ? (
@@ -801,7 +801,7 @@ export function ProfileView({
             type="button"
             onClick={openEdit}
             aria-label="Change cover image"
-            className="absolute bottom-3 right-4 z-10 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#DCE5DF]/80 bg-white/90 px-3 text-[11px] font-semibold text-[#123C32] shadow-sm transition-colors hover:bg-white"
+            className="absolute bottom-3 right-4 z-10 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#244438]/80 bg-[#12221B]/92 px-3 text-[11px] font-semibold text-[#F8FAFC] shadow-sm transition-colors hover:bg-[#12221B]/90"
           >
             <Camera className="h-3 w-3" />
             <span className="hidden sm:inline">Edit cover</span>
@@ -814,7 +814,7 @@ export function ProfileView({
             type="button"
             onClick={() => onBack?.()}
             aria-label="Go back"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE5DF]/80 bg-white/90 text-[#123C32] shadow-sm backdrop-blur-xs transition-colors hover:bg-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#244438]/80 bg-[#12221B]/92 text-[#F8FAFC] shadow-sm backdrop-blur-xs transition-colors hover:bg-[#12221B]/90"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -824,30 +824,30 @@ export function ProfileView({
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-label="Profile options"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE5DF]/80 bg-white/90 text-[#123C32] shadow-sm backdrop-blur-xs transition-colors hover:bg-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#244438]/80 bg-[#12221B]/92 text-[#F8FAFC] shadow-sm backdrop-blur-xs transition-colors hover:bg-[#12221B]/90"
             >
               <MoreHorizontal className="h-4 w-4" />
             </button>
 
             {menuOpen && (
-              <div className="animate-view-in vr-shadow-md absolute right-0 top-12 z-30 w-52 overflow-hidden rounded-xl border border-[#DCE5DF] bg-white py-1 text-left text-xs text-[#17251F]">
+              <div className="animate-view-in vr-shadow-md absolute right-0 top-12 z-30 w-52 overflow-hidden rounded-xl border border-[#244438] bg-[#12221B]/90 py-1 text-left text-xs text-[#F0FDF4]">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
                     setShareProfileOpen(true);
                   }}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                 >
-                  <Share2 className="h-3.5 w-3.5 text-[#1769E8]" />
+                  <Share2 className="h-3.5 w-3.5 text-[#60A5FA]" />
                   Share profile
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleCopyProfileLink()}
-                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                 >
-                  {copiedLink ? <Check className="h-3.5 w-3.5 text-[#26845F]" /> : <Copy className="h-3.5 w-3.5 text-[#68756E]" />}
+                  {copiedLink ? <Check className="h-3.5 w-3.5 text-[#34D399]" /> : <Copy className="h-3.5 w-3.5 text-[#94A3B8]" />}
                   Copy profile link
                 </button>
                 {isViewingSelf ? (
@@ -858,9 +858,9 @@ export function ProfileView({
                         setMenuOpen(false);
                         setAnalyticsOpen(true);
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      <BarChart3 className="h-3.5 w-3.5 text-[#26845F]" />
+                      <BarChart3 className="h-3.5 w-3.5 text-[#34D399]" />
                       Creator analytics
                     </button>
                     <button
@@ -869,7 +869,7 @@ export function ProfileView({
                         setMenuOpen(false);
                         setCustomizeOpen(true);
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
                       <Palette className="h-3.5 w-3.5 text-[#D4AF37]" />
                       Style
@@ -880,7 +880,7 @@ export function ProfileView({
                         setMenuOpen(false);
                         setCloseFriendsOpen(true);
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
                       <Heart className="h-3.5 w-3.5 text-[#10B981]" />
                       Close Friends
@@ -891,9 +891,9 @@ export function ProfileView({
                         setMenuOpen(false);
                         setSecurityOpen(true);
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      <Shield className="h-3.5 w-3.5 text-[#1769E8]" />
+                      <Shield className="h-3.5 w-3.5 text-[#60A5FA]" />
                       Security
                     </button>
                     <button
@@ -902,17 +902,17 @@ export function ProfileView({
                         setMenuOpen(false);
                         setRecentModalOpen(true);
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      <Clock className="h-3.5 w-3.5 text-[#68756E]" />
+                      <Clock className="h-3.5 w-3.5 text-[#94A3B8]" />
                       Recently viewed
                     </button>
                     <button
                       type="button"
                       onClick={openEdit}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      <Edit3 className="h-3.5 w-3.5 text-[#68756E]" />
+                      <Edit3 className="h-3.5 w-3.5 text-[#94A3B8]" />
                       Edit profile
                     </button>
                     <button
@@ -921,19 +921,19 @@ export function ProfileView({
                         setMenuOpen(false);
                         onNavigateWallet();
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      <Coins className="h-3.5 w-3.5 text-[#B89446]" />
+                      <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                       Rewards & coins
                     </button>
-                    <div className="my-1 border-t border-[#DCE5DF]" />
+                    <div className="my-1 border-t border-[#244438]" />
                     <button
                       type="button"
                       onClick={() => {
                         setMenuOpen(false);
                         void logout();
                       }}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#C94A4A] hover:bg-[#C94A4A]/5"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#FCA5A5] hover:bg-[#C94A4A]/5"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       Sign out
@@ -941,19 +941,19 @@ export function ProfileView({
                   </>
                 ) : ownProfile ? (
                   <>
-                    <div className="my-1 border-t border-[#DCE5DF]" />
+                    <div className="my-1 border-t border-[#244438]" />
                     <button
                       type="button"
                       onClick={() => void handleToggleMute()}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#EAF2ED]"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
                     >
-                      {isMuted ? <Volume2 className="h-3.5 w-3.5 text-[#26845F]" /> : <VolumeX className="h-3.5 w-3.5 text-[#68756E]" />}
+                      {isMuted ? <Volume2 className="h-3.5 w-3.5 text-[#34D399]" /> : <VolumeX className="h-3.5 w-3.5 text-[#94A3B8]" />}
                       {isMuted ? 'Unmute creator' : 'Mute creator'}
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleToggleBlock()}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#C94A4A] hover:bg-[#C94A4A]/5"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#FCA5A5] hover:bg-[#C94A4A]/5"
                     >
                       <Ban className="h-3.5 w-3.5" />
                       {isBlocked ? 'Unblock user' : 'Block user'}
@@ -961,7 +961,7 @@ export function ProfileView({
                     <button
                       type="button"
                       onClick={() => void handleReportUser()}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#C94A4A] hover:bg-[#C94A4A]/5"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#FCA5A5] hover:bg-[#C94A4A]/5"
                     >
                       <Flag className="h-3.5 w-3.5" />
                       Report user
@@ -983,19 +983,19 @@ export function ProfileView({
               <button
                 type="button"
                 onClick={() => void handleOpenFollowList('followers')}
-                className="vr-focus rounded-lg px-2 py-0.5 transition-colors hover:bg-[#EAF2ED]"
+                className="vr-focus rounded-lg px-2 py-0.5 transition-colors hover:bg-[#172B23]"
               >
-                <p className="font-mono text-base font-bold tabular-nums text-[#123C32] sm:text-xl">
+                <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
                   {formatCompactNumber(viewedProfile.followersCount)}
                 </p>
-                <p className="text-[11px] text-[#68756E] sm:text-xs">Followers</p>
+                <p className="text-[11px] text-[#94A3B8] sm:text-xs">Followers</p>
               </button>
             ) : (
               <>
-                <p className="font-mono text-base font-bold tabular-nums text-[#123C32] sm:text-xl">
+                <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
                   {formatCompactNumber(viewedProfile.followersCount)}
                 </p>
-                <p className="text-[11px] text-[#68756E] sm:text-xs">Followers</p>
+                <p className="text-[11px] text-[#94A3B8] sm:text-xs">Followers</p>
               </>
             )}
           </div>
@@ -1020,8 +1020,8 @@ export function ProfileView({
                     storyRing={avatarStoryState}
                     className={`h-20 w-20 sm:h-28 sm:w-28 ${
                       avatarStoryState === 'none'
-                        ? 'border-4 border-[#F5F7F5] ring-2 ring-[#D6B76A]/45'
-                        : 'ring-4 ring-[#F5F7F5]'
+                        ? 'border-4 border-[#0B1411] ring-2 ring-[#D4AF37]/45'
+                        : 'ring-4 ring-[#0B1411]'
                     } transition-opacity group-hover:opacity-95`}
                   />
                 </button>
@@ -1029,7 +1029,7 @@ export function ProfileView({
                   type="button"
                   onClick={openEdit}
                   aria-label="Change profile photo"
-                  className="absolute bottom-0.5 right-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-[#DCE5DF] bg-white text-[#123C32] shadow-sm transition-transform hover:scale-105 sm:bottom-1 sm:right-1"
+                  className="absolute bottom-0.5 right-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-[#244438] bg-[#12221B]/90 text-[#F8FAFC] shadow-sm transition-transform hover:scale-105 sm:bottom-1 sm:right-1"
                 >
                   <Camera className="h-3.5 w-3.5" />
                 </button>
@@ -1046,7 +1046,7 @@ export function ProfileView({
                   name={viewedProfile.displayName}
                   size="xl"
                   storyRing={avatarStoryState}
-                  className="h-20 w-20 ring-4 ring-[#F5F7F5] sm:h-28 sm:w-28"
+                  className="h-20 w-20 ring-4 ring-[#0B1411] sm:h-28 sm:w-28"
                 />
               </button>
             ) : (
@@ -1054,23 +1054,23 @@ export function ProfileView({
                 src={viewedProfile.avatarUrl}
                 name={viewedProfile.displayName}
                 size="xl"
-                className="relative z-10 -mt-10 h-20 w-20 border-4 border-[#F5F7F5] ring-2 ring-[#D6B76A]/45 sm:-mt-14 sm:h-28 sm:w-28"
+                className="relative z-10 -mt-10 h-20 w-20 border-4 border-[#0B1411] ring-2 ring-[#D4AF37]/45 sm:-mt-14 sm:h-28 sm:w-28"
               />
             )}
           </div>
 
           <div className="pb-1.5 text-center sm:pb-2">
-            <p className="font-mono text-base font-bold tabular-nums text-[#123C32] sm:text-xl">
+            <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC] sm:text-xl">
               {formatCompactNumber(viewedProfile.postsCount)}
             </p>
-            <p className="text-[11px] text-[#68756E] sm:text-xs">Posts</p>
+            <p className="text-[11px] text-[#94A3B8] sm:text-xs">Posts</p>
           </div>
         </div>
 
         {/* Display Name, Handle, Badges, Bio */}
         <div className="mt-4">
           <div className="flex flex-wrap items-center justify-center gap-1.5">
-            <h1 className="break-words font-display text-xl font-bold tracking-tight text-[#123C32] sm:text-2xl">
+            <h1 className="break-words font-display text-xl font-bold tracking-tight text-[#F8FAFC] sm:text-2xl">
               {viewedProfile.displayName}
             </h1>
             <TierBadge
@@ -1080,13 +1080,13 @@ export function ProfileView({
               interactive
             />
             {viewedProfile.isVerified && (
-              <BadgeCheck className="h-4.5 w-4.5 text-[#1769E8]" aria-label="Verified creator" />
+              <BadgeCheck className="h-4.5 w-4.5 text-[#60A5FA]" aria-label="Verified creator" />
             )}
             {viewedProfile.isPrivate && (
-              <Lock className="h-3.5 w-3.5 text-[#68756E]" aria-label="Private account" />
+              <Lock className="h-3.5 w-3.5 text-[#94A3B8]" aria-label="Private account" />
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[#68756E]">
+          <p className="mt-0.5 text-sm text-[#94A3B8]">
             @{viewedProfile.username}
           </p>
 
@@ -1099,7 +1099,7 @@ export function ProfileView({
                 <button
                   type="button"
                   onClick={() => setTierModalOpen(true)}
-                  className="vr-focus inline-flex items-center gap-1 rounded-full border border-[#D6B76A]/65 bg-[#FAF7EE] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#8E6D28] transition-colors hover:bg-[#F5F0E4]"
+                  className="vr-focus inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/65 bg-[#172B23]/85 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
                 >
                   View Tier Progress
                 </button>
@@ -1108,27 +1108,27 @@ export function ProfileView({
           )}
 
           {viewedProfile.bio && (
-            <p className="mx-auto mt-3 max-w-md break-words text-sm leading-relaxed text-[#17251F]/80">
+            <p className="mx-auto mt-3 max-w-md break-words text-sm leading-relaxed text-[#F0FDF4]/80">
               {viewedProfile.bio}
             </p>
           )}
 
           {/* Secondary quiet inline stats */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#68756E]">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#94A3B8]">
             {isViewingSelf ? (
               <button
                 type="button"
                 onClick={() => void handleOpenFollowList('following')}
-                className="hover:text-[#123C32] hover:underline"
+                className="hover:text-[#F8FAFC] hover:underline"
               >
-                <strong className="font-mono font-semibold tabular-nums text-[#123C32]">
+                <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
                   {formatCompactNumber(viewedProfile.followingCount)}
                 </strong>{' '}
                 Following
               </button>
             ) : (
               <span>
-                <strong className="font-mono font-semibold tabular-nums text-[#123C32]">
+                <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
                   {formatCompactNumber(viewedProfile.followingCount)}
                 </strong>{' '}
                 Following
@@ -1136,7 +1136,7 @@ export function ProfileView({
             )}
             <span aria-hidden="true">·</span>
             <span>
-              <strong className="font-mono font-semibold tabular-nums text-[#123C32]">
+              <strong className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
                 {formatCompactNumber(viewedProfile.likesCount)}
               </strong>{' '}
               Likes
@@ -1147,7 +1147,7 @@ export function ProfileView({
                 <button
                   type="button"
                   onClick={onNavigateWallet}
-                  className="inline-flex items-center gap-1 font-mono font-semibold tabular-nums text-[#9A782C] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono font-semibold tabular-nums text-[#F3D986] hover:underline"
                 >
                   <Coins className="h-3 w-3" />
                   {formatCompactNumber(wallet.availableCoins)} coins
@@ -1165,8 +1165,8 @@ export function ProfileView({
               onClick={() => void handleFollowToggle()}
               className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border px-6 text-xs font-semibold transition-colors ${
                 isFollowing
-                  ? 'border-[#C3D4CA] bg-[#EAF2ED] text-[#123C32]'
-                  : 'border-[#123C32] bg-[#123C32] text-white hover:bg-[#164B3D]'
+                  ? 'border-[#2F5A4A] bg-[#172B23] text-[#F8FAFC]'
+                  : 'border-[#10B981]/35 bg-[#064E3B] text-white hover:bg-[#064E3B]'
               }`}
             >
               {isFollowing ? <UserCheck className="h-3.5 w-3.5" /> : <UserPlus className="h-3.5 w-3.5" />}
@@ -1175,7 +1175,7 @@ export function ProfileView({
             <button
               type="button"
               onClick={handleMessageCreator}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#1769E8]/30 bg-[#EAF1FF] px-5 text-xs font-semibold text-[#1769E8] transition-colors hover:bg-[#DCE9FF]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               Message
@@ -1183,7 +1183,7 @@ export function ProfileView({
             <button
               type="button"
               onClick={() => (ownProfile ? setGiftModalOpen(true) : onOpenAuth())}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#FAF7EE] px-4 text-xs font-semibold text-[#8E6D28] transition-colors hover:bg-[#F5F0E4]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#172B23]/85 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
             >
               <Gift className="h-3.5 w-3.5 text-[#D4AF37]" />
               Send Gift
@@ -1192,7 +1192,7 @@ export function ProfileView({
               type="button"
               onClick={() => setShareProfileOpen(true)}
               aria-label="Share profile"
-              className="flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#DCE5DF] bg-white text-[#1769E8] transition-colors hover:bg-[#EAF1FF]"
+              className="flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#244438] bg-[#12221B]/90 text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
             >
               <Share2 className="h-3.5 w-3.5" />
             </button>
@@ -1203,13 +1203,13 @@ export function ProfileView({
       {/* Respect Private Account Permissions for Other Visitors */}
       {!isViewingSelf && viewedProfile.isPrivate ? (
         <section className="vr-card mx-5 mt-8 px-6 py-16 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#DCE5DF] bg-[#EAF2ED]">
-            <Lock className="h-5 w-5 text-[#123C32]" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#244438] bg-[#172B23]">
+            <Lock className="h-5 w-5 text-[#F8FAFC]" />
           </div>
-          <h2 className="mt-4 text-sm font-semibold text-[#123C32]">
+          <h2 className="mt-4 text-sm font-semibold text-[#F8FAFC]">
             This account is private
           </h2>
-          <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#68756E]">
+          <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#94A3B8]">
             @{viewedProfile.username} has chosen to keep their posts, videos, and collections private.
           </p>
         </section>
@@ -1218,7 +1218,7 @@ export function ProfileView({
           {/* Horizontal Content Navigation Tabs */}
           <nav
             aria-label="Profile content tabs"
-            className="no-scrollbar mt-6 flex items-center justify-start gap-5 overflow-x-auto border-b border-[#DCE5DF] px-4 sm:justify-center sm:gap-10 sm:px-5"
+            className="no-scrollbar mt-6 flex items-center justify-start gap-5 overflow-x-auto border-b border-[#244438] px-4 sm:justify-center sm:gap-10 sm:px-5"
           >
         {([
           { id: 'videos' as ProfileTab, label: 'Videos', icon: Film, show: true },
@@ -1238,14 +1238,14 @@ export function ProfileView({
               }}
               className={`relative flex shrink-0 items-center gap-2 pb-3.5 text-sm font-medium transition-colors whitespace-nowrap ${
  active
- ? 'text-[#1769E8] font-semibold'
- : 'text-[#68756E] hover:text-[#123C32]'
+ ? 'text-[#60A5FA] font-semibold'
+ : 'text-[#94A3B8] hover:text-[#F8FAFC]'
  }`}
             >
               <Icon className="h-4 w-4" />
               <span>{tab.label}</span>
               {active && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-t-full bg-[#1769E8]" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-t-full bg-[#2563EB]" />
               )}
             </button>
           );
@@ -1257,11 +1257,11 @@ export function ProfileView({
         {activeTab === 'collections' && !activeCollection ? (
           filteredCollections.length === 0 ? (
             <div className="py-16 text-center">
-              <FolderOpen className="mx-auto h-6 w-6 text-[#68756E]" />
-              <p className="mt-3 text-sm font-semibold text-[#123C32]">
+              <FolderOpen className="mx-auto h-6 w-6 text-[#94A3B8]" />
+              <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
                 No collections yet
               </p>
-              <p className="mt-1 text-xs text-[#68756E]">
+              <p className="mt-1 text-xs text-[#94A3B8]">
                 Add #hashtags when publishing or save bookmarks to organize content into collections.
               </p>
             </div>
@@ -1272,9 +1272,9 @@ export function ProfileView({
                   key={col.id}
                   type="button"
                   onClick={() => setOpenCollectionId(col.id)}
-                  className="vr-shadow group overflow-hidden rounded-xl border border-[#DCE5DF] bg-white text-left transition-colors hover:border-[#26845F]/50"
+                  className="vr-shadow group overflow-hidden rounded-xl border border-[#244438] bg-[#12221B]/90 text-left transition-colors hover:border-[#10B981]/50"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#123C32]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#064E3B]">
                     {col.coverUrl ? (
                       <img
                         src={col.coverUrl}
@@ -1284,16 +1284,16 @@ export function ProfileView({
                       />
                     ) : (
                       <div className="cover-diagonal-pattern flex h-full w-full items-center justify-center">
-                        <FolderOpen className="h-6 w-6 text-[#B89446]" />
+                        <FolderOpen className="h-6 w-6 text-[#D4AF37]" />
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A16]/75 via-transparent to-transparent" />
                   </div>
                   <div className="px-3.5 py-2.5">
-                    <p className="truncate text-sm font-semibold text-[#123C32]">
+                    <p className="truncate text-sm font-semibold text-[#F8FAFC]">
                       {col.title}
                     </p>
-                    <p className="font-mono text-xs tabular-nums text-[#68756E]">
+                    <p className="font-mono text-xs tabular-nums text-[#94A3B8]">
                       {col.posts.length} {col.posts.length === 1 ? 'item' : 'items'}
                     </p>
                   </div>
@@ -1304,7 +1304,7 @@ export function ProfileView({
         ) : (
           <>
             {activeTab === 'saved' && isViewingSelf && (
-              <div className="mb-4 rounded-2xl border border-[#DCE5DF] bg-white p-3.5">
+              <div className="mb-4 rounded-2xl border border-[#244438] bg-[#12221B]/90 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
                     <button
@@ -1312,8 +1312,8 @@ export function ProfileView({
                       onClick={() => setActiveSavedColId('all')}
                       className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                         activeSavedColId === 'all'
-                          ? 'border-[#123C32] bg-[#123C32] text-white'
-                          : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#4F6159] hover:bg-[#EAF2ED]'
+                          ? 'border-[#10B981]/35 bg-[#064E3B] text-white'
+                          : 'border-[#244438] bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]'
                       }`}
                     >
                       All ({savedPosts.length})
@@ -1335,14 +1335,14 @@ export function ProfileView({
                             <button
                               type="button"
                               onClick={() => void handleRenameCollection(col.id)}
-                              className="rounded-full bg-[#123C32] px-2 py-1 text-[10px] font-semibold text-white"
+                              className="rounded-full bg-[#064E3B] px-2 py-1 text-[10px] font-semibold text-white"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setRenamingColId(null)}
-                              className="rounded-full bg-[#F5F7F5] px-2 py-1 text-[10px] text-[#68756E]"
+                              className="rounded-full bg-[#0B1411] px-2 py-1 text-[10px] text-[#94A3B8]"
                             >
                               Cancel
                             </button>
@@ -1356,8 +1356,8 @@ export function ProfileView({
                             onClick={() => setActiveSavedColId(col.id)}
                             className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                               active
-                                ? 'border-[#123C32] bg-[#123C32] text-white'
-                                : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#4F6159] hover:bg-[#EAF2ED]'
+                                ? 'border-[#10B981]/35 bg-[#064E3B] text-white'
+                                : 'border-[#244438] bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]'
                             }`}
                           >
                             {col.name} ({count})
@@ -1371,7 +1371,7 @@ export function ProfileView({
                                   setRenamingColId(col.id);
                                   setRenameValue(col.name);
                                 }}
-                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#68756E] hover:bg-[#EAF2ED] hover:text-[#123C32]"
+                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#94A3B8] hover:bg-[#172B23] hover:text-[#F8FAFC]"
                               >
                                 <Edit3 className="h-3 w-3" />
                               </button>
@@ -1379,7 +1379,7 @@ export function ProfileView({
                                 type="button"
                                 aria-label="Delete collection"
                                 onClick={() => void handleDeleteCollection(col.id)}
-                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#68756E] hover:bg-[#FCECEB] hover:text-[#C94A4A]"
+                                className="flex h-6 w-6 items-center justify-center rounded-full text-[#94A3B8] hover:bg-[#FCECEB] hover:text-[#FCA5A5]"
                               >
                                 <Trash2 className="h-3 w-3" />
                               </button>
@@ -1397,12 +1397,12 @@ export function ProfileView({
                     onChange={(e) => setNewCollectionName(e.target.value)}
                     maxLength={50}
                     placeholder="New private collection name..."
-                    className="vr-input min-w-0 flex-1 rounded-full bg-[#F5F7F5] px-3.5 py-1.5 text-xs"
+                    className="vr-input min-w-0 flex-1 rounded-full bg-[#0B1411] px-3.5 py-1.5 text-xs"
                   />
                   <button
                     type="submit"
                     disabled={!newCollectionName.trim()}
-                    className="vr-focus inline-flex shrink-0 items-center gap-1 rounded-full bg-[#123C32] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#164B3D] disabled:opacity-45"
+                    className="vr-focus inline-flex shrink-0 items-center gap-1 rounded-full bg-[#064E3B] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-45"
                   >
                     <FolderPlus className="h-3.5 w-3.5" />
                     Add
@@ -1416,12 +1416,12 @@ export function ProfileView({
                 <button
                   type="button"
                   onClick={() => setOpenCollectionId(null)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1769E8] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#60A5FA] hover:underline"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   All collections
                 </button>
-                <span className="text-xs font-semibold text-[#123C32]">
+                <span className="text-xs font-semibold text-[#F8FAFC]">
                   {activeCollection.title}
                 </span>
               </div>
@@ -1429,14 +1429,14 @@ export function ProfileView({
 
             {displayedPosts.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="text-sm font-semibold text-[#123C32]">
+                <p className="text-sm font-semibold text-[#F8FAFC]">
                   {activeTab === 'saved'
                     ? 'No saved posts yet'
                     : activeTab === 'videos'
                     ? 'No videos uploaded yet'
                     : 'No photos uploaded yet'}
                 </p>
-                <p className="mt-1 text-xs text-[#68756E]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   {activeTab === 'saved'
                     ? 'Posts you bookmark remain private here.'
                     : 'Published uploads will appear in this grid.'}
@@ -1449,7 +1449,7 @@ export function ProfileView({
                     key={post.id}
                     type="button"
                     onClick={() => setSelectedPost(post)}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-[#123C32] text-left sm:rounded-xl"
+                    className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-[#064E3B] text-left sm:rounded-xl"
                   >
                     {(() => {
                       const imgSrc = (post.thumbnailUrl || (post.mediaType !== 'reel' ? post.mediaUrl : '')).trim();
@@ -1486,7 +1486,7 @@ export function ProfileView({
                     })()}
                     <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 to-transparent" />
                     {post.pinned && (
-                      <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#123C32]/90 px-2 py-0.5 text-[10px] font-semibold text-[#D6B76A]">
+                      <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#064E3B]/90 px-2 py-0.5 text-[10px] font-semibold text-[#D4AF37]">
                         <Pin className="h-2.5 w-2.5" />
                         Pinned
                       </span>
@@ -1501,7 +1501,7 @@ export function ProfileView({
                         {formatCompactNumber(post.viewsCount)}
                       </span>
                       {isViewingSelf && post.moderationStatus !== 'approved' && (
-                        <span className="text-[10px] capitalize text-[#D6B76A]">
+                        <span className="text-[10px] capitalize text-[#D4AF37]">
                           {post.moderationStatus}
                         </span>
                       )}
@@ -1523,7 +1523,7 @@ export function ProfileView({
           onClick={() => setSelectedPost(null)}
         >
           <div
-            className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white"
+            className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1556,16 +1556,16 @@ export function ProfileView({
                 )}
               </div>
             ) : null}
-            <div className="flex items-start justify-between gap-4 p-4 text-[#17251F]">
+            <div className="flex items-start justify-between gap-4 p-4 text-[#F0FDF4]">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#123C32]">@{selectedPost.authorUsername}</p>
+                <p className="text-sm font-semibold text-[#F8FAFC]">@{selectedPost.authorUsername}</p>
                 {selectedPost.overlayText && (
-                  <p className="mt-1 text-sm font-semibold text-[#17251F]">{selectedPost.overlayText}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#F0FDF4]">{selectedPost.overlayText}</p>
                 )}
                 {selectedPost.caption && (
-                  <p className="mt-1 text-xs leading-relaxed text-[#68756E]">{selectedPost.caption}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{selectedPost.caption}</p>
                 )}
-                <p className="mt-2 font-mono text-[11px] tabular-nums text-[#84928B]">
+                <p className="mt-2 font-mono text-[11px] tabular-nums text-[#7C9289]">
                   {formatCompactNumber(selectedPost.viewsCount)} views · {formatCompactNumber(selectedPost.likesCount)} reactions
                   {selectedPost.tipsTotalCoins
                     ? ` · ${formatCompactNumber(selectedPost.tipsTotalCoins)} coins tipped`
@@ -1579,9 +1579,9 @@ export function ProfileView({
                     type="button"
                     onClick={() => (ownProfile ? setTipPost(selectedPost) : onOpenAuth())}
                     aria-label="Tip creator"
-                    className="inline-flex h-9 items-center gap-1 rounded-full border border-[#D6B76A]/70 bg-[#FAF7EE] px-3 text-xs font-semibold text-[#9A782C] transition-colors hover:bg-[#F5F0E4]"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-[#D4AF37]/70 bg-[#172B23]/85 px-3 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
                   >
-                    <Coins className="h-3.5 w-3.5 text-[#B89446]" />
+                    <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                     Tip
                   </button>
                 )}
@@ -1589,7 +1589,7 @@ export function ProfileView({
                   type="button"
                   onClick={() => setSharePost(selectedPost)}
                   aria-label="Share post"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5DF] text-[#1769E8] transition-colors hover:bg-[#EAF1FF]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#244438] text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
                 >
                   <Share2 className="h-4 w-4" />
                 </button>
@@ -1597,23 +1597,23 @@ export function ProfileView({
                   type="button"
                   onClick={() => void handleToggleSaveInModal(selectedPost)}
                   aria-label={savedIds.has(selectedPost.id) ? 'Remove bookmark' : 'Save post'}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE5DF] text-[#1769E8] transition-colors hover:bg-[#EAF1FF]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#244438] text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
                 >
                   <Bookmark
                     className={`h-4 w-4 ${
-                      savedIds.has(selectedPost.id) ? 'fill-[#B89446] text-[#B89446]' : ''
+                      savedIds.has(selectedPost.id) ? 'fill-[#D4AF37] text-[#D4AF37]' : ''
                     }`}
                   />
                 </button>
               </div>
             </div>
             {isViewingSelf && savedIds.has(selectedPost.id) && savedCollections.length > 0 && (
-              <div className="flex items-center justify-between gap-2 border-t border-[#EEF2EF] px-4 py-2 text-xs">
-                <span className="font-medium text-[#68756E]">Collection:</span>
+              <div className="flex items-center justify-between gap-2 border-t border-[#244438] px-4 py-2 text-xs">
+                <span className="font-medium text-[#94A3B8]">Collection:</span>
                 <select
                   value={savedCollectionMap[selectedPost.id] || ''}
                   onChange={(e) => void handleAssignPostCollection(selectedPost.id, e.target.value)}
-                  className="vr-input rounded-full bg-[#F5F7F5] px-3 py-1 text-xs font-medium text-[#123C32]"
+                  className="vr-input rounded-full bg-[#0B1411] px-3 py-1 text-xs font-medium text-[#F8FAFC]"
                 >
                   <option value="">All Bookmarks</option>
                   {savedCollections.map((c) => (
@@ -1625,25 +1625,25 @@ export function ProfileView({
               </div>
             )}
             {ownProfile?.uid === selectedPost.authorUid && (
-              <div className="flex items-center justify-end gap-2 border-t border-[#EEF2EF] px-4 py-2.5">
+              <div className="flex items-center justify-end gap-2 border-t border-[#244438] px-4 py-2.5">
                 <button
                   type="button"
                   onClick={() => void handleTogglePin(selectedPost)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D6B76A]/55 bg-[#FAF7EE] px-3.5 text-xs font-semibold text-[#8E6D28] hover:bg-[#F5F0E4]"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/55 bg-[#172B23]/85 px-3.5 text-xs font-semibold text-[#F3D986] hover:bg-[#D4AF37]/14"
                 >
                   <Pin className="h-3.5 w-3.5" /> {selectedPost.pinned ? 'Unpin' : 'Pin'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditPost(selectedPost)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#DCE5DF] bg-[#F5F7F5] px-4 text-xs font-semibold text-[#123C32] hover:bg-[#EAF2ED]"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#244438] bg-[#0B1411] px-4 text-xs font-semibold text-[#F8FAFC] hover:bg-[#172B23]"
                 >
                   <Edit3 className="h-3.5 w-3.5" /> Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeletingPost(selectedPost)}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#C94A4A]/30 bg-[#FCECEB] px-4 text-xs font-semibold text-[#C94A4A] hover:brightness-95"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#C94A4A]/30 bg-[#FCECEB] px-4 text-xs font-semibold text-[#FCA5A5] hover:brightness-95"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Delete
                 </button>
@@ -1686,16 +1686,16 @@ export function ProfileView({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="animate-modal-pop vr-shadow-modal flex max-h-[75vh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white"
+          className="animate-modal-pop vr-shadow-modal flex max-h-[75vh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
         >
-          <div className="flex items-center justify-between border-b border-[#DCE5DF] px-4 py-3.5">
-            <h3 className="font-display text-base font-bold capitalize text-[#123C32]">
+          <div className="flex items-center justify-between border-b border-[#244438] px-4 py-3.5">
+            <h3 className="font-display text-base font-bold capitalize text-[#F8FAFC]">
               {followModalType}
             </h3>
             <button
               type="button"
               onClick={() => setFollowModalType(null)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F5] text-[#4F6159] hover:bg-[#EAF2ED]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1708,11 +1708,11 @@ export function ProfileView({
                 ))}
               </div>
             ) : followList.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#68756E]">
+              <p className="py-8 text-center text-xs text-[#94A3B8]">
                 No {followModalType} to show yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#EEF2EF]">
+              <div className="divide-y divide-[#244438]">
                 {followList.map((u) => (
                   <button
                     key={u.uid}
@@ -1721,11 +1721,11 @@ export function ProfileView({
                       setFollowModalType(null);
                       onViewCreator?.(u.uid);
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-[#F5F7F5]"
+                    className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-[#0B1411]"
                   >
                     <Avatar src={u.avatarUrl} name={u.displayName} size="sm" />
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#123C32]">
+                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#F8FAFC]">
                         <span className="truncate">{u.displayName}</span>
                         <TierBadge
                           tier={u.activeTier || getUserTier(u.uid)}
@@ -1733,9 +1733,9 @@ export function ProfileView({
                           size="xs"
                           interactive={false}
                         />
-                        {u.isVerified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1769E8]" />}
+                        {u.isVerified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />}
                       </p>
-                      <p className="truncate text-xs text-[#68756E]">@{u.username}</p>
+                      <p className="truncate text-xs text-[#94A3B8]">@{u.username}</p>
                     </div>
                   </button>
                 ))}
@@ -1755,16 +1755,16 @@ export function ProfileView({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="animate-modal-pop vr-shadow-modal flex max-h-[75vh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white"
+          className="animate-modal-pop vr-shadow-modal flex max-h-[75vh] w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
         >
-          <div className="flex items-center justify-between border-b border-[#DCE5DF] px-4 py-3.5">
-            <h3 className="font-display text-base font-bold text-[#123C32]">Recently viewed</h3>
+          <div className="flex items-center justify-between border-b border-[#244438] px-4 py-3.5">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">Recently viewed</h3>
             <div className="flex items-center gap-1.5">
               {recentProfiles.length > 0 && (
                 <button
                   type="button"
                   onClick={handleClearRecentProfiles}
-                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#C94A4A] hover:bg-[#FCECEB]"
+                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#FCA5A5] hover:bg-[#FCECEB]"
                 >
                   Clear
                 </button>
@@ -1772,7 +1772,7 @@ export function ProfileView({
               <button
                 type="button"
                 onClick={() => setRecentModalOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F5] text-[#4F6159] hover:bg-[#EAF2ED]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1780,11 +1780,11 @@ export function ProfileView({
           </div>
           <div className="flex-1 overflow-y-auto p-3">
             {recentProfiles.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#68756E]">
+              <p className="py-8 text-center text-xs text-[#94A3B8]">
                 Profiles you visit appear here privately on this device.
               </p>
             ) : (
-              <div className="divide-y divide-[#EEF2EF]">
+              <div className="divide-y divide-[#244438]">
                 {recentProfiles.map((u) => (
                   <button
                     key={u.uid}
@@ -1793,15 +1793,15 @@ export function ProfileView({
                       setRecentModalOpen(false);
                       onViewCreator?.(u.uid);
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-[#F5F7F5]"
+                    className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left hover:bg-[#0B1411]"
                   >
                     <Avatar src={u.avatarUrl} name={u.displayName} size="sm" />
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#123C32]">
+                      <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#F8FAFC]">
                         <span className="truncate">{u.displayName}</span>
                         <TierBadge tier={getUserTier(u.uid)} tierConfigs={tiers} size="xs" interactive={false} />
                       </p>
-                      <p className="truncate text-xs text-[#68756E]">@{u.username}</p>
+                      <p className="truncate text-xs text-[#94A3B8]">@{u.username}</p>
                     </div>
                   </button>
                 ))}
@@ -1833,9 +1833,9 @@ export function ProfileView({
             return (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="animate-modal-pop vr-shadow-modal w-full max-w-2xl overflow-hidden rounded-3xl border border-[#DCE5DF] bg-white"
+                className="animate-modal-pop vr-shadow-modal w-full max-w-2xl overflow-hidden rounded-3xl border border-[#244438] bg-[#12221B]/90"
               >
-                <div className="flex items-center justify-between border-b border-[#DCE5DF] bg-[#123C32] px-5 py-4 text-white">
+                <div className="flex items-center justify-between border-b border-[#244438] bg-[#064E3B] px-5 py-4 text-white">
                   <div className="flex items-center gap-3">
                     <TierBadge tier={evaluated.current.id} tierConfigs={tiers} size="lg" interactive={false} />
                     <div>
@@ -1870,8 +1870,8 @@ export function ProfileView({
                           key={req.label}
                           className={`rounded-xl border p-3 text-center ${
                             req.met
-                              ? 'border-[#26845F]/40 bg-[#EAF2ED] text-[#123C32]'
-                              : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#4F6159]'
+                              ? 'border-[#10B981]/40 bg-[#172B23] text-[#F8FAFC]'
+                              : 'border-[#244438] bg-[#0B1411] text-[#CBD5E1]'
                           }`}
                         >
                           <p className="text-[10.5px] font-semibold uppercase tracking-wide">{req.label}</p>
@@ -1889,7 +1889,7 @@ export function ProfileView({
                         setTierModalOpen(false);
                         onNavigateWallet();
                       }}
-                      className="min-h-[38px] rounded-full bg-[#123C32] px-5 text-xs font-semibold text-white hover:bg-[#164B3D]"
+                      className="min-h-[38px] rounded-full bg-[#064E3B] px-5 text-xs font-semibold text-white hover:bg-[#064E3B]"
                     >
                       Open Rewards Hub
                     </button>

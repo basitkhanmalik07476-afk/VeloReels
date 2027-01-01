@@ -39,12 +39,12 @@ export function TierProgressionLine({
           {/* Connecting baseline track */}
           <div
             aria-hidden="true"
-            className="absolute left-12 right-12 top-[28px] h-1.5 -translate-y-1/2 rounded-full bg-[#DCE5DF]"
+            className="absolute left-12 right-12 top-[28px] h-1.5 -translate-y-1/2 rounded-full bg-[#244438]"
           />
           {/* Animated filled emerald-to-gold progress connector */}
           <div
             aria-hidden="true"
-            className="absolute left-12 top-[28px] h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#26845F] via-[#D6B76A] to-[#B89446] transition-all duration-700 ease-out"
+            className="absolute left-12 top-[28px] h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#10B981] via-[#D4AF37] to-[#B89124] transition-all duration-700 ease-out"
             style={{ width: `calc((100% - 6rem) * ${completedSegmentPct / 100})` }}
           />
 
@@ -65,10 +65,10 @@ export function TierProgressionLine({
                   <div
                     className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 transition-all ${
                       isCurrent
-                        ? 'scale-105 border-[#D6B76A] bg-white shadow-[0_6px_22px_rgba(214,183,106,0.42)] ring-4 ring-[#D6B76A]/22'
+                        ? 'scale-105 border-[#D4AF37] bg-[#12221B]/90 shadow-[0_6px_22px_rgba(214,183,106,0.42)] ring-4 ring-[#D4AF37]/22'
                         : isCompleted
-                        ? 'border-[#26845F] bg-[#EAF2ED] shadow-xs'
-                        : 'border-[#DCE5DF] bg-[#F5F7F5] opacity-65 grayscale-[0.55]'
+                        ? 'border-[#10B981] bg-[#172B23] shadow-xs'
+                        : 'border-[#244438] bg-[#0B1411] opacity-65 grayscale-[0.55]'
                     }`}
                   >
                     <TierBadgeArtwork
@@ -80,7 +80,7 @@ export function TierProgressionLine({
                     {isCompleted && !isCurrent && (
                       <span
                         aria-label="Completed"
-                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#26845F] text-white ring-2 ring-white"
+                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981] text-white ring-2 ring-[#0B1411]"
                       >
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
@@ -88,7 +88,7 @@ export function TierProgressionLine({
                     {isLocked && (
                       <span
                         aria-label="Locked"
-                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#68756E] text-white ring-2 ring-white"
+                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#334155] text-white ring-2 ring-[#0B1411]"
                       >
                         <Lock className="h-2.5 w-2.5" strokeWidth={2.5} />
                       </span>
@@ -99,10 +99,10 @@ export function TierProgressionLine({
                   <span
                     className={`mt-2 text-[11px] font-bold uppercase tracking-wide ${
                       isCurrent
-                        ? 'text-[#123C32]'
+                        ? 'text-[#F8FAFC]'
                         : isCompleted
-                        ? 'text-[#26845F]'
-                        : 'text-[#84928B]'
+                        ? 'text-[#34D399]'
+                        : 'text-[#7C9289]'
                     }`}
                   >
                     {tier.shortName}
@@ -110,15 +110,15 @@ export function TierProgressionLine({
 
                   {/* Status / Requirement caption */}
                   {isCurrent ? (
-                    <span className="mt-1 inline-block rounded-full border border-[#D6B76A]/70 bg-[#FAF3DC] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#8E6D28]">
+                    <span className="mt-1 inline-block rounded-full border border-[#D4AF37]/70 bg-[#FAF3DC] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#F3D986]">
                       Current Tier
                     </span>
                   ) : isCompleted ? (
-                    <span className="mt-0.5 text-[10px] font-semibold text-[#26845F]">
+                    <span className="mt-0.5 text-[10px] font-semibold text-[#34D399]">
                       Completed
                     </span>
                   ) : (
-                    <span className="mt-0.5 font-mono text-[9.5px] tabular-nums text-[#84928B]">
+                    <span className="mt-0.5 font-mono text-[9.5px] tabular-nums text-[#7C9289]">
                       {formatCompactNumber(tier.minCoinsEarned)}c
                       {tier.minReferrals > 0 ? ` · ${tier.minReferrals}r` : ''}
                     </span>
@@ -131,7 +131,7 @@ export function TierProgressionLine({
       </div>
 
       {/* Scroll hint on narrow screens */}
-      <p className="mt-1 text-center text-[10.5px] text-[#84928B] sm:hidden">
+      <p className="mt-1 text-center text-[10.5px] text-[#7C9289] sm:hidden">
         Swipe horizontally to view all 7 tiers
       </p>
     </div>

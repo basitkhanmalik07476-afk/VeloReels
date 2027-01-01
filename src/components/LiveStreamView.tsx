@@ -80,7 +80,7 @@ export function LiveStreamView() {
       </div>
 
       {!liveConfigured && (
-        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">
+        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-500/12 p-4 text-xs text-amber-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <div>
             <p className="font-semibold">Live Video Provider Not Configured</p>
@@ -186,7 +186,7 @@ export function LiveStreamView() {
       )}
 
       {sessions.length === 0 ? (
-        <div className="rounded-2xl border border-[#DCE5DF] bg-white p-12 text-center text-sm text-[#68756E]">
+        <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-12 text-center text-sm text-[#94A3B8]">
           No live sessions scheduled yet.
         </div>
       ) : (
@@ -196,16 +196,16 @@ export function LiveStreamView() {
               key={s.id}
               type="button"
               onClick={() => openSession(s)}
-              className="rounded-2xl border border-[#DCE5DF] bg-white p-4 text-left transition-all hover:border-[#064E3B]"
+              className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4 text-left transition-all hover:border-[#064E3B]"
             >
               <div className="flex items-center justify-between text-[10px] font-semibold uppercase">
-                <span className={`rounded-full px-2 py-0.5 ${s.status === 'live' ? 'bg-rose-100 text-rose-700' : 'bg-[#EAF2ED] text-[#064E3B]'}`}>
+                <span className={`rounded-full px-2 py-0.5 ${s.status === 'live' ? 'bg-rose-100 text-rose-700' : 'bg-[#172B23] text-[#064E3B]'}`}>
                   {s.status.replace('_', ' ')}
                 </span>
-                <span className="text-[#68756E]">{s.category}</span>
+                <span className="text-[#94A3B8]">{s.category}</span>
               </div>
               <p className="mt-2.5 font-display text-sm font-bold text-[#064E3B]">{s.title}</p>
-              <p className="mt-1 text-xs text-[#68756E]">@{s.hostUsername} · {s.reactionsCount || 0} reactions</p>
+              <p className="mt-1 text-xs text-[#94A3B8]">@{s.hostUsername} · {s.reactionsCount || 0} reactions</p>
             </button>
           ))}
         </div>
@@ -213,7 +213,7 @@ export function LiveStreamView() {
 
       {createOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-md rounded-t-2xl border border-[#DCE5DF] bg-white p-5 sm:rounded-2xl">
+          <div className="w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 p-5 sm:rounded-2xl">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-display text-base font-bold text-[#064E3B]">Create Live Session</h2>
               <button type="button" onClick={() => setCreateOpen(false)}><X className="h-4 w-4" /></button>

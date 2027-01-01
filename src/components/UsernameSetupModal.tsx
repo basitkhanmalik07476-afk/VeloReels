@@ -166,15 +166,15 @@ export function UsernameSetupModal({
           aria-labelledby="setup-username-title"
         >
           <div
-            className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#DCE5DF] bg-white p-6 text-[#17251F] sm:rounded-2xl"
+            className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4] sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="setup-username-title" className="text-lg font-semibold tracking-tight text-[#123C32]">
+                <h2 id="setup-username-title" className="text-lg font-semibold tracking-tight text-[#F8FAFC]">
                   Choose Your Username
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#68756E]">
+                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
                   Pick a unique handle for your VeloReels profile. You can also skip and change it later.
                 </p>
               </div>
@@ -182,18 +182,18 @@ export function UsernameSetupModal({
                 type="button"
                 onClick={onSkip}
                 aria-label="Skip username setup"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCE5DF] text-[#68756E] transition-colors hover:bg-[#EEF2EF] hover:text-[#123C32]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-5">
-              <label htmlFor="setup-username-input" className="text-xs font-medium text-[#68756E]">
+              <label htmlFor="setup-username-input" className="text-xs font-medium text-[#94A3B8]">
                 Username
               </label>
               <div className="relative mt-1.5 flex items-center">
-                <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#84928B]" />
+                <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#7C9289]" />
                 <input
                   id="setup-username-input"
                   type="text"
@@ -207,26 +207,26 @@ export function UsernameSetupModal({
                   className="vr-input w-full py-2.5 pl-9 pr-10 font-mono text-sm"
                 />
                 {checking && (
-                  <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#1769E8]" />
+                  <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#60A5FA]" />
                 )}
                 {!checking && isChanged && isAvailable && (
-                  <Check className="absolute right-3 h-4 w-4 text-[#26845F]" />
+                  <Check className="absolute right-3 h-4 w-4 text-[#34D399]" />
                 )}
               </div>
 
               {statusError ? (
-                <p className="mt-1.5 text-xs text-[#C94A4A]">{statusError}</p>
+                <p className="mt-1.5 text-xs text-[#FCA5A5]">{statusError}</p>
               ) : isChanged && isAvailable ? (
-                <p className="mt-1.5 text-xs text-[#26845F]">
+                <p className="mt-1.5 text-xs text-[#34D399]">
                   @{trimmedLower} is available.
                 </p>
               ) : (
-                <p className="mt-1.5 text-xs text-[#84928B]">
+                <p className="mt-1.5 text-xs text-[#7C9289]">
                   3–24 characters · Letters, numbers, and underscores only.
                 </p>
               )}
 
-              <p className="mt-3 rounded-lg border border-[#DCE5DF] bg-[#FAF9F5] px-3 py-2.5 text-xs leading-relaxed text-[#68756E]">
+              <p className="mt-3 rounded-lg border border-[#244438] bg-[#14271F]/88 px-3 py-2.5 text-xs leading-relaxed text-[#94A3B8]">
                 You can change your username once every 30 days. Skipping keeps your handle unlocked until your first change.
               </p>
             </div>
@@ -236,7 +236,7 @@ export function UsernameSetupModal({
                 type="button"
                 onClick={onSkip}
                 disabled={saving}
-                className="min-h-[42px] flex-1 rounded-lg border border-[#DCE5DF] px-4 text-xs font-medium text-[#68756E] transition-colors hover:bg-[#EEF2EF] hover:text-[#123C32] disabled:opacity-40 sm:flex-none"
+                className="min-h-[42px] flex-1 rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40 sm:flex-none"
               >
                 Skip for now
               </button>
@@ -244,7 +244,7 @@ export function UsernameSetupModal({
                 type="button"
                 onClick={() => void handleContinue()}
                 disabled={saving || checking || (isChanged && Boolean(statusError))}
-                className="min-h-[42px] flex-1 rounded-lg bg-[#123C32] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#164B3D] disabled:opacity-40 sm:flex-none"
+                className="min-h-[42px] flex-1 rounded-lg bg-[#064E3B] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#064E3B] disabled:opacity-40 sm:flex-none"
               >
                 {isChanged ? 'Save Username' : `Keep @${profile.username}`}
               </button>

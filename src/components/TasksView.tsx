@@ -130,17 +130,17 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
   if (!profile) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D6B76A]/45 bg-[#F5F0E4] text-[#9A782C]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#D4AF37]/14 text-[#F3D986]">
           <Gift className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#123C32]">Tasks & Challenges</h1>
-        <p className="mt-2 text-sm text-[#68756E]">
+        <h1 className="mt-4 font-display text-2xl font-bold text-[#F8FAFC]">Tasks & Challenges</h1>
+        <p className="mt-2 text-sm text-[#94A3B8]">
           Sign in to complete daily challenges, claim your login bonus, and earn virtual coins.
         </p>
         <button
           type="button"
           onClick={onOpenAuth}
-          className="mt-6 min-h-[44px] rounded-xl bg-[#123C32] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#164B3D]"
+          className="mt-6 min-h-[44px] rounded-xl bg-[#064E3B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#064E3B]"
         >
           Sign in to start earning
         </button>
@@ -150,12 +150,12 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
 
   return (
     <div className="animate-view-in mx-auto max-w-5xl px-4 py-6 lg:px-8 lg:py-8">
-      <div className="flex flex-col gap-4 border-b border-[#DCE5DF] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#244438] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="vr-page-title sm:text-3xl">
             Tasks & Challenges
           </h1>
-          <p className="mt-1 text-sm text-[#68756E]">
+          <p className="mt-1 text-sm text-[#94A3B8]">
             Complete verified activities to earn promotional virtual coins.
           </p>
         </div>
@@ -166,8 +166,8 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
           onClick={() => void handleDailyClaim()}
           className={`vr-focus inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-xs font-semibold transition-all duration-150 ${
             dailyClaimedToday
-              ? 'border border-[#26845F]/35 bg-[#EAF2ED] text-[#164B3D]'
-              : 'vr-btn-gold-shimmer text-[#123C32]'
+              ? 'border border-[#10B981]/35 bg-[#172B23] text-[#E2F5EB]'
+              : 'vr-btn-gold-shimmer text-[#F8FAFC]'
           }`}
         >
           {dailyClaimedToday ? (
@@ -190,7 +190,7 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
       ) : tasks.length === 0 ? (
         <div className="vr-card mt-6 px-6 py-12 text-center">
           <p className="vr-card-title">No active tasks published yet</p>
-          <p className="mt-1 text-xs text-[#68756E]">
+          <p className="mt-1 text-xs text-[#94A3B8]">
             Administrators can create dynamic challenges or initialize starter tasks from the Admin Dashboard.
           </p>
         </div>
@@ -206,23 +206,23 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#68756E]">
+                      <p className="text-xs text-[#94A3B8]">
                         {task.category.charAt(0).toUpperCase() + task.category.slice(1)} · {task.dailyLimit ? 'Daily' : 'One-time'} · Target {task.targetCount}
                       </p>
-                      <h2 className="mt-1 font-display text-lg font-semibold text-[#123C32]">{task.title}</h2>
+                      <h2 className="mt-1 font-display text-lg font-semibold text-[#F8FAFC]">{task.title}</h2>
                     </div>
-                    <span className="flex shrink-0 items-center gap-1 rounded-lg border border-[#D6B76A]/45 bg-[#F5F0E4] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#9A782C]">
+                    <span className="flex shrink-0 items-center gap-1 rounded-lg border border-[#D4AF37]/45 bg-[#D4AF37]/14 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#F3D986]">
                       <Coins className="h-3.5 w-3.5" strokeWidth={1.9} />
                       +{task.rewardCoins}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-[#68756E]">
+                  <p className="mt-2 text-sm text-[#94A3B8]">
                     {task.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#DCE5DF] pt-4">
-                  <span className="text-xs text-[#84928B]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#244438] pt-4">
+                  <span className="text-xs text-[#7C9289]">
                     Ends {task.endDate}
                   </span>
                   <button
@@ -231,7 +231,7 @@ export function TasksView({ onOpenAuth }: TasksViewProps) {
                     onClick={() => void handleClaimTask(task)}
                     className={`vr-focus inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold transition-all duration-150 ${
                       done
-                        ? 'border border-[#26845F]/30 bg-[#EAF2ED] text-[#164B3D]'
+                        ? 'border border-[#10B981]/30 bg-[#172B23] text-[#E2F5EB]'
                         : 'vr-btn-primary disabled:opacity-60'
                     }`}
                   >

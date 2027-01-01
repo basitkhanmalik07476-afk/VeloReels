@@ -63,7 +63,7 @@ export function AuthGateModal({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#DCE5DF] bg-white sm:rounded-2xl">
+      <div className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 sm:rounded-2xl">
         <div className="relative h-44 w-full overflow-hidden bg-[#064E3B]">
           <img
             src={ASSET_IMAGES.heroStudio}
@@ -98,17 +98,17 @@ export function AuthGateModal({
         </div>
 
         <div className="space-y-5 p-6">
-          <div className="grid grid-cols-3 gap-3 border-b border-[#DCE5DF] pb-5 text-center text-xs text-[#68756E]">
+          <div className="grid grid-cols-3 gap-3 border-b border-[#244438] pb-5 text-center text-xs text-[#94A3B8]">
             <div className="flex flex-col items-center gap-1.5">
-              <Film className="h-4 w-4 text-[#1769E8]" />
+              <Film className="h-4 w-4 text-[#60A5FA]" />
               <span>15–45s Reels</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <Gift className="h-4 w-4 text-[#9A782C]" />
+              <Gift className="h-4 w-4 text-[#F3D986]" />
               <span>Virtual Coins</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-[#26845F]" />
+              <ShieldCheck className="h-4 w-4 text-[#34D399]" />
               <span>Verified Feed</span>
             </div>
           </div>
@@ -116,7 +116,7 @@ export function AuthGateModal({
           <div>
             <label
               htmlFor="referral-code-input"
-              className="block text-xs font-medium text-[#68756E]"
+              className="block text-xs font-medium text-[#94A3B8]"
             >
               Invite or Referral Code (optional)
             </label>
@@ -137,13 +137,13 @@ export function AuthGateModal({
                 type="button"
                 onClick={handleCheckReferral}
                 disabled={checkingRef || referralCode.length < 6}
-                className="shrink-0 rounded-lg border border-[#1769E8]/30 bg-[#EAF1FF] px-3.5 py-2.5 text-xs font-semibold text-[#1769E8] transition-colors hover:bg-[#DDE9FF] disabled:opacity-50"
+                className="shrink-0 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 py-2.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#DDE9FF] disabled:opacity-50"
               >
                 {checkingRef ? 'Checking' : 'Verify'}
               </button>
             </div>
             {refFeedback && (
-              <p className="mt-1.5 text-xs text-[#68756E]">{refFeedback}</p>
+              <p className="mt-1.5 text-xs text-[#94A3B8]">{refFeedback}</p>
             )}
           </div>
 
@@ -151,7 +151,7 @@ export function AuthGateModal({
             type="button"
             onClick={handleSignIn}
             disabled={signingIn}
-            className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-full bg-[#123C32] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#164B3D] active:scale-[0.99] disabled:opacity-60"
+            className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-full bg-[#064E3B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#064E3B] active:scale-[0.99] disabled:opacity-60"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -174,7 +174,7 @@ export function AuthGateModal({
             {signingIn ? 'Signing in...' : 'Continue with Google'}
           </button>
 
-          <p className="text-center text-xs leading-relaxed text-[#84928B]">
+          <p className="text-center text-xs leading-relaxed text-[#7C9289]">
             Coins are virtual promotional points with no cash withdrawal in this release.
           </p>
         </div>

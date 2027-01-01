@@ -39,13 +39,13 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#F5F7F5] p-6 text-[#17251F]">
-          <div className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-2xl border border-[#DCE5DF] bg-white p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C94A4A]/20 bg-[#FDF2F2] text-[#C94A4A]">
+        <div className="flex min-h-screen items-center justify-center bg-[#0B1411] p-6 text-[#F0FDF4]">
+          <div className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-2xl border border-[#244438] bg-[#12221B]/90 p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C94A4A]/20 bg-[#EF4444]/14 text-[#FCA5A5]">
               <AlertTriangle className="h-6 w-6" strokeWidth={1.9} />
             </div>
-            <h1 className="mt-4 font-display text-xl font-bold text-[#123C32]">Something went wrong</h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#68756E]">{this.state.message}</p>
+            <h1 className="mt-4 font-display text-xl font-bold text-[#F8FAFC]">Something went wrong</h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{this.state.message}</p>
             <button
               type="button"
               onClick={this.handleReload}

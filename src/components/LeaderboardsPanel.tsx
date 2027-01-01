@@ -81,11 +81,11 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
   if (config && !config.enabled) {
     return (
       <div className="vr-card p-10 text-center">
-        <Trophy className="mx-auto h-9 w-9 text-[#84928B]" />
-        <h3 className="mt-3 font-display text-base font-bold text-[#123C32]">
+        <Trophy className="mx-auto h-9 w-9 text-[#7C9289]" />
+        <h3 className="mt-3 font-display text-base font-bold text-[#F8FAFC]">
           Leaderboards Paused
         </h3>
-        <p className="mt-1 text-xs text-[#68756E]">
+        <p className="mt-1 text-xs text-[#94A3B8]">
           Rankings are temporarily disabled by administrators. Check back soon!
         </p>
       </div>
@@ -99,15 +99,15 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
       {/* Header & Timeframe Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#123C32]">
+          <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
             Community Leaderboards
           </h2>
-          <p className="mt-0.5 text-xs text-[#68756E]">
+          <p className="mt-0.5 text-xs text-[#94A3B8]">
             Live rankings powered by verified VeloReels activity
           </p>
         </div>
 
-        <div className="inline-flex rounded-full border border-[#DCE5DF] bg-white p-1">
+        <div className="inline-flex rounded-full border border-[#244438] bg-[#12221B]/90 p-1">
           {TIMEFRAMES.map((tf) => {
             const active = timeframe === tf.id;
             return (
@@ -117,8 +117,8 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
                 onClick={() => setTimeframe(tf.id)}
                 className={`vr-focus rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'bg-[#123C32] text-white'
-                    : 'text-[#68756E] hover:text-[#123C32]'
+                    ? 'bg-[#064E3B] text-white'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
                 {tf.label}
@@ -140,11 +140,11 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
               onClick={() => setCategory(cat.id)}
               className={`vr-focus inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-[#D6B76A] bg-[#FAF3DC] text-[#123C32]'
-                  : 'border-[#DCE5DF] bg-white text-[#4F6159] hover:bg-[#EAF2ED]'
+                  ? 'border-[#D4AF37] bg-[#FAF3DC] text-[#F8FAFC]'
+                  : 'border-[#244438] bg-[#12221B]/90 text-[#CBD5E1] hover:bg-[#172B23]'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#B89446]' : 'text-[#68756E]'}`} />
+              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#D4AF37]' : 'text-[#94A3B8]'}`} />
               {cat.label}
             </button>
           );
@@ -161,37 +161,37 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
           </div>
         ) : entries.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <Medal className="mx-auto h-8 w-8 text-[#84928B]" />
-            <p className="mt-2.5 text-sm font-semibold text-[#123C32]">
+            <Medal className="mx-auto h-8 w-8 text-[#7C9289]" />
+            <p className="mt-2.5 text-sm font-semibold text-[#F8FAFC]">
               No rankings yet for this window
             </p>
-            <p className="mt-1 text-xs text-[#68756E]">
+            <p className="mt-1 text-xs text-[#94A3B8]">
               {category === 'referrals'
                 ? 'Referral totals are privacy-scoped for non-admin accounts or no referrals qualified in this timeframe yet.'
                 : 'Try switching to Monthly or start creating, engaging, and inviting friends!'}
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-[#EEF2EF]">
+          <ul className="divide-y divide-[#244438]">
             {entries.map((entry, idx) => {
               const rank = idx + 1;
               const isMe = currentUid && entry.uid === currentUid;
               const rankStyle =
                 rank === 1
-                  ? 'border-[#D6B76A] bg-[#FAF3DC] text-[#8E6D28]'
+                  ? 'border-[#D4AF37] bg-[#FAF3DC] text-[#F3D986]'
                   : rank === 2
                   ? 'border-[#BCC8D4] bg-[#EFF3F7] text-[#4B5A6B]'
                   : rank === 3
                   ? 'border-[#D8B398] bg-[#F7EFE9] text-[#8C532B]'
-                  : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#68756E]';
+                  : 'border-[#244438] bg-[#0B1411] text-[#94A3B8]';
 
               return (
                 <li key={entry.uid}>
                   <button
                     type="button"
                     onClick={() => onViewCreator?.(entry.uid)}
-                    className={`vr-focus flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F5F7F5] sm:px-5 ${
-                      isMe ? 'bg-[#EAF2ED]/65' : ''
+                    className={`vr-focus flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#0B1411] sm:px-5 ${
+                      isMe ? 'bg-[#172B23]' : ''
                     }`}
                   >
                     <span
@@ -208,30 +208,30 @@ export function LeaderboardsPanel({ onViewCreator, currentUid }: LeaderboardsPan
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-bold text-[#123C32]">
+                        <span className="truncate text-sm font-bold text-[#F8FAFC]">
                           {entry.displayName}
                         </span>
                         {entry.isVerified && (
-                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1769E8]" aria-label="Verified" />
+                          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-label="Verified" />
                         )}
                         <TierBadge tier={entry.activeTier} size="xs" interactive={false} />
                         {isMe && (
-                          <span className="rounded-full bg-[#123C32] px-2 py-0.5 text-[9.5px] font-semibold text-white">
+                          <span className="rounded-full bg-[#064E3B] px-2 py-0.5 text-[9.5px] font-semibold text-white">
                             You
                           </span>
                         )}
                       </div>
-                      <p className="truncate text-xs text-[#68756E]">
+                      <p className="truncate text-xs text-[#94A3B8]">
                         @{entry.username}
                         {entry.secondaryValue ? ` · ${entry.secondaryValue}` : ''}
                       </p>
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <p className="font-mono text-sm font-bold tabular-nums text-[#123C32]">
+                      <p className="font-mono text-sm font-bold tabular-nums text-[#F8FAFC]">
                         {formatCompactNumber(entry.score)}
                       </p>
-                      <p className="text-[10.5px] text-[#68756E]">{entry.metricLabel}</p>
+                      <p className="text-[10.5px] text-[#94A3B8]">{entry.metricLabel}</p>
                     </div>
                   </button>
                 </li>

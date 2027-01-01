@@ -128,7 +128,7 @@ export function AiCreatorAssistant({
   };
 
   return (
-    <div className="rounded-2xl border border-[#DCE5DF] bg-white p-4 shadow-xs">
+    <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4 shadow-xs">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#064E3B] text-[#D4AF37]">
@@ -136,10 +136,10 @@ export function AiCreatorAssistant({
           </span>
           <div>
             <h3 className="text-sm font-semibold text-[#064E3B]">AI Creator Assistant</h3>
-            <p className="text-[11px] text-[#68756E]">Powered by server-side Gemini</p>
+            <p className="text-[11px] text-[#94A3B8]">Powered by server-side Gemini</p>
           </div>
         </div>
-        <div className="flex gap-1 rounded-xl bg-[#F5F7F5] p-1">
+        <div className="flex gap-1 rounded-xl bg-[#0B1411] p-1">
           {[
             { id: 'caption' as const, label: 'Captions', Icon: Wand2 },
             { id: 'hashtags' as const, label: 'Hashtags', Icon: Hash },
@@ -153,7 +153,7 @@ export function AiCreatorAssistant({
                 setError(null);
               }}
               className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
-                tab === id ? 'bg-[#064E3B] text-white' : 'text-[#68756E] hover:text-[#064E3B]'
+                tab === id ? 'bg-[#064E3B] text-white' : 'text-[#94A3B8] hover:text-[#064E3B]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function AiCreatorAssistant({
                   type="button"
                   onClick={() => setLength(len)}
                   className={`flex-1 rounded-lg border py-1.5 text-[11px] font-semibold capitalize transition-colors ${
-                    length === len ? 'border-[#064E3B] bg-[#064E3B]/10 text-[#064E3B]' : 'border-[#DCE5DF] text-[#68756E]'
+                    length === len ? 'border-[#064E3B] bg-[#064E3B]/10 text-[#064E3B]' : 'border-[#244438] text-[#94A3B8]'
                   }`}
                 >
                   {len}
@@ -251,7 +251,7 @@ export function AiCreatorAssistant({
       </button>
 
       {error && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/12 p-3 text-xs text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>{error}</span>
         </div>
@@ -260,7 +260,7 @@ export function AiCreatorAssistant({
       {tab === 'caption' && captions.length > 0 && (
         <div className="mt-3 space-y-2">
           {captions.map((cap, idx) => (
-            <div key={idx} className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-3 text-xs text-[#17251F]">
+            <div key={idx} className="rounded-xl border border-[#244438] bg-[#0B1411] p-3 text-xs text-[#F0FDF4]">
               <p className="leading-relaxed">{cap}</p>
               <div className="mt-2 flex items-center gap-2">
                 {onApplyCaption && (
@@ -278,7 +278,7 @@ export function AiCreatorAssistant({
                 <button
                   type="button"
                   onClick={() => handleCopy(cap, `c${idx}`)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DCE5DF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#17251F]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#244438] bg-[#12221B]/90 px-2.5 py-1 text-[11px] font-medium text-[#F0FDF4]"
                 >
                   {copiedIdx === `c${idx}` ? <Check className="h-3 w-3 text-[#10B981]" /> : <Copy className="h-3 w-3" />}
                   {copiedIdx === `c${idx}` ? 'Copied' : 'Copy'}
@@ -300,7 +300,7 @@ export function AiCreatorAssistant({
                   type="button"
                   onClick={() => toggleTag(tag)}
                   className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
-                    active ? 'border-[#064E3B] bg-[#064E3B] text-white' : 'border-[#DCE5DF] bg-[#F5F7F5] text-[#68756E]'
+                    active ? 'border-[#064E3B] bg-[#064E3B] text-white' : 'border-[#244438] bg-[#0B1411] text-[#94A3B8]'
                   }`}
                 >
                   {tag}
@@ -308,7 +308,7 @@ export function AiCreatorAssistant({
               );
             })}
           </div>
-          {tagDisclaimer && <p className="text-[10px] text-[#68756E]">{tagDisclaimer}</p>}
+          {tagDisclaimer && <p className="text-[10px] text-[#94A3B8]">{tagDisclaimer}</p>}
           <div className="flex gap-2">
             {onApplyHashtags && (
               <button
@@ -326,7 +326,7 @@ export function AiCreatorAssistant({
             <button
               type="button"
               onClick={() => handleCopy(Array.from(selectedTags).join(' '), 'tags')}
-              className="rounded-lg border border-[#DCE5DF] bg-white px-3 py-1.5 text-[11px] font-medium text-[#17251F]"
+              className="rounded-lg border border-[#244438] bg-[#12221B]/90 px-3 py-1.5 text-[11px] font-medium text-[#F0FDF4]"
             >
               {copiedIdx === 'tags' ? 'Copied!' : 'Copy Selected'}
             </button>
@@ -337,14 +337,14 @@ export function AiCreatorAssistant({
       {tab === 'ideas' && ideas.length > 0 && (
         <div className="mt-3 space-y-2">
           {ideas.map((item, idx) => (
-            <div key={idx} className="rounded-xl border border-[#DCE5DF] bg-[#F5F7F5] p-3">
+            <div key={idx} className="rounded-xl border border-[#244438] bg-[#0B1411] p-3">
               <div className="flex items-start justify-between gap-2">
                 <p className="text-xs font-semibold text-[#064E3B]">{item.title}</p>
                 {onApplyCaption && (
                   <button
                     type="button"
                     onClick={() => onApplyCaption(item.detail)}
-                    className="shrink-0 text-[10px] font-semibold text-[#1769E8] hover:underline"
+                    className="shrink-0 text-[10px] font-semibold text-[#60A5FA] hover:underline"
                   >
                     Use
                   </button>
@@ -354,7 +354,7 @@ export function AiCreatorAssistant({
             </div>
           ))}
           {audienceTip && (
-            <p className="rounded-xl bg-[#EAF2ED] px-3 py-2 text-[11px] text-[#064E3B]">
+            <p className="rounded-xl bg-[#172B23] px-3 py-2 text-[11px] text-[#064E3B]">
               <strong>Audience tip:</strong> {audienceTip}
             </p>
           )}

@@ -96,17 +96,17 @@ export function PostEditModal({
       <form
         onSubmit={(e) => void handleSubmit(e)}
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-2xl border border-[#DCE5DF] bg-white"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-2xl border border-[#244438] bg-[#12221B]/90"
       >
-        <div className="flex items-center justify-between border-b border-[#DCE5DF] px-5 py-4">
-          <h3 className="font-display text-base font-bold text-[#123C32]">
+        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
+          <h3 className="font-display text-base font-bold text-[#F8FAFC]">
             Edit {post.mediaType === 'reel' ? 'Reel' : 'Post'}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close edit dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F7F5] text-[#4F6159] hover:bg-[#EAF2ED]"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -114,7 +114,7 @@ export function PostEditModal({
 
         <div className="space-y-4 p-5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#17251F]">
+            <label className="mb-1 block text-xs font-semibold text-[#F0FDF4]">
               Heading / Title (optional)
             </label>
             <input
@@ -128,7 +128,7 @@ export function PostEditModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#17251F]">
+            <label className="mb-1 block text-xs font-semibold text-[#F0FDF4]">
               Caption
             </label>
             <textarea
@@ -139,13 +139,13 @@ export function PostEditModal({
               placeholder="Write a caption..."
               className="vr-input w-full resize-none px-3.5 py-2.5 text-sm"
             />
-            <p className="mt-1 text-right font-mono text-[10px] text-[#84928B]">
+            <p className="mt-1 text-right font-mono text-[10px] text-[#7C9289]">
               {caption.length}/600
             </p>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#17251F]">
+            <label className="mb-1 block text-xs font-semibold text-[#F0FDF4]">
               Hashtags
             </label>
             <input
@@ -153,12 +153,12 @@ export function PostEditModal({
               value={hashtagsText}
               onChange={(e) => setHashtagsText(e.target.value)}
               placeholder="#travel #creator #veloreels"
-              className="vr-input w-full px-3.5 py-2.5 text-sm text-[#1769E8]"
+              className="vr-input w-full px-3.5 py-2.5 text-sm text-[#60A5FA]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#17251F]">
+            <label className="mb-1.5 block text-xs font-semibold text-[#F0FDF4]">
               Visibility
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -172,8 +172,8 @@ export function PostEditModal({
                     onClick={() => setVisibility(opt.value)}
                     className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center transition-colors ${
                       active
-                        ? 'border-[#123C32] bg-[#EAF2ED] text-[#123C32]'
-                        : 'border-[#DCE5DF] bg-white text-[#68756E] hover:bg-[#F5F7F5]'
+                        ? 'border-[#10B981]/35 bg-[#172B23] text-[#F8FAFC]'
+                        : 'border-[#244438] bg-[#12221B]/90 text-[#94A3B8] hover:bg-[#0B1411]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -188,14 +188,14 @@ export function PostEditModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] rounded-full border border-[#DCE5DF] px-5 text-xs font-semibold text-[#4F6159] hover:bg-[#F5F7F5]"
+              className="min-h-[40px] rounded-full border border-[#244438] px-5 text-xs font-semibold text-[#CBD5E1] hover:bg-[#0B1411]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[40px] rounded-full bg-[#123C32] px-6 text-xs font-semibold text-white hover:bg-[#164B3D] disabled:opacity-60"
+              className="min-h-[40px] rounded-full bg-[#064E3B] px-6 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
@@ -237,20 +237,20 @@ export function ConfirmDeleteModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-pop vr-shadow-modal w-full max-w-xs rounded-2xl border border-[#DCE5DF] bg-white p-6 text-center"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-xs rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-center"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FCECEB] text-[#C94A4A]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FCECEB] text-[#FCA5A5]">
           <Trash2 className="h-5 w-5" />
         </div>
-        <h3 className="mt-3 font-display text-base font-bold text-[#123C32]">{title}</h3>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#68756E]">{description}</p>
+        <h3 className="mt-3 font-display text-base font-bold text-[#F8FAFC]">{title}</h3>
+        <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{description}</p>
 
         <div className="mt-5 flex gap-2">
           <button
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="min-h-[42px] flex-1 rounded-full border border-[#DCE5DF] text-xs font-semibold text-[#4F6159] hover:bg-[#F5F7F5]"
+            className="min-h-[42px] flex-1 rounded-full border border-[#244438] text-xs font-semibold text-[#CBD5E1] hover:bg-[#0B1411]"
           >
             Cancel
           </button>

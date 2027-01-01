@@ -123,11 +123,11 @@ export function TierBadgeArtwork({
             <linearGradient id="vr-gold-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FFF5BE" />
               <stop offset="42%" stopColor="#E6C265" />
-              <stop offset="85%" stopColor="#B89446" />
+              <stop offset="85%" stopColor="#D4AF37" />
               <stop offset="100%" stopColor="#8A6620" />
             </linearGradient>
           </defs>
-          <circle cx="16" cy="16" r="14" fill="#123C32" stroke="#D6B76A" strokeWidth="1.5" />
+          <circle cx="16" cy="16" r="14" fill="#10B981" stroke="#D4AF37" strokeWidth="1.5" />
           <path
             d="M7.5 21.5L6.2 11.2l5.6 4.4L16 8.8l4.2 6.8 5.6-4.4-1.3 10.3H7.5z"
             fill="url(#vr-gold-g)"
@@ -187,7 +187,7 @@ export function TierBadgeArtwork({
             <linearGradient id="vr-dia-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#B8DCFF" />
               <stop offset="38%" stopColor="#3F8EFF" />
-              <stop offset="78%" stopColor="#1769E8" />
+              <stop offset="78%" stopColor="#2563EB" />
               <stop offset="100%" stopColor="#0D3C8F" />
             </linearGradient>
           </defs>
@@ -201,7 +201,7 @@ export function TierBadgeArtwork({
           <polygon points="9,5 16,12.5 3,12.5" fill="#D4EAFF" opacity="0.7" />
           <polygon points="23,5 29,12.5 16,12.5" fill="#6AA8FF" opacity="0.75" />
           <polygon points="16,12.5 23,5 9,5" fill="#FFFFFF" opacity="0.55" />
-          <polygon points="16,28 3,12.5 10.5,12.5" fill="#1769E8" opacity="0.45" />
+          <polygon points="16,28 3,12.5 10.5,12.5" fill="#2563EB" opacity="0.45" />
           <polygon points="16,28 29,12.5 21.5,12.5" fill="#0D3C8F" opacity="0.5" />
           <line x1="3" y1="12.5" x2="29" y2="12.5" stroke="#FFFFFF" strokeWidth="0.7" strokeOpacity="0.65" />
         </svg>
@@ -213,13 +213,13 @@ export function TierBadgeArtwork({
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
           <defs>
             <linearGradient id="vr-elite-em" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#26845F" />
-              <stop offset="55%" stopColor="#123C32" />
+              <stop offset="0%" stopColor="#10B981" />
+              <stop offset="55%" stopColor="#064E3B" />
               <stop offset="100%" stopColor="#09211B" />
             </linearGradient>
             <linearGradient id="vr-elite-au" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FFF2B3" />
-              <stop offset="55%" stopColor="#D6B76A" />
+              <stop offset="55%" stopColor="#D4AF37" />
               <stop offset="100%" stopColor="#9A782C" />
             </linearGradient>
           </defs>
@@ -255,8 +255,8 @@ export function TierBadgeArtwork({
               <stop offset="100%" stopColor="#7C5613" />
             </linearGradient>
             <radialGradient id="vr-leg-core" cx="50%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#26845F" />
-              <stop offset="70%" stopColor="#123C32" />
+              <stop offset="0%" stopColor="#10B981" />
+              <stop offset="70%" stopColor="#064E3B" />
               <stop offset="100%" stopColor="#081C17" />
             </radialGradient>
           </defs>
@@ -344,7 +344,7 @@ export function TierBadge({
             setOpen((v) => !v);
           }
         }}
-        className="inline-flex cursor-pointer items-center gap-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B76A]"
+        className="inline-flex cursor-pointer items-center gap-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
       >
         {icon}
         {showLabel && (
@@ -360,12 +360,12 @@ export function TierBadge({
       {open && (
         <span
           role="tooltip"
-          className="animate-view-in vr-shadow-md pointer-events-none absolute bottom-full left-1/2 z-[140] mb-2 w-52 -translate-x-1/2 rounded-xl border border-[#DCE5DF] bg-white p-3 text-left"
+          className="animate-view-in vr-shadow-md pointer-events-none absolute bottom-full left-1/2 z-[140] mb-2 w-52 -translate-x-1/2 rounded-xl border border-[#244438] bg-[#12221B]/90 p-3 text-left"
         >
           <span className="flex items-center gap-2">
             <TierBadgeArtwork tier={def.id} className="h-6 w-6 shrink-0" />
             <span className="min-w-0">
-              <span className="block truncate text-xs font-bold text-[#123C32]">
+              <span className="block truncate text-xs font-bold text-[#F8FAFC]">
                 {def.name}
               </span>
               <span
@@ -376,7 +376,7 @@ export function TierBadge({
               </span>
             </span>
           </span>
-          <span className="mt-1.5 block text-[11px] leading-snug text-[#4F6159]">
+          <span className="mt-1.5 block text-[11px] leading-snug text-[#CBD5E1]">
             {def.description}
           </span>
         </span>
