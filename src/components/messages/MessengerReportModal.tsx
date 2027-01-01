@@ -66,7 +66,7 @@ export function MessengerReportModal({
       <form
         onSubmit={(e) => void handleSubmit(e)}
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-pop w-full max-w-sm overflow-hidden rounded-2xl border border-[#10B981]/25 bg-[#12221B] text-[#F8FAFC] shadow-2xl"
+        className="animate-modal-pop w-full max-w-sm overflow-hidden rounded-2xl border border-[#10B981]/25 bg-white text-[#0F172A] shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-white/10 bg-[#064E3B]/60 px-5 py-3.5">
           <div className="flex items-center gap-2 min-w-0">
@@ -77,7 +77,7 @@ export function MessengerReportModal({
             type="button"
             onClick={onClose}
             aria-label="Close report modal"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -85,13 +85,13 @@ export function MessengerReportModal({
 
         <div className="space-y-3 p-5">
           <div>
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
               Reason
             </label>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2.5 text-xs text-[#F8FAFC] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2.5 text-xs text-[#0F172A] focus:border-[#10B981] focus:outline-none"
             >
               {REASONS.map((r) => (
                 <option key={r} value={r}>
@@ -101,7 +101,7 @@ export function MessengerReportModal({
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
               Details (optional)
             </label>
             <textarea
@@ -110,17 +110,17 @@ export function MessengerReportModal({
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="Tell our safety team what happened..."
-              className="w-full resize-none rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#10B981] focus:outline-none"
+              className="w-full resize-none rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-white/10 bg-[#0B1411]/60 px-5 py-3">
+        <div className="flex items-center justify-end gap-2 border-t border-white/10 bg-[#F8FAFC] px-5 py-3">
           <button
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-white/10"
+            className="rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-white/10"
           >
             Cancel
           </button>

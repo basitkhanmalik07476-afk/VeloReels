@@ -148,14 +148,14 @@ export function VoiceMessagePlayer({ src, durationSec = 0, isMine }: VoiceMessag
           })}
         </div>
         <div className="mt-0.5 flex items-center justify-between text-[10px] font-mono">
-          <span className={loadError ? 'text-rose-300' : 'text-[#94A3B8]'}>
+          <span className={loadError ? 'text-rose-300' : 'text-[#64748B]'}>
             {loadError ? 'Audio unavailable' : `${formatSec(playing ? currentTime : duration)}`}
           </span>
           <button
             type="button"
             onClick={cycleSpeed}
             aria-label="Change playback speed"
-            className="rounded bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[#F8FAFC] hover:bg-white/20"
+            className="rounded bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[#0F172A] hover:bg-white/20"
           >
             {SPEEDS[speedIdx]}x
           </button>

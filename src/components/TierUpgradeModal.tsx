@@ -54,7 +54,7 @@ export function TierUpgradeModal({
       zIndexClass="z-[130]"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[#D4AF37]/85 bg-[#12221B]/90"
+        className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[#D4AF37]/85 bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Falling mini celebration coins inside modal overlay */}
@@ -85,7 +85,7 @@ export function TierUpgradeModal({
             <X className="h-4 w-4" />
           </button>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/55 bg-[#D4AF37]/18 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFE8A3]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/55 bg-[#FFFBEB] px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFE8A3]">
             <Sparkles className="h-3 w-3" />
             Membership Tier Upgrade
           </span>
@@ -119,7 +119,7 @@ export function TierUpgradeModal({
                 aria-hidden="true"
                 className="vr-coin-glow-pulse pointer-events-none absolute -inset-3 rounded-full bg-[#D4AF37]/40 blur-lg"
               />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#FFE8A3] bg-gradient-to-b from-[#12221B]/20 to-[#12221B]/5 shadow-[0_12px_32px_rgba(214,183,106,0.45)]">
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#FFE8A3] bg-gradient-to-b from-white to-[#F1F5F9] shadow-[0_12px_32px_rgba(214,183,106,0.45)]">
                 <TierBadgeArtwork tier={nextDef.id} className="h-16 w-16" />
               </div>
               <span className="relative mt-2 text-xs font-bold uppercase tracking-wider text-[#FFE8A3]">
@@ -139,27 +139,27 @@ export function TierUpgradeModal({
         <div className="relative space-y-4 px-6 py-6">
           {bonusCoins > 0 && (
             <div className="flex items-center justify-between rounded-2xl border border-[#D4AF37]/65 bg-gradient-to-r from-[#FFF9E6] to-[#F7F0DB] px-4 py-3.5">
-              <span className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
+              <span className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
                 <Coins className="h-4.5 w-4.5 text-[#D4AF37]" />
                 Tier Upgrade Bonus
               </span>
-              <span className="font-mono text-lg font-bold tabular-nums text-[#F3D986]">
+              <span className="font-mono text-lg font-bold tabular-nums text-[#92400E]">
                 +{bonusCoins.toLocaleString()} coins
               </span>
             </div>
           )}
 
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
               Unlocked Benefits
             </p>
             <ul className="mt-2.5 space-y-2">
               {nextDef.benefits.map((b) => (
                 <li
                   key={b}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#F0FDF4]"
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#0F172A]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -169,7 +169,7 @@ export function TierUpgradeModal({
           <button
             type="button"
             onClick={onContinue}
-            className="vr-btn-gold-shimmer min-h-[46px] w-full rounded-full text-sm font-bold text-[#F8FAFC]"
+            className="vr-btn-gold-shimmer min-h-[46px] w-full rounded-full text-sm font-bold text-[#0F172A]"
           >
             Continue
           </button>

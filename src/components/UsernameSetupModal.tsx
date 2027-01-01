@@ -160,21 +160,21 @@ export function UsernameSetupModal({
     <>
       {!successInfo && (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0B1A16]/75 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0F172A]/45 backdrop-blur-sm sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="setup-username-title"
         >
           <div
-            className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4] sm:rounded-2xl"
+            className="animate-modal-pop vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="setup-username-title" className="text-lg font-semibold tracking-tight text-[#F8FAFC]">
+                <h2 id="setup-username-title" className="text-lg font-semibold tracking-tight text-[#0F172A]">
                   Choose Your Username
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                   Pick a unique handle for your VeloReels profile. You can also skip and change it later.
                 </p>
               </div>
@@ -182,18 +182,18 @@ export function UsernameSetupModal({
                 type="button"
                 onClick={onSkip}
                 aria-label="Skip username setup"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-5">
-              <label htmlFor="setup-username-input" className="text-xs font-medium text-[#94A3B8]">
+              <label htmlFor="setup-username-input" className="text-xs font-medium text-[#64748B]">
                 Username
               </label>
               <div className="relative mt-1.5 flex items-center">
-                <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#7C9289]" />
+                <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#64748B]" />
                 <input
                   id="setup-username-input"
                   type="text"
@@ -207,26 +207,26 @@ export function UsernameSetupModal({
                   className="vr-input w-full py-2.5 pl-9 pr-10 font-mono text-sm"
                 />
                 {checking && (
-                  <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#60A5FA]" />
+                  <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#2563EB]" />
                 )}
                 {!checking && isChanged && isAvailable && (
-                  <Check className="absolute right-3 h-4 w-4 text-[#34D399]" />
+                  <Check className="absolute right-3 h-4 w-4 text-[#059669]" />
                 )}
               </div>
 
               {statusError ? (
-                <p className="mt-1.5 text-xs text-[#FCA5A5]">{statusError}</p>
+                <p className="mt-1.5 text-xs text-[#DC2626]">{statusError}</p>
               ) : isChanged && isAvailable ? (
-                <p className="mt-1.5 text-xs text-[#34D399]">
+                <p className="mt-1.5 text-xs text-[#059669]">
                   @{trimmedLower} is available.
                 </p>
               ) : (
-                <p className="mt-1.5 text-xs text-[#7C9289]">
+                <p className="mt-1.5 text-xs text-[#64748B]">
                   3–24 characters · Letters, numbers, and underscores only.
                 </p>
               )}
 
-              <p className="mt-3 rounded-lg border border-[#244438] bg-[#14271F]/88 px-3 py-2.5 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-xs leading-relaxed text-[#64748B]">
                 You can change your username once every 30 days. Skipping keeps your handle unlocked until your first change.
               </p>
             </div>
@@ -236,7 +236,7 @@ export function UsernameSetupModal({
                 type="button"
                 onClick={onSkip}
                 disabled={saving}
-                className="min-h-[42px] flex-1 rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40 sm:flex-none"
+                className="min-h-[42px] flex-1 rounded-lg border border-[#E2E8F0] px-4 text-xs font-medium text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] disabled:opacity-40 sm:flex-none"
               >
                 Skip for now
               </button>

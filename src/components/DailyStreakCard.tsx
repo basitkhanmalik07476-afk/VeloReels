@@ -37,7 +37,7 @@ export function DailyStreakCard() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#064E3B] to-[#022C22] p-4 text-white">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4AF37]/20 text-[#D4AF37]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFFBEB] text-[#D4AF37]">
           <Flame className="h-6 w-6" />
         </span>
         <div>

@@ -360,12 +360,12 @@ export function TierBadge({
       {open && (
         <span
           role="tooltip"
-          className="animate-view-in vr-shadow-md pointer-events-none absolute bottom-full left-1/2 z-[140] mb-2 w-52 -translate-x-1/2 rounded-xl border border-[#244438] bg-[#12221B]/90 p-3 text-left"
+          className="animate-view-in vr-shadow-md pointer-events-none absolute bottom-full left-1/2 z-[140] mb-2 w-52 -translate-x-1/2 rounded-xl border border-[#E2E8F0] bg-white p-3 text-left"
         >
           <span className="flex items-center gap-2">
             <TierBadgeArtwork tier={def.id} className="h-6 w-6 shrink-0" />
             <span className="min-w-0">
-              <span className="block truncate text-xs font-bold text-[#F8FAFC]">
+              <span className="block truncate text-xs font-bold text-[#0F172A]">
                 {def.name}
               </span>
               <span
@@ -376,7 +376,7 @@ export function TierBadge({
               </span>
             </span>
           </span>
-          <span className="mt-1.5 block text-[11px] leading-snug text-[#CBD5E1]">
+          <span className="mt-1.5 block text-[11px] leading-snug text-[#334155]">
             {def.description}
           </span>
         </span>

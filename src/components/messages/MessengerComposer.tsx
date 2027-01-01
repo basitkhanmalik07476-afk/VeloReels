@@ -216,14 +216,14 @@ export function MessengerComposer({
 
   if (disabled) {
     return (
-      <div className="shrink-0 border-t border-white/10 bg-[#0B1411] px-4 py-3 text-center text-xs text-[#94A3B8]">
+      <div className="shrink-0 border-t border-white/10 bg-[#F8FAFC] px-4 py-3 text-center text-xs text-[#64748B]">
         {disabledReason || 'Messaging is currently unavailable in this conversation.'}
       </div>
     );
   }
 
   return (
-    <div className="relative shrink-0 border-t border-white/10 bg-[#12221B] px-2.5 py-2.5 sm:px-3.5 sm:py-3">
+    <div className="relative shrink-0 border-t border-white/10 bg-white px-2.5 py-2.5 sm:px-3.5 sm:py-3">
       {/* Hidden specialized inputs */}
       <input
         ref={photosInputRef}
@@ -267,21 +267,21 @@ export function MessengerComposer({
 
       {/* Reply preview bar */}
       {replyTo && (
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border-l-2 border-[#10B981] bg-[#0B1411] px-3 py-2">
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border-l-2 border-[#10B981] bg-[#F8FAFC] px-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
             <Reply className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-[#10B981]">
                 Replying to message
               </p>
-              <p className="truncate text-xs text-[#94A3B8]">{replyTo.body}</p>
+              <p className="truncate text-xs text-[#64748B]">{replyTo.body}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onCancelReply}
             aria-label="Cancel reply"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -305,7 +305,7 @@ export function MessengerComposer({
             return (
               <div
                 key={item.id}
-                className={`rounded-xl border bg-[#0B1411] p-2 ${
+                className={`rounded-xl border bg-[#F8FAFC] p-2 ${
                   item.stage === 'failed'
                     ? 'border-rose-500/50'
                     : item.stage === 'ready'
@@ -335,17 +335,17 @@ export function MessengerComposer({
                         <Film className="h-5 w-5" />
                       </span>
                     ) : (
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/20 text-[#60A5FA]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
                         <FileText className="h-5 w-5" />
                       </span>
                     )}
 
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+                      <p className="truncate text-xs font-semibold text-[#0F172A]">
                         {item.file.name}
                       </p>
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-                        <span className="font-mono text-[#94A3B8]">
+                        <span className="font-mono text-[#64748B]">
                           {formatFileSize(item.file.size)}
                         </span>
                         <span aria-hidden="true" className="text-white/20">
@@ -387,7 +387,7 @@ export function MessengerComposer({
                       onClick={() => removeQueueItem(item.id)}
                       aria-label={isBusy ? 'Cancel upload' : 'Remove attachment'}
                       title={isBusy ? 'Cancel' : 'Remove'}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+                      className="flex h-7 w-7 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -413,7 +413,7 @@ export function MessengerComposer({
       {/* Attachment Action Menu Popover */}
       {attachMenuOpen && (
         <div
-          className="animate-modal-pop absolute bottom-full left-2.5 z-30 mb-2 grid w-[248px] max-w-[calc(100vw-2rem)] grid-cols-2 gap-1.5 rounded-2xl border border-[#10B981]/30 bg-[#12221B] p-2 shadow-2xl"
+          className="animate-modal-pop absolute bottom-full left-2.5 z-30 mb-2 grid w-[248px] max-w-[calc(100vw-2rem)] grid-cols-2 gap-1.5 rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-xl"
           role="menu"
           aria-label="Attachment options"
         >
@@ -421,7 +421,7 @@ export function MessengerComposer({
             type="button"
             role="menuitem"
             onClick={() => photosInputRef.current?.click()}
-            className="flex items-center gap-2 rounded-xl bg-[#0B1411] px-3 py-2.5 text-left text-xs font-semibold text-[#F8FAFC] hover:bg-[#064E3B]"
+            className="flex items-center gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#064E3B] hover:text-white"
           >
             <ImageIcon className="h-4 w-4 text-[#10B981]" /> Photos
           </button>
@@ -429,31 +429,31 @@ export function MessengerComposer({
             type="button"
             role="menuitem"
             onClick={() => videoInputRef.current?.click()}
-            className="flex items-center gap-2 rounded-xl bg-[#0B1411] px-3 py-2.5 text-left text-xs font-semibold text-[#F8FAFC] hover:bg-[#064E3B]"
+            className="flex items-center gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#064E3B] hover:text-white"
           >
-            <Film className="h-4 w-4 text-[#D4AF37]" /> Video
+            <Film className="h-4 w-4 text-[#D97706]" /> Video
           </button>
           <button
             type="button"
             role="menuitem"
             onClick={() => cameraInputRef.current?.click()}
-            className="flex items-center gap-2 rounded-xl bg-[#0B1411] px-3 py-2.5 text-left text-xs font-semibold text-[#F8FAFC] hover:bg-[#064E3B]"
+            className="flex items-center gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#064E3B] hover:text-white"
           >
-            <Camera className="h-4 w-4 text-[#34D399]" /> Camera
+            <Camera className="h-4 w-4 text-[#059669]" /> Camera
           </button>
           <button
             type="button"
             role="menuitem"
             onClick={() => docInputRef.current?.click()}
-            className="flex items-center gap-2 rounded-xl bg-[#0B1411] px-3 py-2.5 text-left text-xs font-semibold text-[#F8FAFC] hover:bg-[#064E3B]"
+            className="flex items-center gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#064E3B] hover:text-white"
           >
-            <FileText className="h-4 w-4 text-[#60A5FA]" /> Document
+            <FileText className="h-4 w-4 text-[#2563EB]" /> Document
           </button>
           <button
             type="button"
             role="menuitem"
             onClick={() => anyFileInputRef.current?.click()}
-            className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs font-semibold text-[#94A3B8] hover:border-[#10B981]/40 hover:text-white"
+            className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#334155] transition-colors hover:border-[#10B981]/50 hover:bg-[#ECFDF5] hover:text-[#064E3B]"
           >
             <FolderOpen className="h-4 w-4" /> Browse Gallery / Files
           </button>
@@ -463,7 +463,7 @@ export function MessengerComposer({
       {/* Emoji popover */}
       {emojiOpen && (
         <div
-          className="animate-modal-pop absolute bottom-full left-12 z-30 mb-2 grid w-[240px] max-w-[calc(100vw-2rem)] grid-cols-6 gap-1 rounded-2xl border border-[#10B981]/30 bg-[#12221B] p-2 shadow-2xl"
+          className="animate-modal-pop absolute bottom-full left-12 z-30 mb-2 grid w-[240px] max-w-[calc(100vw-2rem)] grid-cols-6 gap-1 rounded-2xl border border-[#10B981]/30 bg-white p-2 shadow-2xl"
           role="dialog"
           aria-label="Emoji picker"
         >
@@ -501,7 +501,7 @@ export function MessengerComposer({
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${
             attachMenuOpen
               ? 'border-[#10B981] bg-[#064E3B] text-[#10B981]'
-              : 'border-white/10 bg-[#0B1411] text-[#94A3B8] hover:border-[#10B981]/50 hover:text-[#10B981]'
+              : 'border-white/10 bg-[#F8FAFC] text-[#64748B] hover:border-[#10B981]/50 hover:text-[#10B981]'
           }`}
         >
           <Paperclip className="h-4 w-4" />
@@ -515,7 +515,7 @@ export function MessengerComposer({
           }}
           aria-label="Insert emoji"
           title="Emoji"
-          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#0B1411] text-[#94A3B8] transition-colors hover:border-[#D4AF37]/50 hover:text-[#D4AF37] sm:flex"
+          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#F8FAFC] text-[#64748B] transition-colors hover:border-[#D4AF37]/50 hover:text-[#D4AF37] sm:flex"
         >
           <Smile className="h-4 w-4" />
         </button>
@@ -533,7 +533,7 @@ export function MessengerComposer({
           }}
           placeholder={readyItems.length > 0 ? 'Add a caption...' : 'Message...'}
           aria-label="Write a message"
-          className="max-h-28 min-h-[40px] min-w-0 flex-1 resize-none rounded-2xl border border-white/10 bg-[#0B1411] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#10B981] focus:outline-none sm:px-4"
+          className="max-h-28 min-h-[40px] min-w-0 flex-1 resize-none rounded-2xl border border-white/10 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none sm:px-4"
         />
 
         <VoiceNoteButton

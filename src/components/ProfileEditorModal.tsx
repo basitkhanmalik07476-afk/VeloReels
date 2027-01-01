@@ -539,24 +539,24 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
   return (
     <>
       <div
-        className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0B1A16]/70 backdrop-blur-sm sm:items-center sm:p-4"
+        className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0F172A]/45 backdrop-blur-sm sm:items-center sm:p-4"
         onClick={requestClose}
         role="dialog"
         aria-modal="true"
         aria-label="Edit profile"
       >
         <div
-          className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-[#12221B]/90 text-[#F0FDF4] sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#244438]"
+          className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-white text-[#0F172A] sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#E2E8F0]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Sticky Top Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-[#244438] px-5 py-4">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-semibold tracking-tight text-[#F8FAFC]">
+              <h2 className="text-base font-semibold tracking-tight text-[#0F172A]">
                 Edit Profile
               </h2>
               {hasChanges && (
-                <span className="rounded-md border border-[#D4AF37]/50 bg-[#D4AF37]/14 px-2 py-0.5 text-[11px] font-medium text-[#F3D986]">
+                <span className="rounded-md border border-[#D4AF37]/50 bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-medium text-[#92400E]">
                   Unsaved
                 </span>
               )}
@@ -566,7 +566,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
               onClick={requestClose}
               disabled={saving}
               aria-label="Close edit profile"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] disabled:opacity-40"
             >
               <X className="h-4 w-4" />
             </button>
@@ -593,13 +593,13 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
             {/* Cover Image Section (16:9) */}
             <section>
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#94A3B8]">Cover Image (16:9)</label>
+                <label className="text-xs font-medium text-[#64748B]">Cover Image (16:9)</label>
                 {pendingCover.mode !== 'unchanged' && (
                   <button
                     type="button"
                     onClick={() => handleRevertImage('cover')}
                     disabled={saving}
-                    className="text-xs font-medium text-[#F3D986] hover:underline disabled:opacity-40"
+                    className="text-xs font-medium text-[#92400E] hover:underline disabled:opacity-40"
                   >
                     {pendingCover.mode === 'replace'
                       ? `Pending (${formatBytes(pendingCover.blob.size)}) · Undo`
@@ -608,7 +608,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 )}
               </div>
 
-              <div className="relative mt-2 aspect-video w-full overflow-hidden rounded-xl border border-[#244438] bg-[#172B23]">
+              <div className="relative mt-2 aspect-video w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F1F5F9]">
                 {hasVisibleCover ? (
                   <>
                     <img
@@ -621,8 +621,8 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   </>
                 ) : (
                   <div className="cover-diagonal-pattern flex h-full w-full flex-col items-center justify-center px-4 text-center">
-                    <ImageIcon className="h-5 w-5 text-[#F8FAFC]/60" />
-                    <p className="mt-1.5 text-xs text-[#94A3B8]">
+                    <ImageIcon className="h-5 w-5 text-[#0F172A]/60" />
+                    <p className="mt-1.5 text-xs text-[#64748B]">
                       Default emerald geometric cover
                     </p>
                   </div>
@@ -634,7 +634,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   type="button"
                   disabled={saving}
                   onClick={() => coverInputRef.current?.click()}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#EFF6FF] px-3.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#DBEAFE] disabled:opacity-40"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {hasVisibleCover ? 'Change Cover' : 'Upload Cover'}
@@ -643,7 +643,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   type="button"
                   disabled={saving}
                   onClick={() => setCameraKind('cover')}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#244438] bg-transparent px-3.5 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#10B981]/40 hover:text-[#F8FAFC] disabled:opacity-40"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-transparent px-3.5 text-xs font-medium text-[#64748B] transition-colors hover:border-[#10B981]/40 hover:text-[#0F172A] disabled:opacity-40"
                 >
                   <Camera className="h-3.5 w-3.5" />
                   Take Photo
@@ -653,7 +653,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                     type="button"
                     disabled={saving}
                     onClick={() => handleRemoveImage('cover')}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#244438] bg-transparent px-3.5 text-xs font-medium text-[#FCA5A5] transition-colors hover:border-[#C94A4A]/50 disabled:opacity-40"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-transparent px-3.5 text-xs font-medium text-[#DC2626] transition-colors hover:border-[#C94A4A]/50 disabled:opacity-40"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Remove Cover
@@ -663,15 +663,15 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
             </section>
 
             {/* Profile Photo Section (1:1 Square -> Circular Display) */}
-            <section className="mt-6 border-t border-[#244438] pt-6">
+            <section className="mt-6 border-t border-[#E2E8F0] pt-6">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#94A3B8]">Profile Photo (1:1)</label>
+                <label className="text-xs font-medium text-[#64748B]">Profile Photo (1:1)</label>
                 {pendingAvatar.mode !== 'unchanged' && (
                   <button
                     type="button"
                     onClick={() => handleRevertImage('avatar')}
                     disabled={saving}
-                    className="text-xs font-medium text-[#F3D986] hover:underline disabled:opacity-40"
+                    className="text-xs font-medium text-[#92400E] hover:underline disabled:opacity-40"
                   >
                     {pendingAvatar.mode === 'replace'
                       ? `Pending (${formatBytes(pendingAvatar.blob.size)}) · Undo`
@@ -695,7 +695,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                       type="button"
                       disabled={saving}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#EFF6FF] px-3.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#DBEAFE] disabled:opacity-40"
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {hasVisibleAvatar ? 'Change Photo' : 'Upload Photo'}
@@ -704,7 +704,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                       type="button"
                       disabled={saving}
                       onClick={() => setCameraKind('avatar')}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#244438] bg-transparent px-3.5 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#10B981]/40 hover:text-[#F8FAFC] disabled:opacity-40"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-transparent px-3.5 text-xs font-medium text-[#64748B] transition-colors hover:border-[#10B981]/40 hover:text-[#0F172A] disabled:opacity-40"
                     >
                       <Camera className="h-3.5 w-3.5" />
                       Take Photo
@@ -714,14 +714,14 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                         type="button"
                         disabled={saving}
                         onClick={() => handleRemoveImage('avatar')}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#244438] bg-transparent px-3.5 text-xs font-medium text-[#FCA5A5] transition-colors hover:border-[#C94A4A]/50 disabled:opacity-40"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-transparent px-3.5 text-xs font-medium text-[#DC2626] transition-colors hover:border-[#C94A4A]/50 disabled:opacity-40"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Remove Photo
                       </button>
                     )}
                   </div>
-                  <p className="mt-2 text-xs text-[#7C9289]">
+                  <p className="mt-2 text-xs text-[#64748B]">
                     JPG, PNG, or WebP · Max 10 MB · Cropped & optimized automatically.
                   </p>
                 </div>
@@ -729,16 +729,16 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
             </section>
 
             {/* Profile Information Form */}
-            <section className="mt-6 space-y-4 border-t border-[#244438] pt-6">
+            <section className="mt-6 space-y-4 border-t border-[#E2E8F0] pt-6">
               <div>
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="profile-edit-display-name"
-                    className="text-xs font-medium text-[#94A3B8]"
+                    className="text-xs font-medium text-[#64748B]"
                   >
                     Display Name
                   </label>
-                  <span className="font-mono text-[11px] tabular-nums text-[#7C9289]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#64748B]">
                     {displayName.length}/60
                   </span>
                 </div>
@@ -756,7 +756,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   className="vr-input mt-1.5 w-full px-3.5 py-2.5 text-sm disabled:opacity-50"
                 />
                 {nameError && (
-                  <p className="mt-1.5 text-xs text-[#FCA5A5]">{nameError}</p>
+                  <p className="mt-1.5 text-xs text-[#DC2626]">{nameError}</p>
                 )}
               </div>
 
@@ -764,16 +764,16 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="profile-edit-username"
-                    className="text-xs font-medium text-[#94A3B8]"
+                    className="text-xs font-medium text-[#64748B]"
                   >
                     Username
                   </label>
                   {cooldownStatus.eligible ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#34D399]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669]">
                       Eligible to change
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#F3D986]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#92400E]">
                       <Lock className="h-3 w-3" />
                       {formatDaysLabel(cooldownStatus.remainingDays)} left
                     </span>
@@ -783,7 +783,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 {cooldownStatus.eligible ? (
                   <>
                     <div className="relative mt-1.5 flex items-center">
-                      <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#7C9289]" />
+                      <AtSign className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#64748B]" />
                       <input
                         id="profile-edit-username"
                         type="text"
@@ -801,21 +801,21 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                         className="vr-input w-full py-2.5 pl-9 pr-10 font-mono text-sm disabled:opacity-50"
                       />
                       {usernameChecking && (
-                        <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#60A5FA]" />
+                        <Loader2 className="absolute right-3 h-4 w-4 animate-spin text-[#2563EB]" />
                       )}
                       {!usernameChecking && usernameChanged && usernameAvailable && (
-                        <Check className="absolute right-3 h-4 w-4 text-[#34D399]" />
+                        <Check className="absolute right-3 h-4 w-4 text-[#059669]" />
                       )}
                     </div>
 
                     {usernameError ? (
-                      <p className="mt-1.5 text-xs text-[#FCA5A5]">{usernameError}</p>
+                      <p className="mt-1.5 text-xs text-[#DC2626]">{usernameError}</p>
                     ) : usernameChanged && usernameAvailable ? (
-                      <p className="mt-1.5 text-xs text-[#34D399]">
+                      <p className="mt-1.5 text-xs text-[#059669]">
                         @{normalizedUsernameInput} is available.
                       </p>
                     ) : (
-                      <p className="mt-1.5 text-xs text-[#7C9289]">
+                      <p className="mt-1.5 text-xs text-[#64748B]">
                         You can change your username once every 30 days.
                       </p>
                     )}
@@ -825,19 +825,19 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                     <button
                       type="button"
                       onClick={openCooldownPopup}
-                      className="flex w-full items-center justify-between rounded-lg border border-[#244438] bg-[#14271F]/88 px-3.5 py-2.5 text-left text-sm text-[#94A3B8] transition-colors hover:border-[#D4AF37]/60"
+                      className="flex w-full items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-left text-sm text-[#64748B] transition-colors hover:border-[#D4AF37]/60"
                     >
                       <span className="font-mono">@{profile.username}</span>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#F3D986]">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#92400E]">
                         <Lock className="h-3 w-3" />
                         Locked · Details
                       </span>
                     </button>
-                    <p className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
-                      <Calendar className="h-3.5 w-3.5 shrink-0 text-[#F3D986]" />
+                    <p className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <Calendar className="h-3.5 w-3.5 shrink-0 text-[#92400E]" />
                       <span>
                         You can change your username again in{' '}
-                        <span className="font-semibold text-[#F8FAFC]">
+                        <span className="font-semibold text-[#0F172A]">
                           {formatDaysLabel(cooldownStatus.remainingDays)}
                         </span>
                         {cooldownStatus.nextEligibleDate
@@ -853,13 +853,13 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="profile-edit-bio"
-                    className="text-xs font-medium text-[#94A3B8]"
+                    className="text-xs font-medium text-[#64748B]"
                   >
                     Bio
                   </label>
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
- bio.length >= 225 ? 'text-[#F3D986]' : 'text-[#7C9289]'
+ bio.length >= 225 ? 'text-[#92400E]' : 'text-[#64748B]'
  }`}
                   >
                     {bio.length}/240
@@ -877,10 +877,10 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-4 rounded-lg border border-[#244438] bg-[#14271F]/88 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5">
                 <div>
-                  <p className="text-sm font-semibold text-[#F8FAFC]">Private account</p>
-                  <p className="mt-0.5 text-xs text-[#94A3B8]">
+                  <p className="text-sm font-semibold text-[#0F172A]">Private account</p>
+                  <p className="mt-0.5 text-xs text-[#64748B]">
                     Hide your posts and collections from public discovery.
                   </p>
                 </div>
@@ -893,7 +893,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                   className={`relative h-6 w-11 shrink-0 rounded-full border transition-colors ${
  isPrivate
  ? 'border-[#10B981] bg-[#10B981]'
- : 'border-[#2F5A4A] bg-[#244438]'
+ : 'border-[#CBD5E1] bg-[#E2E8F0]'
  }`}
                 >
                   <span
@@ -907,12 +907,12 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
 
             {/* Real Upload / Save Progress */}
             {saving && (
-              <div className="mt-5 rounded-lg border border-[#244438] bg-[#14271F]/88 p-3.5">
+              <div className="mt-5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#F8FAFC]">{uploadStatus || 'Saving changes...'}</span>
-                  <span className="font-mono tabular-nums text-[#94A3B8]">{uploadProgress}%</span>
+                  <span className="text-[#0F172A]">{uploadStatus || 'Saving changes...'}</span>
+                  <span className="font-mono tabular-nums text-[#64748B]">{uploadProgress}%</span>
                 </div>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#244438]">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#2563EB] transition-all duration-200"
                     style={{ width: `${uploadProgress}%` }}
@@ -927,10 +927,10 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 role="alert"
                 className="mt-5 flex items-start gap-2.5 rounded-lg border border-[#C94A4A]/40 bg-[#C94A4A]/10 px-3.5 py-3 text-xs text-[#8C2F2F]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FCA5A5]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
                 <div className="flex-1">
                   <p>{formError}</p>
-                  <p className="mt-1 text-[#94A3B8]">
+                  <p className="mt-1 text-[#64748B]">
                     Your text and image previews are preserved — you can fix the issue or retry saving.
                   </p>
                 </div>
@@ -939,8 +939,8 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
           </div>
 
           {/* Sticky Footer Actions */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#244438] bg-[#14271F]/88 px-5 py-4 sm:px-6">
-            <span className="hidden text-xs text-[#94A3B8] sm:inline">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 sm:px-6">
+            <span className="hidden text-xs text-[#64748B] sm:inline">
               {hasChanges ? 'Changes apply after saving.' : 'No pending changes.'}
             </span>
             <div className="flex w-full items-center justify-end gap-2.5 sm:w-auto">
@@ -948,7 +948,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
                 type="button"
                 disabled={saving}
                 onClick={requestClose}
-                className="min-h-[42px] flex-1 rounded-lg border border-[#244438] px-5 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40 sm:flex-none"
+                className="min-h-[42px] flex-1 rounded-lg border border-[#E2E8F0] px-5 text-xs font-medium text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] disabled:opacity-40 sm:flex-none"
               >
                 Cancel
               </button>
@@ -987,7 +987,7 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
       {/* Unsaved Changes Confirmation Dialog */}
       {showDiscardDialog && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B1A16]/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-sm"
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="discard-dialog-title"
@@ -995,20 +995,20 @@ export function ProfileEditorModal({ profile, onClose, onSaved }: ProfileEditorM
           onClick={() => setShowDiscardDialog(false)}
         >
           <div
-            className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4]"
+            className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A]"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 id="discard-dialog-title" className="text-base font-semibold text-[#F8FAFC]">
+            <h3 id="discard-dialog-title" className="text-base font-semibold text-[#0F172A]">
               Discard Changes?
             </h3>
-            <p id="discard-dialog-desc" className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+            <p id="discard-dialog-desc" className="mt-2 text-sm leading-relaxed text-[#64748B]">
               You have unsaved changes. Are you sure you want to leave?
             </p>
             <div className="mt-6 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setShowDiscardDialog(false)}
-                className="min-h-[40px] rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#F0FDF4] transition-colors hover:bg-[#162821]"
+                className="min-h-[40px] rounded-lg border border-[#E2E8F0] px-4 text-xs font-medium text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
               >
                 Keep Editing
               </button>

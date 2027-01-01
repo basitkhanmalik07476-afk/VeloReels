@@ -129,25 +129,25 @@ export function CreatorAnalyticsModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-pop vr-shadow-modal flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
+        className="animate-modal-pop vr-shadow-modal flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#244438] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#244438] bg-[#172B23] text-[#F8FAFC]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A]">
               <BarChart3 className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-display text-base font-bold text-[#F8FAFC]">
+              <h2 className="font-display text-base font-bold text-[#0F172A]">
                 Creator Analytics
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#64748B]">
                 Live performance for @{profile.username}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 rounded-full border border-[#244438] bg-[#0B1411] p-0.5">
+            <div className="flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
               {(
                 [
                   { id: '7d', label: '7D' },
@@ -162,7 +162,7 @@ export function CreatorAnalyticsModal({
                   className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                     range === r.id
                       ? 'bg-[#064E3B] text-white'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      : 'text-[#64748B] hover:text-[#0F172A]'
                   }`}
                 >
                   {r.label}
@@ -173,7 +173,7 @@ export function CreatorAnalyticsModal({
               type="button"
               onClick={onClose}
               aria-label="Close analytics"
-              className="vr-focus flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411] text-[#CBD5E1] hover:bg-[#172B23]"
+              className="vr-focus flex h-8 w-8 items-center justify-center rounded-full bg-[#F8FAFC] text-[#334155] hover:bg-[#F1F5F9]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -188,40 +188,40 @@ export function CreatorAnalyticsModal({
                 label: 'Followers',
                 value: formatCompactNumber(profile.followersCount),
                 icon: Users,
-                tone: 'text-[#F8FAFC] bg-[#172B23]',
+                tone: 'text-[#0F172A] bg-[#F1F5F9]',
               },
               {
                 label: 'Total Views',
                 value: formatCompactNumber(metrics.totalViews),
                 icon: Eye,
-                tone: 'text-[#60A5FA] bg-[#2563EB]/16',
+                tone: 'text-[#2563EB] bg-[#EFF6FF]',
               },
               {
                 label: 'Engagement',
                 value: `${metrics.engagementRate.toFixed(1)}%`,
                 icon: TrendingUp,
-                tone: 'text-[#34D399] bg-[#172B23]',
+                tone: 'text-[#059669] bg-[#F1F5F9]',
               },
               {
                 label: 'Tips Earned',
                 value: `${formatCompactNumber(metrics.tipsCoins)}`,
                 icon: Coins,
-                tone: 'text-[#F3D986] bg-[#172B23]/85',
+                tone: 'text-[#92400E] bg-[#F1F5F9]',
               },
             ].map((kpi) => {
               const Icon = kpi.icon;
               return (
                 <div
                   key={kpi.label}
-                  className="rounded-2xl border border-[#244438] bg-[#0B1411]/65 p-3.5"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-[#94A3B8]">{kpi.label}</span>
+                    <span className="text-[11px] font-medium text-[#64748B]">{kpi.label}</span>
                     <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${kpi.tone}`}>
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="mt-2 font-mono text-xl font-bold tabular-nums text-[#0F172A]">
                     {kpi.value}
                   </p>
                 </div>
@@ -230,40 +230,40 @@ export function CreatorAnalyticsModal({
           </div>
 
           {/* Secondary Breakdown */}
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#244438] bg-[#12221B]/90 px-4 py-3 text-xs text-[#CBD5E1]">
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-xs text-[#334155]">
             <span className="inline-flex items-center gap-1.5">
-              <Film className="h-3.5 w-3.5 text-[#60A5FA]" />
-              <strong className="font-mono text-[#F8FAFC]">{formatCompactNumber(metrics.reelViews)}</strong> reel views
+              <Film className="h-3.5 w-3.5 text-[#2563EB]" />
+              <strong className="font-mono text-[#0F172A]">{formatCompactNumber(metrics.reelViews)}</strong> reel views
             </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
-              <ImageIcon className="h-3.5 w-3.5 text-[#34D399]" />
-              <strong className="font-mono text-[#F8FAFC]">{formatCompactNumber(metrics.postViews)}</strong> post views
+              <ImageIcon className="h-3.5 w-3.5 text-[#059669]" />
+              <strong className="font-mono text-[#0F172A]">{formatCompactNumber(metrics.postViews)}</strong> post views
             </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
               <Heart className="h-3.5 w-3.5 text-[#D63649]" />
-              <strong className="font-mono text-[#F8FAFC]">{formatCompactNumber(metrics.likes)}</strong> likes
+              <strong className="font-mono text-[#0F172A]">{formatCompactNumber(metrics.likes)}</strong> likes
             </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
-              <MessageCircle className="h-3.5 w-3.5 text-[#60A5FA]" />
-              <strong className="font-mono text-[#F8FAFC]">{formatCompactNumber(metrics.comments)}</strong> comments
+              <MessageCircle className="h-3.5 w-3.5 text-[#2563EB]" />
+              <strong className="font-mono text-[#0F172A]">{formatCompactNumber(metrics.comments)}</strong> comments
             </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
-              <Share2 className="h-3.5 w-3.5 text-[#F8FAFC]" />
-              <strong className="font-mono text-[#F8FAFC]">{formatCompactNumber(metrics.shares)}</strong> shares
+              <Share2 className="h-3.5 w-3.5 text-[#0F172A]" />
+              <strong className="font-mono text-[#0F172A]">{formatCompactNumber(metrics.shares)}</strong> shares
             </span>
           </div>
 
           {/* Chart */}
-          <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
-            <h3 className="text-xs font-semibold text-[#F8FAFC]">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4">
+            <h3 className="text-xs font-semibold text-[#0F172A]">
               Views vs Interactions (Top Content)
             </h3>
             {chartData.length === 0 ? (
-              <p className="py-10 text-center text-xs text-[#94A3B8]">
+              <p className="py-10 text-center text-xs text-[#64748B]">
                 No posts published in this date range yet.
               </p>
             ) : (
@@ -275,10 +275,12 @@ export function CreatorAnalyticsModal({
                     <YAxis tick={{ fontSize: 10, fill: '#94A3B8' }} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#12221B',
-                        border: '1px solid #244438',
+                        backgroundColor: '#FFFFFF',
+                        border: '1px solid #E2E8F0',
                         borderRadius: '12px',
                         fontSize: '12px',
+                        color: '#0F172A',
+                        boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
                       }}
                     />
                     <Bar dataKey="Views" fill="#10B981" radius={[6, 6, 0, 0]} />
@@ -291,11 +293,11 @@ export function CreatorAnalyticsModal({
 
           {/* Top Content Table */}
           {topPosts.length > 0 && (
-            <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90">
-              <div className="border-b border-[#244438] px-4 py-3">
-                <h3 className="text-xs font-semibold text-[#F8FAFC]">Top Performing Posts</h3>
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white">
+              <div className="border-b border-[#E2E8F0] px-4 py-3">
+                <h3 className="text-xs font-semibold text-[#0F172A]">Top Performing Posts</h3>
               </div>
-              <div className="divide-y divide-[#244438]">
+              <div className="divide-y divide-[#E2E8F0]">
                 {topPosts.map((p) => (
                   <div
                     key={p.id}
@@ -303,15 +305,15 @@ export function CreatorAnalyticsModal({
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       {p.mediaType === 'reel' ? (
-                        <Film className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                        <Film className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
                       ) : (
-                        <ImageIcon className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
+                        <ImageIcon className="h-3.5 w-3.5 shrink-0 text-[#059669]" />
                       )}
-                      <span className="truncate font-medium text-[#F0FDF4]">
+                      <span className="truncate font-medium text-[#0F172A]">
                         {p.overlayText || p.caption || 'Untitled post'}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#94A3B8]">
+                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#64748B]">
                       {formatCompactNumber(p.viewsCount)}v · {formatCompactNumber(p.likesCount)}l ·{' '}
                       {formatCompactNumber(p.commentsCount)}c
                     </span>
@@ -321,7 +323,7 @@ export function CreatorAnalyticsModal({
             </div>
           )}
 
-          <p className="text-[11px] text-[#7C9289]">
+          <p className="text-[11px] text-[#64748B]">
             Metrics reflect real recorded activity from your VeloReels posts and wallet tips in the selected window.
           </p>
         </div>

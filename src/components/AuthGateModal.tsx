@@ -58,12 +58,12 @@ export function AuthGateModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0B1A16]/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0F172A]/45 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
-      <div className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 sm:rounded-2xl">
+      <div className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white sm:rounded-2xl">
         <div className="relative h-44 w-full overflow-hidden bg-[#064E3B]">
           <img
             src={ASSET_IMAGES.heroStudio}
@@ -76,12 +76,12 @@ export function AuthGateModal({
             type="button"
             onClick={onClose}
             aria-label="Close sign in dialog"
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#022C22]/70 text-white transition-colors hover:bg-[#022C22]"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white transition-colors hover:bg-black/55"
           >
             <X className="h-4 w-4" />
           </button>
           <div className="absolute inset-0 flex items-center gap-4 px-6 text-white">
-            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#064E3B] ring-1 ring-[#10B981]/30 shadow-lg">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#064E3B] ring-1 ring-[#10B981]/35 shadow-lg">
               <img
                 src={ASSET_IMAGES.logoFull}
                 alt="VeloReels"
@@ -90,25 +90,25 @@ export function AuthGateModal({
             </div>
             <div className="min-w-0">
               <h2 className="font-display text-xl font-semibold tracking-tight text-white">{title}</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#D8EAE0]">
+              <p className="mt-1 text-xs leading-relaxed text-[#E2F3EC]">
                 Record reels, collaborate, earn virtual coins, and grow communities.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="space-y-5 p-6">
-          <div className="grid grid-cols-3 gap-3 border-b border-[#244438] pb-5 text-center text-xs text-[#94A3B8]">
+        <div className="space-y-5 bg-white p-6">
+          <div className="grid grid-cols-3 gap-3 border-b border-[#E2E8F0] pb-5 text-center text-xs font-medium text-[#64748B]">
             <div className="flex flex-col items-center gap-1.5">
-              <Film className="h-4 w-4 text-[#60A5FA]" />
+              <Film className="h-4 w-4 text-[#2563EB]" />
               <span>15–45s Reels</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <Gift className="h-4 w-4 text-[#F3D986]" />
+              <Gift className="h-4 w-4 text-[#D97706]" />
               <span>Virtual Coins</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-[#34D399]" />
+              <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
               <span>Verified Feed</span>
             </div>
           </div>
@@ -116,7 +116,7 @@ export function AuthGateModal({
           <div>
             <label
               htmlFor="referral-code-input"
-              className="block text-xs font-medium text-[#94A3B8]"
+              className="block text-xs font-medium text-[#334155]"
             >
               Invite or Referral Code (optional)
             </label>
@@ -137,13 +137,13 @@ export function AuthGateModal({
                 type="button"
                 onClick={handleCheckReferral}
                 disabled={checkingRef || referralCode.length < 6}
-                className="shrink-0 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 py-2.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-50"
+                className="shrink-0 rounded-lg border border-[#2563EB]/25 bg-[#EFF6FF] px-3.5 py-2.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#DBEAFE] disabled:opacity-50"
               >
                 {checkingRef ? 'Checking' : 'Verify'}
               </button>
             </div>
             {refFeedback && (
-              <p className="mt-1.5 text-xs text-[#94A3B8]">{refFeedback}</p>
+              <p className="mt-1.5 text-xs text-[#64748B]">{refFeedback}</p>
             )}
           </div>
 
@@ -151,7 +151,7 @@ export function AuthGateModal({
             type="button"
             onClick={handleSignIn}
             disabled={signingIn}
-            className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-full bg-[#064E3B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#064E3B] active:scale-[0.99] disabled:opacity-60"
+            className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-full bg-[#064E3B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#053E2F] active:scale-[0.99] disabled:opacity-60"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -174,7 +174,7 @@ export function AuthGateModal({
             {signingIn ? 'Signing in...' : 'Continue with Google'}
           </button>
 
-          <p className="text-center text-xs leading-relaxed text-[#7C9289]">
+          <p className="text-center text-xs leading-relaxed text-[#64748B]">
             Coins are virtual promotional points with no cash withdrawal in this release.
           </p>
         </div>

@@ -8,6 +8,7 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { AuthGateModal } from './components/AuthGateModal.tsx';
 import { HomeFeedView } from './components/HomeFeedView.tsx';
+import { PWAStatusBanners } from './components/PWAOverlays.tsx';
 import { CreateMenuModal } from './components/CreateMenuModal.tsx';
 import { CreatePostModal } from './components/CreatePostModal.tsx';
 import { CreateStoryModal, GlobalStoryViewer } from './components/StoriesBar.tsx';
@@ -570,7 +571,7 @@ function VeloReelsApp() {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90"
+          className="animate-modal-pop vr-shadow-modal relative w-full max-w-md overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white"
         >
           <button
             type="button"
@@ -579,24 +580,24 @@ function VeloReelsApp() {
               pushRoute(activeView);
             }}
             aria-label="Close shared post"
-            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411]/75 text-white hover:bg-[#0B1411]"
+            className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/75"
           >
             <X className="h-4 w-4" />
           </button>
 
           {sharedPostState.loading ? (
-            <div className="p-12 text-center text-sm text-[#94A3B8]">Loading shared post...</div>
+            <div className="p-12 text-center text-sm text-[#64748B]">Loading shared post...</div>
           ) : sharedPostState.unavailable || !sharedPostState.post ? (
             <div className="p-10 text-center">
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">Post unavailable</h3>
-              <p className="mt-1.5 text-xs text-[#94A3B8]">
+              <h3 className="font-display text-base font-bold text-[#0F172A]">Post unavailable</h3>
+              <p className="mt-1.5 text-xs text-[#64748B]">
                 This post may have been deleted, made private, or you may not have access to view it.
               </p>
             </div>
           ) : (
             <div>
               {sharedPostState.post.mediaUrl && (
-                <div className="max-h-[55vh] w-full bg-[#0B1411]">
+                <div className="max-h-[55vh] w-full bg-[#0F172A]">
                   {sharedPostState.post.mediaType === 'reel' ||
                   /\.(mp4|webm|mov|ogv)(\?|$)/i.test(sharedPostState.post.mediaUrl) ? (
                     <video
@@ -614,7 +615,7 @@ function VeloReelsApp() {
                   )}
                 </div>
               )}
-              <div className="p-5">
+              <div className="bg-white p-5">
                 <button
                   type="button"
                   onClick={() => {
@@ -630,26 +631,26 @@ function VeloReelsApp() {
                     size="sm"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#F8FAFC] hover:underline">
+                    <p className="text-sm font-semibold text-[#0F172A] hover:underline">
                       {sharedPostState.post.authorDisplayName}
                     </p>
-                    <p className="text-xs text-[#94A3B8]">
+                    <p className="text-xs text-[#64748B]">
                       @{sharedPostState.post.authorUsername} · {formatTimestamp(sharedPostState.post.createdAt)}
                     </p>
                   </div>
                 </button>
                 {sharedPostState.post.overlayText && (
-                  <h3 className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+                  <h3 className="mt-3 text-sm font-semibold text-[#0F172A]">
                     {sharedPostState.post.overlayText}
                   </h3>
                 )}
                 {sharedPostState.post.caption && (
-                  <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#E2E8F0]">
+                  <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#334155]">
                     {sharedPostState.post.caption}
                   </p>
                 )}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#244438] pt-3">
-                  <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
+                  <span className="font-mono text-[11px] tabular-nums text-[#64748B]">
                     {sharedPostState.post.tipsTotalCoins
                       ? `${sharedPostState.post.tipsTotalCoins.toLocaleString()} coins tipped`
                       : `${(sharedPostState.post.viewsCount || 0).toLocaleString()} views · ${(sharedPostState.post.sharesCount || 0).toLocaleString()} shares`}
@@ -658,7 +659,7 @@ function VeloReelsApp() {
                     <button
                       type="button"
                       onClick={() => setShareModalPost(sharedPostState.post)}
-                      className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#244438] bg-[#0B1411] px-3.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
+                      className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
                     >
                       <Share2 className="h-3.5 w-3.5" />
                       Share
@@ -672,9 +673,9 @@ function VeloReelsApp() {
                               ? setTipSharedPost(sharedPostState.post)
                               : setAuthModalOpen(true)
                           }
-                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#12221B]/90 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
+                          className="vr-focus inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#D4AF37]/60 bg-[#FFFBEB] px-4 text-xs font-semibold text-[#92400E] transition-colors hover:bg-[#FEF3C7]"
                         >
-                          <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          <Coins className="h-3.5 w-3.5 text-[#D97706]" />
                           Tip creator
                         </button>
                       )}
@@ -836,6 +837,7 @@ export default function App() {
             <TierCacheProvider>
               <StoriesProvider>
                 <VeloReelsApp />
+                <PWAStatusBanners />
               </StoriesProvider>
             </TierCacheProvider>
           </AuthProvider>

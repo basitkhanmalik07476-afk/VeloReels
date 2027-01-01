@@ -141,14 +141,14 @@ export function MessengerInfoSidebar({
   const isOnline = Boolean(!isBlocked && presence?.showOnlineStatus && presence?.online);
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#12221B] text-[#F8FAFC]">
+    <div className="flex h-full min-h-0 flex-col bg-white text-[#0F172A]">
       <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3.5">
-        <h2 className="font-display text-sm font-bold text-[#F8FAFC]">Chat Details</h2>
+        <h2 className="font-display text-sm font-bold text-[#0F172A]">Chat Details</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close chat details"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -161,20 +161,20 @@ export function MessengerInfoSidebar({
             <Avatar src={partner.avatarUrl} name={partner.displayName} size="lg" />
             {isOnline && (
               <span
-                className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#12221B] bg-[#10B981]"
+                className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#10B981]"
                 aria-label="Active now"
               />
             )}
           </div>
           <div className="mt-3 flex max-w-full items-center justify-center gap-1.5">
-            <h3 className="truncate font-display text-base font-bold text-[#F8FAFC]">
+            <h3 className="truncate font-display text-base font-bold text-[#0F172A]">
               {partner.displayName}
             </h3>
             {partner.isVerified && (
               <BadgeCheck className="h-4 w-4 shrink-0 text-[#2563EB]" aria-label="Verified" />
             )}
           </div>
-          <p className="truncate text-xs text-[#94A3B8]">@{partner.username}</p>
+          <p className="truncate text-xs text-[#64748B]">@{partner.username}</p>
           {activeStatus && (
             <p className="mt-1 text-[11px] font-medium text-[#10B981]">{activeStatus}</p>
           )}
@@ -184,45 +184,45 @@ export function MessengerInfoSidebar({
             </div>
           )}
           {partner.bio && (
-            <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#94A3B8] [overflow-wrap:anywhere]">
+            <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#64748B] [overflow-wrap:anywhere]">
               {partner.bio}
             </p>
           )}
 
-          <div className="mt-3.5 grid w-full grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0B1411] p-2 text-center">
+          <div className="mt-3.5 grid w-full grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#F8FAFC] p-2 text-center">
             <div>
-              <p className="font-mono text-xs font-bold text-[#F8FAFC]">
+              <p className="font-mono text-xs font-bold text-[#0F172A]">
                 {partner.postsCount || 0}
               </p>
-              <p className="text-[10px] text-[#94A3B8]">Posts</p>
+              <p className="text-[10px] text-[#64748B]">Posts</p>
             </div>
             <div>
-              <p className="font-mono text-xs font-bold text-[#F8FAFC]">
+              <p className="font-mono text-xs font-bold text-[#0F172A]">
                 {partner.followersCount || 0}
               </p>
-              <p className="text-[10px] text-[#94A3B8]">Followers</p>
+              <p className="text-[10px] text-[#64748B]">Followers</p>
             </div>
             <div>
-              <p className="font-mono text-xs font-bold text-[#F8FAFC]">
+              <p className="font-mono text-xs font-bold text-[#0F172A]">
                 {partner.followingCount || 0}
               </p>
-              <p className="text-[10px] text-[#94A3B8]">Following</p>
+              <p className="text-[10px] text-[#64748B]">Following</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => onViewProfile(partner.uid)}
-            className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] ring-1 ring-[#10B981]/30 transition-colors hover:bg-[#10B981] hover:text-[#022C22]"
+            className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-semibold text-white ring-1 ring-[#10B981]/30 transition-colors hover:bg-[#10B981] hover:text-[#022C22]"
           >
             <User className="h-3.5 w-3.5" />
             View Profile
           </button>
 
           {mutuals.length > 0 && (
-            <div className="mt-3 flex w-full items-center gap-2 rounded-xl bg-[#0B1411]/70 px-3 py-2 text-left">
+            <div className="mt-3 flex w-full items-center gap-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-left">
               <Users className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
-              <p className="truncate text-[11px] text-[#94A3B8]">
+              <p className="truncate text-[11px] text-[#64748B]">
                 Mutual: {mutuals.map((m) => `@${m.username}`).join(', ')}
               </p>
             </div>
@@ -231,48 +231,48 @@ export function MessengerInfoSidebar({
 
         {/* Conversation Settings */}
         <div className="border-b border-white/10 p-3">
-          <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
             Conversation Controls
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={onToggleMute}
-              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0B1411] px-2.5 py-2 text-[11px] font-medium text-[#F8FAFC] hover:border-[#10B981]/40"
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-medium text-[#0F172A] hover:border-[#10B981]/40"
             >
               {settings?.muted ? (
                 <Bell className="h-3.5 w-3.5 text-[#D4AF37]" />
               ) : (
-                <BellOff className="h-3.5 w-3.5 text-[#94A3B8]" />
+                <BellOff className="h-3.5 w-3.5 text-[#64748B]" />
               )}
               {settings?.muted ? 'Unmute' : 'Mute'}
             </button>
             <button
               type="button"
               onClick={onTogglePin}
-              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0B1411] px-2.5 py-2 text-[11px] font-medium text-[#F8FAFC] hover:border-[#D4AF37]/40"
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-medium text-[#0F172A] hover:border-[#D4AF37]/40"
             >
               {settings?.pinned ? (
                 <PinOff className="h-3.5 w-3.5 text-[#D4AF37]" />
               ) : (
-                <Pin className="h-3.5 w-3.5 text-[#94A3B8]" />
+                <Pin className="h-3.5 w-3.5 text-[#64748B]" />
               )}
               {settings?.pinned ? 'Unpin' : 'Pin chat'}
             </button>
             <button
               type="button"
               onClick={onToggleArchive}
-              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0B1411] px-2.5 py-2 text-[11px] font-medium text-[#F8FAFC] hover:border-[#10B981]/40"
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-medium text-[#0F172A] hover:border-[#10B981]/40"
             >
-              <Archive className="h-3.5 w-3.5 text-[#94A3B8]" />
+              <Archive className="h-3.5 w-3.5 text-[#64748B]" />
               {settings?.archived ? 'Unarchive' : 'Archive'}
             </button>
             <button
               type="button"
               onClick={onClearHistory}
-              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0B1411] px-2.5 py-2 text-[11px] font-medium text-[#F8FAFC] hover:border-amber-400/40"
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-medium text-[#0F172A] hover:border-amber-400/40"
             >
-              <Trash2 className="h-3.5 w-3.5 text-[#94A3B8]" />
+              <Trash2 className="h-3.5 w-3.5 text-[#64748B]" />
               Clear chat
             </button>
           </div>
@@ -280,7 +280,7 @@ export function MessengerInfoSidebar({
 
         {/* Shared Media / Files / Links / Calls */}
         <div className="border-b border-white/10 p-3">
-          <div className="mb-2.5 flex rounded-xl bg-[#0B1411] p-1">
+          <div className="mb-2.5 flex rounded-xl bg-[#F8FAFC] p-1">
             {(
               [
                 ['media', 'Media', shared.media.length],
@@ -295,8 +295,8 @@ export function MessengerInfoSidebar({
                 onClick={() => setTab(key)}
                 className={`flex-1 rounded-lg px-1.5 py-1.5 text-[10px] font-semibold transition-colors ${
                   tab === key
-                    ? 'bg-[#064E3B] text-[#F8FAFC]'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-[#064E3B] text-white'
+                    : 'text-[#64748B] hover:text-white'
                 }`}
               >
                 {label}
@@ -307,7 +307,7 @@ export function MessengerInfoSidebar({
 
           {tab === 'media' && (
             shared.media.length === 0 ? (
-              <div className="py-6 text-center text-[11px] text-[#94A3B8]">
+              <div className="py-6 text-center text-[11px] text-[#64748B]">
                 <ImageIcon className="mx-auto mb-1.5 h-5 w-5 opacity-50" />
                 No shared photos or videos yet
               </div>
@@ -318,7 +318,7 @@ export function MessengerInfoSidebar({
                     key={`${item.msgId}-${item.url}`}
                     type="button"
                     onClick={() => onJumpToMessage?.(item.msgId)}
-                    className="relative aspect-square overflow-hidden rounded-lg border border-white/10 bg-[#0B1411]"
+                    className="relative aspect-square overflow-hidden rounded-lg border border-white/10 bg-[#F8FAFC]"
                     title={item.name || 'Open in chat'}
                   >
                     {item.type === 'video' ? (
@@ -334,7 +334,7 @@ export function MessengerInfoSidebar({
 
           {tab === 'files' && (
             shared.files.length === 0 ? (
-              <div className="py-6 text-center text-[11px] text-[#94A3B8]">
+              <div className="py-6 text-center text-[11px] text-[#64748B]">
                 <FileText className="mx-auto mb-1.5 h-5 w-5 opacity-50" />
                 No shared documents yet
               </div>
@@ -347,18 +347,18 @@ export function MessengerInfoSidebar({
                       download={f.name}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs text-[#F8FAFC] hover:border-[#10B981]/50"
+                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] hover:border-[#10B981]/50"
                     >
-                      <FileText className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+                      <FileText className="h-4 w-4 shrink-0 text-[#2563EB]" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate">{f.name}</p>
                         {f.size ? (
-                          <p className="font-mono text-[10px] text-[#94A3B8]">
+                          <p className="font-mono text-[10px] text-[#64748B]">
                             {formatFileSize(f.size)}
                           </p>
                         ) : null}
                       </div>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
                     </a>
                   </li>
                 ))}
@@ -368,7 +368,7 @@ export function MessengerInfoSidebar({
 
           {tab === 'links' && (
             shared.links.length === 0 ? (
-              <div className="py-6 text-center text-[11px] text-[#94A3B8]">
+              <div className="py-6 text-center text-[11px] text-[#64748B]">
                 <Link2 className="mx-auto mb-1.5 h-5 w-5 opacity-50" />
                 No shared links yet
               </div>
@@ -380,11 +380,11 @@ export function MessengerInfoSidebar({
                       href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-[11px] text-[#60A5FA] hover:border-[#2563EB]/60"
+                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-[11px] text-[#2563EB] hover:border-[#2563EB]/60"
                     >
                       <Link2 className="h-3.5 w-3.5 shrink-0" />
                       <span className="min-w-0 flex-1 truncate">{l.url}</span>
-                      <ExternalLink className="h-3 w-3 shrink-0 text-[#94A3B8]" />
+                      <ExternalLink className="h-3 w-3 shrink-0 text-[#64748B]" />
                     </a>
                   </li>
                 ))}
@@ -394,7 +394,7 @@ export function MessengerInfoSidebar({
 
           {tab === 'calls' && (
             callHistory.length === 0 ? (
-              <div className="py-6 text-center text-[11px] text-[#94A3B8]">
+              <div className="py-6 text-center text-[11px] text-[#64748B]">
                 <Phone className="mx-auto mb-1.5 h-5 w-5 opacity-50" />
                 No calls in this chat yet
               </div>
@@ -406,7 +406,7 @@ export function MessengerInfoSidebar({
                   return (
                     <li
                       key={call.id}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2"
+                      className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2"
                     >
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
@@ -424,7 +424,7 @@ export function MessengerInfoSidebar({
                         )}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-1 text-[11px] font-semibold capitalize text-[#F8FAFC]">
+                        <p className="flex items-center gap-1 text-[11px] font-semibold capitalize text-[#0F172A]">
                           {call.callType === 'video' ? (
                             <Video className="h-3 w-3 text-[#D4AF37]" />
                           ) : (
@@ -440,7 +440,7 @@ export function MessengerInfoSidebar({
                             ? 'Outgoing call'
                             : 'Incoming call'}
                         </p>
-                        <p className="text-[10px] text-[#94A3B8]">
+                        <p className="text-[10px] text-[#64748B]">
                           {formatTimestamp(call.createdAt)}
                           {call.durationSec ? ` · ${formatCallDuration(call.durationSec)}` : ''}
                         </p>
@@ -455,13 +455,13 @@ export function MessengerInfoSidebar({
 
         {/* Privacy & Safety */}
         <div className="space-y-1.5 p-3">
-          <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
             Privacy & Safety
           </p>
           <button
             type="button"
             onClick={onToggleBlock}
-            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs font-semibold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10"
+            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10"
           >
             <Ban className="h-3.5 w-3.5" />
             {isBlocked ? 'Unblock user' : 'Block user'}
@@ -469,7 +469,7 @@ export function MessengerInfoSidebar({
           <button
             type="button"
             onClick={onReport}
-            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs font-semibold text-amber-300 hover:border-amber-500/40 hover:bg-amber-500/10"
+            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-amber-300 hover:border-amber-500/40 hover:bg-amber-500/10"
           >
             <Flag className="h-3.5 w-3.5" />
             Report user
@@ -477,7 +477,7 @@ export function MessengerInfoSidebar({
           <button
             type="button"
             onClick={onDeleteConversation}
-            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#0B1411] px-3 py-2 text-xs font-semibold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10"
+            className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Delete chat from inbox

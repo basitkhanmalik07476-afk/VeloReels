@@ -182,11 +182,11 @@ export function NotificationsView({
   if (!profile) {
     return (
       <div className="animate-view-in mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-[#D4AF37]/14 text-[#F3D986]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-[#FFFBEB] text-[#B45309]">
           <Bell className="h-7 w-7" strokeWidth={1.85} />
         </div>
         <h1 className="vr-page-title mt-4">Activity</h1>
-        <p className="mt-2 text-sm text-[#94A3B8]">
+        <p className="mt-2 text-sm text-[#64748B]">
           Sign in to receive alerts when creators react, comment, follow, message, or reward your content.
         </p>
         <button
@@ -204,36 +204,36 @@ export function NotificationsView({
     switch (type) {
       case 'like':
       case 'reaction':
-        return <Heart className="h-4 w-4 text-[#D63649]" strokeWidth={1.9} />;
+        return <Heart className="h-4 w-4 text-[#DC2626]" strokeWidth={1.9} />;
       case 'comment':
       case 'reply':
-        return <MessageCircle className="h-4 w-4 text-[#60A5FA]" strokeWidth={1.9} />;
+        return <MessageCircle className="h-4 w-4 text-[#2563EB]" strokeWidth={1.9} />;
       case 'message':
-        return <MessageSquare className="h-4 w-4 text-[#60A5FA]" strokeWidth={1.9} />;
+        return <MessageSquare className="h-4 w-4 text-[#2563EB]" strokeWidth={1.9} />;
       case 'call':
-        return <Phone className="h-4 w-4 text-[#34D399]" strokeWidth={1.9} />;
+        return <Phone className="h-4 w-4 text-[#16A34A]" strokeWidth={1.9} />;
       case 'follow':
-        return <UserPlus className="h-4 w-4 text-[#34D399]" strokeWidth={1.9} />;
+        return <UserPlus className="h-4 w-4 text-[#059669]" strokeWidth={1.9} />;
       case 'story':
         return <Sparkles className="h-4 w-4 text-[#D4AF37]" strokeWidth={1.9} />;
       case 'tier_upgrade':
-        return <Crown className="h-4 w-4 text-[#D4AF37]" strokeWidth={1.9} />;
+        return <Crown className="h-4 w-4 text-[#D97706]" strokeWidth={1.9} />;
       case 'achievement':
-        return <Trophy className="h-4 w-4 text-[#34D399]" strokeWidth={1.9} />;
+        return <Trophy className="h-4 w-4 text-[#059669]" strokeWidth={1.9} />;
       case 'badge':
-        return <Award className="h-4 w-4 text-[#60A5FA]" strokeWidth={1.9} />;
+        return <Award className="h-4 w-4 text-[#2563EB]" strokeWidth={1.9} />;
       case 'tip':
       case 'reward':
       case 'referral':
-        return <Coins className="h-4 w-4 text-[#F3D986]" strokeWidth={1.9} />;
+        return <Coins className="h-4 w-4 text-[#D97706]" strokeWidth={1.9} />;
       default:
-        return <Shield className="h-4 w-4 text-[#F8FAFC]" strokeWidth={1.9} />;
+        return <Shield className="h-4 w-4 text-[#064E3B]" strokeWidth={1.9} />;
     }
   };
 
   return (
     <div className="animate-view-in mx-auto max-w-3xl px-3.5 py-5 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#244438] pb-4 sm:pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 sm:pb-5">
         <div>
           <h1 className="vr-page-title sm:text-3xl">Activity</h1>
           {unreadIds.length > 0 && (
@@ -246,7 +246,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={() => void handleMarkAllRead()}
-            className="vr-focus inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-3.5 text-xs font-semibold text-[#60A5FA] transition-all duration-150 hover:bg-[#2563EB]/25 active:scale-95 sm:px-4"
+            className="vr-focus inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2563EB]/25 bg-[#EFF6FF] px-3.5 text-xs font-semibold text-[#2563EB] transition-all duration-150 hover:bg-[#DBEAFE] active:scale-95 sm:px-4"
           >
             <CheckCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
             Mark all as read
@@ -266,15 +266,15 @@ export function NotificationsView({
               onClick={() => setCategory(cat.id)}
               className={`vr-focus inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-[#10B981]/35 bg-[#064E3B] text-white'
-                  : 'border-[#244438] bg-[#12221B]/90 text-[#CBD5E1] hover:bg-[#172B23]'
+                  ? 'border-[#064E3B] bg-[#064E3B] text-white shadow-sm'
+                  : 'border-[#E2E8F0] bg-white text-[#334155] hover:bg-[#F1F5F9]'
               }`}
             >
               <span>{cat.label}</span>
               {unreadInCat > 0 && (
                 <span
                   className={`inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[10px] tabular-nums ${
-                    active ? 'bg-[#D4AF37] text-[#022C22]' : 'bg-[#2563EB]/16 text-[#60A5FA]'
+                    active ? 'bg-[#D4AF37] text-[#0F172A]' : 'bg-[#EFF6FF] text-[#2563EB]'
                   }`}
                 >
                   {unreadInCat}
@@ -293,20 +293,20 @@ export function NotificationsView({
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="vr-card mt-5 flex flex-col items-center px-6 py-12 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#244438] bg-[#172B23] text-[#F8FAFC]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#064E3B]">
             <Bell className="h-5 w-5" strokeWidth={1.85} />
           </span>
           <p className="vr-card-title mt-3.5">
             {category === 'all' ? 'No notifications yet' : `No ${category} alerts`}
           </p>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs text-[#64748B]">
             {category === 'all'
               ? 'Likes, comments, new followers, and coin rewards will appear here in real time.'
               : 'Try switching back to All to see your other updates.'}
           </p>
         </div>
       ) : (
-        <div className="vr-card mt-5 divide-y divide-[#244438] overflow-hidden">
+        <div className="vr-card mt-5 divide-y divide-[#E2E8F0] overflow-hidden">
           {filteredItems.map((n) => (
             <div
               key={n.id}
@@ -319,16 +319,18 @@ export function NotificationsView({
                   void handleOpenNotification(n);
                 }
               }}
-              className={`vr-focus vr-card-enter group flex w-full cursor-pointer items-start gap-3 px-3.5 py-3.5 text-left transition-all duration-150 hover:bg-[#0B1411] sm:gap-3.5 sm:px-5 sm:py-4 ${
-                n.isRead ? 'opacity-78 hover:opacity-100' : 'bg-[#14271F]/88'
+              className={`vr-focus vr-card-enter group flex w-full cursor-pointer items-start gap-3 px-3.5 py-3.5 text-left transition-all duration-150 hover:bg-[#F1F5F9] sm:gap-3.5 sm:px-5 sm:py-4 ${
+                n.isRead ? 'bg-white' : 'bg-[#FFFBEB]/65 hover:bg-[#FEF3C7]/45'
               }`}
             >
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#244438] bg-[#172B23]">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC]">
                 {getIcon(n.type)}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="break-words text-sm font-medium text-[#F0FDF4]">{n.message}</p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                <p className={`break-words text-sm ${n.isRead ? 'font-normal text-[#334155]' : 'font-semibold text-[#0F172A]'}`}>
+                  {n.message}
+                </p>
+                <p className="mt-0.5 text-xs text-[#64748B]">
                   {formatTimestamp(n.createdAt)} {!n.isRead && '· Unread'}
                 </p>
               </div>
@@ -344,7 +346,8 @@ export function NotificationsView({
                   disabled={deletingId === n.id}
                   onClick={(e) => void handleDelete(e, n.id)}
                   aria-label="Delete notification"
-                  className="vr-focus flex h-8 w-8 items-center justify-center rounded-full text-[#7C9289] transition-colors hover:bg-[#EF4444]/16 hover:text-[#FCA5A5] disabled:opacity-40"
+                  title="Delete notification"
+                  className="vr-focus flex h-8 w-8 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

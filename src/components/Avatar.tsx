@@ -51,13 +51,13 @@ export function Avatar({
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className={`${SIZE_CLASSES[size]} shrink-0 rounded-full object-cover transition-transform duration-200 ${
-          storyRing === 'none' ? `ring-1 ring-[#244438] ${className}` : 'ring-1 ring-[#D8EAE0]/70'
+          storyRing === 'none' ? `ring-1 ring-[#E2E8F0] ${className}` : 'ring-1 ring-[#D8EAE0]/70'
         }`}
       />
     ) : (
       <div
         aria-label={name}
-        className={`${SIZE_CLASSES[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064E3B] to-[#064E3B] font-display font-semibold text-[#F8FAFC] transition-transform duration-200 ${
+        className={`${SIZE_CLASSES[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#064E3B] to-[#064E3B] font-display font-semibold text-white transition-transform duration-200 ${
           storyRing === 'none' ? `ring-1 ring-[#D4AF37]/35 ${className}` : ''
         }`}
       >
@@ -79,7 +79,7 @@ export function Avatar({
     <span
       className={`inline-flex shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${RING_PAD[size]} ${ringStyle} ${className}`}
     >
-      <span className="flex items-center justify-center rounded-full bg-[#12221B]/90 p-[1.5px]">
+      <span className="flex items-center justify-center rounded-full bg-white p-[1.5px]">
         {inner}
       </span>
     </span>

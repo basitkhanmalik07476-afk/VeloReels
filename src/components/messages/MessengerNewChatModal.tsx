@@ -113,18 +113,18 @@ export function MessengerNewChatModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-up flex max-h-[84dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#10B981]/25 bg-[#12221B] text-[#F8FAFC] shadow-2xl sm:max-w-md sm:rounded-2xl"
+        className="animate-sheet-up flex max-h-[84dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#10B981]/25 bg-white text-[#0F172A] shadow-2xl sm:max-w-md sm:rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-white/10 bg-[#064E3B]/60 px-5 py-4">
           <div>
-            <h2 className="font-display text-sm font-bold text-[#F8FAFC]">New Message</h2>
-            <p className="text-[11px] text-[#94A3B8]">Find creators by name or @username</p>
+            <h2 className="font-display text-sm font-bold text-[#0F172A]">New Message</h2>
+            <p className="text-[11px] text-[#64748B]">Find creators by name or @username</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close new message modal"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -132,7 +132,7 @@ export function MessengerNewChatModal({
 
         <div className="border-b border-white/10 p-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               ref={inputRef}
               type="search"
@@ -153,14 +153,14 @@ export function MessengerNewChatModal({
                 }
               }}
               placeholder="Search people by name or @username..."
-              className="w-full rounded-full border border-white/10 bg-[#0B1411] py-2.5 pl-10 pr-9 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-full border border-white/10 bg-[#F8FAFC] py-2.5 pl-10 pr-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none"
             />
             {queryText && (
               <button
                 type="button"
                 onClick={() => setQueryText('')}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -169,7 +169,7 @@ export function MessengerNewChatModal({
 
           {!queryText && recent.length > 0 && (
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] text-[#94A3B8]">
+              <span className="inline-flex items-center gap-1 text-[10px] text-[#64748B]">
                 <Clock className="h-3 w-3" /> Recent:
               </span>
               {recent.map((q) => (
@@ -177,7 +177,7 @@ export function MessengerNewChatModal({
                   key={q}
                   type="button"
                   onClick={() => setQueryText(q)}
-                  className="rounded-full border border-white/10 bg-[#0B1411] px-2.5 py-0.5 text-[10px] text-[#F8FAFC] hover:border-[#10B981]/50 hover:text-[#10B981]"
+                  className="rounded-full border border-white/10 bg-[#F8FAFC] px-2.5 py-0.5 text-[10px] text-[#0F172A] hover:border-[#10B981]/50 hover:text-[#10B981]"
                 >
                   {q}
                 </button>
@@ -195,8 +195,8 @@ export function MessengerNewChatModal({
             </div>
           ) : results.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <p className="text-sm font-semibold text-[#F8FAFC]">No users found</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">
+              <p className="text-sm font-semibold text-[#0F172A]">No users found</p>
+              <p className="mt-1 text-xs text-[#64748B]">
                 Try a different name or username. Blocked accounts are hidden automatically.
               </p>
             </div>
@@ -221,14 +221,14 @@ export function MessengerNewChatModal({
                         <Avatar src={user.avatarUrl} name={user.displayName} size="md" />
                         {isOnline && (
                           <span
-                            className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#12221B] bg-[#10B981]"
+                            className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#10B981]"
                             aria-label="Online"
                           />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-sm font-semibold text-[#F8FAFC]">
+                          <span className="truncate text-sm font-semibold text-[#0F172A]">
                             {user.displayName}
                           </span>
                           {user.isVerified && (
@@ -238,7 +238,7 @@ export function MessengerNewChatModal({
                             <TierBadge tier={user.activeTier} size="xs" interactive={false} />
                           )}
                         </div>
-                        <p className="truncate text-xs text-[#94A3B8]">
+                        <p className="truncate text-xs text-[#64748B]">
                           @{user.username}
                           {label ? ` · ${label}` : ''}
                         </p>

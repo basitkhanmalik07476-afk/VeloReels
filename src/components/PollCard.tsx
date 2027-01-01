@@ -79,18 +79,18 @@ export function PollCard({ pollId, compact = false }: PollCardProps) {
   };
 
   return (
-    <div className={`rounded-2xl border border-[#244438] bg-[#0B1411] ${compact ? 'p-3' : 'p-4'}`}>
+    <div className={`rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] ${compact ? 'p-3' : 'p-4'}`}>
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#6EE7B7]">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#064E3B]">
             <BarChart3 className="h-3.5 w-3.5 text-[#10B981]" />
             {poll.allowMultiple ? 'Multi-choice Poll' : 'Poll'}
           </div>
-          <p className="mt-0.5 text-sm font-semibold text-[#F0FDF4]">{poll.question}</p>
-          {poll.description && <p className="mt-0.5 text-xs text-[#94A3B8]">{poll.description}</p>}
+          <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">{poll.question}</p>
+          {poll.description && <p className="mt-0.5 text-xs text-[#64748B]">{poll.description}</p>}
         </div>
         {isExpired && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#172B23] border border-[#244438] px-2 py-0.5 text-[10px] font-semibold text-[#94A3B8]">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-2 py-0.5 text-[10px] font-semibold text-[#64748B]">
             <Clock className="h-3 w-3" /> Ended
           </span>
         )}
@@ -109,22 +109,22 @@ export function PollCard({ pollId, compact = false }: PollCardProps) {
               disabled={hasVoted || isExpired}
               onClick={() => toggleIdx(idx)}
               className={`relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
-                chosen ? 'border-[#10B981] bg-[#12221B]/90 font-semibold text-[#6EE7B7]' : 'border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] hover:border-[#10B981]'
+                chosen ? 'border-[#10B981] bg-white font-semibold text-[#064E3B]' : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#10B981]'
               }`}
             >
               {(hasVoted || isExpired) && (
                 <div
-                  className="pointer-events-none absolute inset-y-0 left-0 bg-[#10B981]/18 transition-all duration-300"
+                  className="pointer-events-none absolute inset-y-0 left-0 bg-[#ECFDF5] transition-all duration-300"
                   style={{ width: `${pct}%` }}
                 />
               )}
               <div className="relative flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
-                  {chosen && <CheckCircle2 className="h-3.5 w-3.5 text-[#6EE7B7]" />}
+                  {chosen && <CheckCircle2 className="h-3.5 w-3.5 text-[#064E3B]" />}
                   {opt}
                 </span>
                 {(hasVoted || isExpired) && (
-                  <span className="font-mono text-[11px] font-semibold text-[#6EE7B7]">{pct}% ({votes})</span>
+                  <span className="font-mono text-[11px] font-semibold text-[#064E3B]">{pct}% ({votes})</span>
                 )}
               </div>
             </button>
@@ -132,7 +132,7 @@ export function PollCard({ pollId, compact = false }: PollCardProps) {
         })}
       </div>
 
-      <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#94A3B8]">
+      <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#64748B]">
         <span>{poll.totalVotes || 0} voter{poll.totalVotes === 1 ? '' : 's'}</span>
         {!hasVoted && !isExpired && (
           <button

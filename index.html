@@ -1,40 +1,41 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#064E3B" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="VeloReels" />
     <script>
       (function () {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.documentElement.style.colorScheme = 'light';
         try {
-          var t = localStorage.getItem('veloreels_theme');
-          if (t === 'light') {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-            document.documentElement.style.colorScheme = 'light';
-          } else {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-            document.documentElement.style.colorScheme = 'dark';
-          }
+          localStorage.removeItem('veloreels_theme');
+          localStorage.removeItem('veloreels_theme_v2');
         } catch (e) {}
       })();
     </script>
-    <title>VeloReels — Short Video & Rewards Social Platform</title>
+    <title>VeloReels — Short Video &amp; Rewards Social Platform</title>
     <meta name="description" content="Create, edit, and share 15–45 second reels, complete challenges, earn virtual coins, invite friends, and manage communities." />
-    <meta property="og:title" content="VeloReels — Short Video & Rewards Social Platform" />
+    <meta property="og:title" content="VeloReels — Short Video &amp; Rewards Social Platform" />
     <meta property="og:description" content="Create, edit, and share 15–45 second reels, complete challenges, earn virtual coins, invite friends, and manage communities." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/assets/aistudio/Gemini_Generated_Image_05ca98bb1e213aa9_b593cc3a.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/assets/aistudio/Gemini_Generated_Image_05ca98bb1e213aa9_b593cc3a.jpeg" />
-    <link rel="icon" type="image/jpeg" href="/assets/aistudio/Gemini_Generated_Image_b51155daeb43f75e_7ed04be5.jpeg" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/Gemini_Generated_Image_b51155daeb43f75e_7ed04be5.jpeg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[var(--vr-bg)] text-[var(--vr-text)] antialiased selection:bg-[#10B981]/30 selection:text-[#F0FDF4]">
+  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#10B981]/25 selection:text-[#064E3B]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

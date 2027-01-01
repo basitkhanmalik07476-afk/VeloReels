@@ -597,7 +597,7 @@ export function ReelsFeedView({
             <Avatar src={c.authorAvatarUrl} name={c.authorDisplayName} size="sm" />
           </button>
           <div className="min-w-0 flex-1">
-            <div className="rounded-xl border border-[#244438] bg-[#0B1411] px-3 py-2">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <button
                   type="button"
@@ -605,12 +605,12 @@ export function ReelsFeedView({
                     setCommentPost(null);
                     onViewCreator(c.authorUid);
                   }}
-                  className="inline-flex min-w-0 items-center gap-1 font-semibold text-[#F8FAFC] hover:underline"
+                  className="inline-flex min-w-0 items-center gap-1 font-semibold text-[#0F172A] hover:underline"
                 >
                   <span className="truncate">@{c.authorUsername}</span>
                   <TierBadge tier={getUserTier(c.authorUid)} tierConfigs={tiers} size="xs" interactive={false} />
                 </button>
-                <span className="shrink-0 text-[10px] text-[#7C9289]">
+                <span className="shrink-0 text-[10px] text-[#64748B]">
                   {formatTimestamp(c.createdAt)}
                   {c.edited ? ' · Edited' : ''}
                 </span>
@@ -622,14 +622,14 @@ export function ReelsFeedView({
                     value={editingCommentBody}
                     maxLength={400}
                     onChange={(e) => setEditingCommentBody(e.target.value)}
-                    className="w-full rounded-lg border border-[#10B981]/40 bg-[#12221B]/90 px-2.5 py-1.5 text-xs focus:outline-none"
+                    className="w-full rounded-lg border border-[#10B981]/40 bg-white px-2.5 py-1.5 text-xs focus:outline-none"
                     autoFocus
                   />
                   <div className="flex justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={() => setEditingCommentId(null)}
-                      className="text-[10px] font-semibold text-[#94A3B8]"
+                      className="text-[10px] font-semibold text-[#64748B]"
                     >
                       Cancel
                     </button>
@@ -643,14 +643,14 @@ export function ReelsFeedView({
                   </div>
                 </div>
               ) : (
-                <p className="mt-1 text-xs leading-relaxed text-[#F0FDF4]">{c.body}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#0F172A]">{c.body}</p>
               )}
             </div>
-            <div className="mt-1 flex items-center gap-3 px-2 text-[11px] text-[#94A3B8]">
+            <div className="mt-1 flex items-center gap-3 px-2 text-[11px] text-[#64748B]">
               <button
                 type="button"
                 onClick={() => void handleReactComment(c.id)}
-                className={`inline-flex items-center gap-1 ${isLiked ? 'font-semibold text-[#60A5FA]' : ''}`}
+                className={`inline-flex items-center gap-1 ${isLiked ? 'font-semibold text-[#2563EB]' : ''}`}
               >
                 <Heart className={`h-3 w-3 ${isLiked ? 'fill-[#2563EB]' : ''}`} />
                 {c.likesCount || 'Like'}
@@ -659,7 +659,7 @@ export function ReelsFeedView({
                 <button
                   type="button"
                   onClick={() => setReplyTo(c)}
-                  className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
+                  className="inline-flex items-center gap-1 hover:text-[#0F172A]"
                 >
                   <CornerDownRight className="h-3 w-3" /> Reply
                 </button>
@@ -672,14 +672,14 @@ export function ReelsFeedView({
                       setEditingCommentId(c.id);
                       setEditingCommentBody(c.body);
                     }}
-                    className="hover:text-[#F8FAFC]"
+                    className="hover:text-[#0F172A]"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDeleteComment(c.id)}
-                    className="text-[#FCA5A5]"
+                    className="text-[#DC2626]"
                   >
                     Delete
                   </button>
@@ -704,7 +704,7 @@ export function ReelsFeedView({
   if (error) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <p className="text-sm text-[#FCA5A5]">{error}</p>
+        <p className="text-sm text-[#DC2626]">{error}</p>
         <button
           type="button"
           onClick={() => void loadFeed()}
@@ -719,7 +719,7 @@ export function ReelsFeedView({
   if (posts.length === 0) {
     return (
       <div className="animate-view-in mx-auto max-w-4xl px-4 py-8 lg:px-8 lg:py-14">
-        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90">
+        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
           <div className="grid items-stretch md:grid-cols-12">
             <div className="relative min-h-[280px] md:col-span-7">
               <img
@@ -729,7 +729,7 @@ export function ReelsFeedView({
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A16]/90 via-[#064E3B]/40 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-[#F1F6F3]">
+              <div className="absolute bottom-6 left-6 right-6 text-[#0F172A]">
                 <p className="text-xs font-semibold text-[#D4AF37]">
                   Short-form Reels
                 </p>
@@ -739,11 +739,11 @@ export function ReelsFeedView({
               </div>
             </div>
             <div className="flex flex-col justify-center p-7 md:col-span-5">
-              <Film className="h-6 w-6 text-[#34D399]" />
-              <h2 className="mt-4 font-display text-lg font-bold text-[#F8FAFC]">
+              <Film className="h-6 w-6 text-[#059669]" />
+              <h2 className="mt-4 font-display text-lg font-bold text-[#0F172A]">
                 No reels yet
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                 Record or upload a 15–45 second vertical video in Creator Studio to share it immediately with the community.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -759,7 +759,7 @@ export function ReelsFeedView({
                   <button
                     type="button"
                     onClick={onBack}
-                    className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl border border-[#244438] px-4 text-sm font-medium text-[#F0FDF4] transition-colors hover:bg-[#172B23]"
+                    className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl border border-[#E2E8F0] px-4 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Home
@@ -774,7 +774,7 @@ export function ReelsFeedView({
   }
 
   return (
-    <div className="flex h-[100dvh] w-full justify-center bg-[#0B1A16] lg:h-[calc(100dvh-148px)] lg:bg-[#0B1411]">
+    <div className="flex h-[100dvh] w-full justify-center bg-black lg:h-[calc(100dvh-148px)] lg:bg-[#F8FAFC]">
       <div className="reels-snap no-scrollbar flex h-full w-full max-w-[430px] flex-col overflow-y-auto px-0 lg:py-3">
         {posts.map((post) => (
           <ReelCard
@@ -840,17 +840,17 @@ export function ReelsFeedView({
       >
         {commentPost && (
           <div
-            className="animate-sheet-up vr-shadow-modal flex max-h-[78dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 sm:rounded-2xl"
+            className="animate-sheet-up vr-shadow-modal flex max-h-[78dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#244438] sm:hidden" />
-            <div className="flex items-center justify-between gap-2 border-b border-[#244438] px-4 py-3 sm:px-5 sm:py-3.5">
+            <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#E2E8F0] sm:hidden" />
+            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 py-3 sm:px-5 sm:py-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <h2 className="flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold text-[#F8FAFC]">
+                <h2 className="flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold text-[#0F172A]">
                   <span>Comments</span>
                   <span
                     key={`rhdr_${commentPost.id}_${commentPopCounts[commentPost.id] || 0}`}
-                    className={`inline-flex min-w-[22px] items-center justify-center rounded-full border border-[#244438] bg-[#172B23] px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#F8FAFC] ${
+                    className={`inline-flex min-w-[22px] items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#0F172A] ${
                       commentPopCounts[commentPost.id] ? 'animate-comment-count-pop' : ''
                     }`}
                   >
@@ -868,14 +868,14 @@ export function ReelsFeedView({
                     aria-label="Sort comments"
                     className={`inline-flex min-h-[30px] items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/35 ${
                       sortMenuOpen
-                        ? 'border-[#2563EB]/45 bg-[#2563EB]/16 text-[#60A5FA]'
-                        : 'border-[#244438] bg-[#0B1411] text-[#F8FAFC] hover:border-[#10B981]/40 hover:bg-[#172B23]'
+                        ? 'border-[#2563EB]/45 bg-[#EFF6FF] text-[#2563EB]'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#10B981]/40 hover:bg-[#F1F5F9]'
                     }`}
                   >
-                    <ArrowUpDown className="h-3 w-3 shrink-0 text-[#34D399]" />
+                    <ArrowUpDown className="h-3 w-3 shrink-0 text-[#059669]" />
                     <span>{commentSort === 'top' ? 'Top Comments' : 'Newest First'}</span>
                     <ChevronDown
-                      className={`h-3 w-3 shrink-0 text-[#94A3B8] transition-transform ${
+                      className={`h-3 w-3 shrink-0 text-[#64748B] transition-transform ${
                         sortMenuOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -885,7 +885,7 @@ export function ReelsFeedView({
                     <div
                       role="listbox"
                       aria-label="Comment sort order"
-                      className="animate-view-in vr-shadow-md absolute left-0 top-9 z-40 w-44 overflow-hidden rounded-xl border border-[#244438] bg-[#12221B]/90 py-1"
+                      className="animate-view-in vr-shadow-md absolute left-0 top-9 z-40 w-44 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white py-1"
                     >
                       {(
                         [
@@ -906,15 +906,15 @@ export function ReelsFeedView({
                             }}
                             className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors ${
                               selected
-                                ? 'bg-[#2563EB]/16 text-[#60A5FA]'
-                                : 'text-[#F0FDF4] hover:bg-[#0B1411]'
+                                ? 'bg-[#EFF6FF] text-[#2563EB]'
+                                : 'text-[#0F172A] hover:bg-[#F8FAFC]'
                             }`}
                           >
                             <span className="min-w-0">
                               <span className="block text-xs font-semibold">{opt.label}</span>
                               <span
                                 className={`block text-[10px] ${
-                                  selected ? 'text-[#60A5FA]/80' : 'text-[#94A3B8]'
+                                  selected ? 'text-[#2563EB]/80' : 'text-[#64748B]'
                                 }`}
                               >
                                 {opt.hint}
@@ -936,7 +936,7 @@ export function ReelsFeedView({
                   setCommentPost(null);
                 }}
                 aria-label="Close comments"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition-colors hover:bg-[#172B23] hover:text-[#F8FAFC]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -949,22 +949,22 @@ export function ReelsFeedView({
                   <div className="vr-skeleton h-12 rounded-xl" />
                 </div>
               ) : topLevelComments.length === 0 ? (
-                <p className="py-10 text-center text-sm text-[#94A3B8]">No comments yet.</p>
+                <p className="py-10 text-center text-sm text-[#64748B]">No comments yet.</p>
               ) : (
                 topLevelComments.map((c) => renderCommentNode(c))
               )}
             </div>
 
-            <div className="border-t border-[#244438] p-4">
+            <div className="border-t border-[#E2E8F0] p-4">
               {replyTo && (
-                <div className="mb-2 flex items-center justify-between rounded-lg bg-[#172B23] px-3 py-1.5 text-[11px] text-[#F8FAFC]">
+                <div className="mb-2 flex items-center justify-between rounded-lg bg-[#F1F5F9] px-3 py-1.5 text-[11px] text-[#0F172A]">
                   <span className="truncate">
                     Replying to <strong>@{replyTo.authorUsername}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => setReplyTo(null)}
-                    className="font-semibold text-[#94A3B8]"
+                    className="font-semibold text-[#64748B]"
                   >
                     Cancel
                   </button>
@@ -1050,11 +1050,11 @@ export function ReelsFeedView({
         zIndexClass="z-[110]"
       >
         <div
-          className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6"
+          className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6"
           onClick={(e) => e.stopPropagation()}
         >
-          <h2 className="text-base font-semibold text-[#F8FAFC]">Report post</h2>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <h2 className="text-base font-semibold text-[#0F172A]">Report post</h2>
+          <p className="mt-1 text-xs text-[#64748B]">
             Select why @{reportPost?.authorUsername}&apos;s reel should be reviewed.
           </p>
           <select
@@ -1362,7 +1362,7 @@ function ReelCard({
               onClick={onFollow}
               className={`inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border px-3 text-[11px] font-semibold transition-colors ${
                 isFollowing
-                  ? 'border-white/35 bg-white/15 text-[#F1F6F3]'
+                  ? 'border-white/35 bg-white/15 text-[#0F172A]'
                   : 'border-[#10B981] bg-[#064E3B]/90 text-white hover:bg-[#064E3B]'
               }`}
             >
@@ -1493,7 +1493,7 @@ function ReelCard({
           </button>
 
           {menuOpen && (
-            <div className="animate-view-in absolute bottom-10 right-0 z-30 w-44 overflow-hidden rounded-xl border border-[#21453A] bg-[#11251F] py-1 text-left text-xs text-[#F1F6F3] shadow-xl">
+            <div className="animate-view-in absolute bottom-10 right-0 z-30 w-44 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white py-1 text-left text-xs text-[#0F172A] shadow-xl">
               {isSelf && (
                 <>
                   <button

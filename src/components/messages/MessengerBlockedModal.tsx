@@ -83,7 +83,7 @@ export function MessengerBlockedModal({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="animate-sheet-up flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#10B981]/25 bg-[#12221B] text-[#F8FAFC] shadow-2xl sm:max-w-md sm:rounded-2xl"
+          className="animate-sheet-up flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#10B981]/25 bg-white text-[#0F172A] shadow-2xl sm:max-w-md sm:rounded-2xl"
         >
           <div className="flex items-center justify-between border-b border-white/10 bg-[#064E3B]/60 px-5 py-4">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -91,10 +91,10 @@ export function MessengerBlockedModal({
                 <Ban className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate font-display text-sm font-bold text-[#F8FAFC]">
+                <h2 className="truncate font-display text-sm font-bold text-[#0F172A]">
                   Blocked Users
                 </h2>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#64748B]">
                   Blocked accounts cannot message you or send requests
                 </p>
               </div>
@@ -103,7 +103,7 @@ export function MessengerBlockedModal({
               type="button"
               onClick={onClose}
               aria-label="Close blocked users"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -111,20 +111,20 @@ export function MessengerBlockedModal({
 
           <div className="border-b border-white/10 p-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search blocked users..."
-                className="w-full rounded-full border border-white/10 bg-[#0B1411] py-2 pl-9 pr-8 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#10B981] focus:outline-none"
+                className="w-full rounded-full border border-white/10 bg-[#F8FAFC] py-2 pl-9 pr-8 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -141,13 +141,13 @@ export function MessengerBlockedModal({
               </div>
             ) : filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] text-[#10B981]">
                   <ShieldCheck className="h-6 w-6" />
                 </span>
-                <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+                <p className="mt-3 text-sm font-semibold text-[#0F172A]">
                   {search ? 'No matching blocked accounts' : 'No blocked users'}
                 </p>
-                <p className="mt-1 text-xs text-[#94A3B8]">
+                <p className="mt-1 text-xs text-[#64748B]">
                   {search
                     ? 'Try a different name or username.'
                     : 'Accounts you block will appear here for easy management.'}
@@ -158,15 +158,15 @@ export function MessengerBlockedModal({
                 {filtered.map((user) => (
                   <li
                     key={user.uid}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B1411]/70 px-3 py-2.5"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Avatar src={user.avatarUrl} name={user.displayName} size="sm" />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+                        <p className="truncate text-xs font-semibold text-[#0F172A]">
                           {user.displayName}
                         </p>
-                        <p className="truncate text-[11px] text-[#94A3B8]">@{user.username}</p>
+                        <p className="truncate text-[11px] text-[#64748B]">@{user.username}</p>
                       </div>
                     </div>
                     <button

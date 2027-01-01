@@ -12,7 +12,7 @@ import { Loader2, type LucideIcon } from 'lucide-react';
 /* ---------------------------------------------------------------------------
  * VeloReels 5-Principle Unified Design System Primitives
  * Forest (#064E3B) · Emerald (#10B981) · Gold (#D4AF37) · Electric Blue (#2563EB)
- * Dark Base (#0B1411) · Card Glass (#12221B) · Border (#244438)
+ * Light Base (#F8FAFC) · Card Surface (#FFFFFF) · Border (#E2E8F0)
  * --------------------------------------------------------------------------- */
 
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -144,17 +144,17 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const ICON_TONE_IDLE: Record<NonNullable<IconButtonProps['tone']>, string> = {
-  neutral: 'border-[#244438] bg-[#12221B]/80 text-[#F0FDF4] hover:border-[#10B981]/50 hover:bg-[#172B23]',
-  blue: 'border-[#244438] bg-[#12221B]/80 text-[#60A5FA] hover:border-[#2563EB]/55 hover:bg-[#2563EB]/15',
-  gold: 'border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#F3D986] hover:border-[#D4AF37]/65 hover:bg-[#D4AF37]/20',
-  emerald: 'border-[#244438] bg-[#12221B]/80 text-[#34D399] hover:border-[#10B981]/55 hover:bg-[#10B981]/15',
+  neutral: 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9]',
+  blue: 'border-[#E2E8F0] bg-white text-[#2563EB] hover:border-[#2563EB]/40 hover:bg-[#EFF6FF]',
+  gold: 'border-[#D4AF37]/40 bg-[#FFFBEB] text-[#92400E] hover:border-[#D4AF37]/70 hover:bg-[#FEF3C7]',
+  emerald: 'border-[#E2E8F0] bg-white text-[#064E3B] hover:border-[#10B981]/50 hover:bg-[#ECFDF5]',
 };
 
 const ICON_TONE_ACTIVE: Record<NonNullable<IconButtonProps['tone']>, string> = {
-  neutral: 'border-[#10B981]/70 bg-[#10B981]/20 text-[#F8FAFC] ring-2 ring-[#10B981]/25',
-  blue: 'border-[#2563EB]/75 bg-[#2563EB]/25 text-[#93C5FD] ring-2 ring-[#2563EB]/25',
-  gold: 'border-[#D4AF37]/80 bg-[#D4AF37]/22 text-[#FBE6A2] ring-2 ring-[#D4AF37]/30',
-  emerald: 'border-[#10B981]/75 bg-[#10B981]/22 text-[#6EE7B7] ring-2 ring-[#10B981]/25',
+  neutral: 'border-[#10B981] bg-[#ECFDF5] text-[#064E3B] ring-2 ring-[#10B981]/20',
+  blue: 'border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] ring-2 ring-[#2563EB]/20',
+  gold: 'border-[#D4AF37] bg-[#FEF3C7] text-[#92400E] ring-2 ring-[#D4AF37]/25',
+  emerald: 'border-[#10B981] bg-[#ECFDF5] text-[#064E3B] ring-2 ring-[#10B981]/20',
 };
 
 export function IconButton({
@@ -283,10 +283,10 @@ export function EmptyState({
 }: EmptyStateProps) {
   const iconWrap =
     tone === 'gold'
-      ? 'border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#F3D986]'
+      ? 'border-[#D4AF37]/40 bg-[#FFFBEB] text-[#B45309]'
       : tone === 'neutral'
-      ? 'border-[#244438] bg-[#172B23] text-[#94A3B8]'
-      : 'border-[#10B981]/35 bg-[#10B981]/12 text-[#34D399]';
+      ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#64748B]'
+      : 'border-[#10B981]/30 bg-[#ECFDF5] text-[#059669]';
 
   return (
     <div className="vr-card flex flex-col items-center justify-center px-6 py-12 text-center">
@@ -294,7 +294,7 @@ export function EmptyState({
         <Icon className="h-5 w-5" strokeWidth={1.85} />
       </div>
       <h3 className="vr-card-title mt-4">{title}</h3>
-      <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+      <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#64748B]">{description}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   );
@@ -329,9 +329,9 @@ export function InputField({
         {...rest}
       />
       {error ? (
-        <p className="text-xs font-medium text-[#FCA5A5]">{error}</p>
+        <p className="text-xs font-medium text-[#DC2626]">{error}</p>
       ) : (
-        hint && <p className="text-xs text-[#94A3B8]">{hint}</p>
+        hint && <p className="text-xs text-[#64748B]">{hint}</p>
       )}
     </div>
   );
@@ -366,9 +366,9 @@ export function TextareaField({
         {...rest}
       />
       {error ? (
-        <p className="text-xs font-medium text-[#FCA5A5]">{error}</p>
+        <p className="text-xs font-medium text-[#DC2626]">{error}</p>
       ) : (
-        hint && <p className="text-xs text-[#94A3B8]">{hint}</p>
+        hint && <p className="text-xs text-[#64748B]">{hint}</p>
       )}
     </div>
   );

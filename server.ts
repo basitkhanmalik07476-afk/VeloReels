@@ -3,21 +3,28 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
 import { z } from 'zod';
 import { S3Client, PutObjectCommand, DeleteObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
 import { AccessToken } from 'livekit-server-sdk';
 import { GoogleGenAI } from '@google/genai';
 import { initializeApp, getApps, getApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import firebaseConfig from './firebase-applet-config.json' with { type: 'json' };
-
-dotenv.config();
+import { envConfig, getMissingEnvNames } from './server/env.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Read public Firebase project config without JSON import attributes (cross-runtime safe)
+const localFirebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
+const firebaseConfigPath = fs.existsSync(localFirebaseConfigPath)
+  ? localFirebaseConfigPath
+  : path.resolve(process.cwd(), 'firebase-applet-config.json');
+const firebaseConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf8')) as {
+  projectId: string;
+};
 
 // Initialize Firebase Admin ONLY for cryptographic ID token verification (zero IAM required)
 const adminApp = getApps().length
@@ -26,38 +33,87 @@ const adminApp = getApps().length
 const adminAuth = getAuth(adminApp);
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
-const isProduction = process.env.NODE_ENV === 'production';
+const PORT = envConfig.port;
+const isProduction = envConfig.isProduction;
 
 // Trust reverse proxy in hosted container for accurate client IPs in rate limiting
 app.set('trust proxy', 1);
 
-// Secure headers compatible with iframe preview (no X-Frame-Options)
+// Structured security event logger (never logs passwords, OTPs, tokens, or secrets)
+function logSecurityEvent(event: string, meta: Record<string, string | number | boolean | undefined> = {}) {
+  const safeMeta: Record<string, string | number | boolean> = {};
+  for (const [k, v] of Object.entries(meta)) {
+    if (v === undefined) continue;
+    const lk = k.toLowerCase();
+    if (lk.includes('token') || lk.includes('secret') || lk.includes('password') || lk.includes('otp') || lk.includes('key')) {
+      continue;
+    }
+    safeMeta[k] = typeof v === 'string' ? v.slice(0, 160) : v;
+  }
+  console.warn(JSON.stringify({ level: 'security', event, ts: new Date().toISOString(), ...safeMeta }));
+}
+
+// Trusted CORS origin allowlist (never wildcard on authenticated routes)
+const ALLOWED_ORIGINS = envConfig.allowedOrigins;
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin) {
+    const cleanOrigin = origin.replace(/\/+$/, '');
+    const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+    const isSameHost = Boolean(
+      reqHost && (cleanOrigin === `https://${reqHost}` || cleanOrigin === `http://${reqHost}`)
+    );
+    if (isSameHost || ALLOWED_ORIGINS.has(cleanOrigin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    } else if (req.path.startsWith('/api/')) {
+      logSecurityEvent('cors_origin_blocked', { path: req.path });
+    }
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
+// Secure headers compatible with iframe preview & Google OAuth popups (no X-Frame-Options)
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(), payment=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://www.gstatic.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "img-src 'self' data: blob: https:",
+      "media-src 'self' blob: https:",
+      "connect-src 'self' https: wss:",
+      "frame-src 'self' https://accounts.google.com https://*.firebaseapp.com",
+      "worker-src 'self' blob:",
+    ].join('; ')
+  );
   next();
 });
 
 app.use(express.json({ limit: '2mb' }));
 
 // Cloudflare R2 S3-compatible configuration (all credentials strictly server-side)
-const R2_ACCOUNT_ID = (process.env.R2_ACCOUNT_ID || '').trim();
-const R2_ACCESS_KEY_ID = (process.env.R2_ACCESS_KEY_ID || '').trim();
-const R2_SECRET_ACCESS_KEY = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
-const R2_BUCKET_NAME = (process.env.R2_BUCKET_NAME || '').trim();
-const R2_PUBLIC_BASE_URL = (process.env.R2_PUBLIC_BASE_URL || '').trim().replace(/\/+$/, '');
-const R2_ENDPOINT = (
-  process.env.S3_CLIENT || (R2_ACCOUNT_ID ? `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : '')
-).trim().replace(/\/+$/, '');
-
-const isR2Enabled = Boolean(
-  R2_ENDPOINT &&
-  R2_ACCESS_KEY_ID &&
-  R2_SECRET_ACCESS_KEY &&
-  R2_BUCKET_NAME &&
-  R2_PUBLIC_BASE_URL
-);
+const R2_ACCESS_KEY_ID = envConfig.r2.accessKeyId;
+const R2_SECRET_ACCESS_KEY = envConfig.r2.secretAccessKey;
+const R2_BUCKET_NAME = envConfig.r2.bucketName;
+const R2_PUBLIC_BASE_URL = envConfig.r2.publicBaseUrl;
+const R2_ENDPOINT = envConfig.r2.endpoint;
+const isR2Enabled = envConfig.r2.enabled;
 
 const r2Client = isR2Enabled
   ? new S3Client({
@@ -74,15 +130,21 @@ function safeDeleteLocal(filePath: string) {
   fs.unlink(filePath, () => undefined);
 }
 
-// Persistent local media upload directory (used for temp staging before R2 & fallback if R2 unset)
-const UPLOADS_DIR = path.resolve(__dirname, 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+// Writable staging directory (uses os.tmpdir() on Vercel since project root is read-only)
+const UPLOADS_DIR = envConfig.isVercel
+  ? path.join(os.tmpdir(), 'veloreels-uploads')
+  : path.resolve(__dirname, 'uploads');
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Could not initialize local staging directory:', err instanceof Error ? err.message : 'unknown');
 }
 
 // Server-side Gemini AI client (strictly server-side; never exposed to client)
-const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const isGeminiEnabled = Boolean(GEMINI_API_KEY);
+const GEMINI_API_KEY = envConfig.gemini.apiKey;
+const isGeminiEnabled = envConfig.gemini.enabled;
 const aiClient = isGeminiEnabled
   ? new GoogleGenAI({
       apiKey: GEMINI_API_KEY,
@@ -91,21 +153,16 @@ const aiClient = isGeminiEnabled
   : null;
 
 // LiveKit Voice & Video Calling credentials (strictly server-side; NEVER expose secret)
-const LIVEKIT_URL = (process.env.LIVEKIT_URL || '').trim();
-const LIVEKIT_API_KEY = (process.env.LIVEKIT_API_KEY || '').trim();
-const LIVEKIT_API_SECRET = (process.env.LIVEKIT_API_SECRET || '').trim();
-const isLiveKitConfigured = Boolean(LIVEKIT_URL && LIVEKIT_API_KEY && LIVEKIT_API_SECRET);
+const LIVEKIT_URL = envConfig.liveKit.url;
+const LIVEKIT_API_KEY = envConfig.liveKit.apiKey;
+const LIVEKIT_API_SECRET = envConfig.liveKit.apiSecret;
+const isLiveKitConfigured = envConfig.liveKit.enabled;
 
 // External service readiness flags (booleans only — never expose credentials)
-const isLiveStreamConfigured = Boolean(
-  isLiveKitConfigured ||
-  (process.env.CLOUDFLARE_STREAM_ACCOUNT_ID && process.env.CLOUDFLARE_STREAM_TOKEN)
-);
-const isTurnConfigured = Boolean(process.env.TURN_SERVER_URL);
-const isPayoutProviderConfigured = Boolean(
-  process.env.PAYOUT_PROVIDER_KEY && process.env.PAYOUT_PROVIDER_NAME
-);
-const isSchedulerWorkerConfigured = Boolean(process.env.SCHEDULER_WORKER_URL);
+const isLiveStreamConfigured = Boolean(isLiveKitConfigured || envConfig.cloudflareStream.enabled);
+const isTurnConfigured = envConfig.turnServer.enabled;
+const isPayoutProviderConfigured = envConfig.payouts.enabled;
+const isSchedulerWorkerConfigured = envConfig.scheduler.enabled;
 
 // Bounded in-memory caches to prevent unbounded memory growth on long-running servers
 const MAX_MEDIA_CACHE_ENTRIES = 5000;
@@ -128,10 +185,10 @@ function setBoundedMap<K, V>(map: Map<K, V>, key: K, value: V) {
 const PROFILE_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 // Upload limits configurable via env
-const MAX_VIDEO_MB = Math.min(Math.max(Number(process.env.MAX_VIDEO_UPLOAD_MB) || 100, 5), 100);
-const MAX_IMAGE_MB = Math.min(Math.max(Number(process.env.MAX_IMAGE_UPLOAD_MB) || 10, 1), 25);
-const MAX_AUDIO_MB = Math.min(Math.max(Number(process.env.MAX_AUDIO_UPLOAD_MB) || 15, 1), 25);
-const MAX_DOC_MB = Math.min(Math.max(Number(process.env.MAX_DOC_UPLOAD_MB) || 10, 1), 20);
+const MAX_VIDEO_MB = envConfig.limits.maxVideoMb;
+const MAX_IMAGE_MB = envConfig.limits.maxImageMb;
+const MAX_AUDIO_MB = envConfig.limits.maxAudioMb;
+const MAX_DOC_MB = envConfig.limits.maxDocMb;
 
 const ALLOWED_VIDEO_MIMES = new Set([
   'video/mp4',
@@ -267,6 +324,22 @@ const aiLimiter = rateLimit({
   message: { ok: false, error: 'AI assistant rate limit reached. Please try again shortly.' },
 });
 
+const validateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many validation requests. Please wait a moment.' },
+});
+
+const mediaOpLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many media requests. Please try again shortly.' },
+});
+
 app.use('/api', apiLimiter);
 
 // Auth middleware verifying Firebase ID token cryptographically
@@ -275,10 +348,15 @@ interface AuthenticatedRequest extends Request {
     uid: string;
     email?: string;
     emailVerified: boolean;
+    phoneNumber?: string;
+    signInProvider?: string;
+    authTimeSec?: number;
+    expSec?: number;
   };
 }
 
 async function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  res.setHeader('Cache-Control', 'no-store');
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     res.status(401).json({ ok: false, error: 'Authentication token required.' });
@@ -295,9 +373,14 @@ async function requireAuth(req: AuthenticatedRequest, res: Response, next: NextF
       uid: decoded.uid,
       email: decoded.email,
       emailVerified: Boolean(decoded.email_verified),
+      phoneNumber: decoded.phone_number,
+      signInProvider: decoded.firebase?.sign_in_provider,
+      authTimeSec: decoded.auth_time,
+      expSec: decoded.exp,
     };
     next();
   } catch {
+    logSecurityEvent('auth_token_rejected', { path: req.path });
     res.status(401).json({ ok: false, error: 'Invalid or expired session token.' });
   }
 }
@@ -337,10 +420,23 @@ const storage = multer.diskStorage({
   },
 });
 
+const DANGEROUS_EXTENSIONS = new Set([
+  '.html', '.htm', '.svg', '.xml', '.xhtml', '.js', '.mjs', '.cjs', '.ts',
+  '.php', '.phtml', '.py', '.rb', '.sh', '.bash', '.exe', '.msi', '.bat',
+  '.cmd', '.ps1', '.dll', '.so', '.dylib', '.jar', '.apk',
+]);
+
 const upload = multer({
   storage,
   limits: { fileSize: MAX_VIDEO_MB * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
+    const originalLower = (file.originalname || '').toLowerCase();
+    const parts = originalLower.split('.').slice(1);
+    if (parts.some((ext) => DANGEROUS_EXTENSIONS.has(`.${ext}`))) {
+      logSecurityEvent('upload_dangerous_extension_blocked', { field: file.fieldname });
+      cb(new Error('Executable, script, or HTML/SVG files are not allowed.'));
+      return;
+    }
     const effMime = resolveEffectiveMime(file);
     if (
       ALLOWED_VIDEO_MIMES.has(effMime) ||
@@ -435,7 +531,25 @@ const RESERVED_USERNAMES = new Set([
   'team', 'press', 'legal', 'privacy', 'terms',
 ]);
 
-app.post('/api/username/validate', (req: Request, res: Response) => {
+// Real authenticated session & verification status endpoint (no fake badges)
+app.get('/api/security/session-info', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+  const user = req.user!;
+  const isSmsConfigured = envConfig.sms.enabled;
+  res.json({
+    ok: true,
+    session: {
+      uid: user.uid,
+      emailVerified: user.emailVerified,
+      phoneVerified: Boolean(user.phoneNumber),
+      signInProvider: user.signInProvider || 'unknown',
+      authTimeIso: user.authTimeSec ? new Date(user.authTimeSec * 1000).toISOString() : null,
+      expiresAtIso: user.expSec ? new Date(user.expSec * 1000).toISOString() : null,
+      smsProviderConfigured: isSmsConfigured,
+    },
+  });
+});
+
+app.post('/api/username/validate', validateLimiter, (req: Request, res: Response) => {
   const raw = typeof req.body?.username === 'string' ? req.body.username : '';
   const trimmed = raw.trim().replace(/^@+/, '');
   const normalized = trimmed.toLowerCase();
@@ -791,7 +905,7 @@ app.post(
 );
 
 // Authenticated media existence verification endpoint (checks R2 or local gateway)
-app.post('/api/media/verify', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+app.post('/api/media/verify', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
   const mediaUrl = typeof req.body?.mediaUrl === 'string' ? req.body.mediaUrl.trim() : '';
   const key = typeof req.body?.key === 'string' ? req.body.key.trim() : '';
   if (!mediaUrl && !key) {
@@ -877,6 +991,7 @@ app.post(
     // Enforce that the authenticated user is strictly one of the two UIDs in the canonical conversationId (uidA_uidB, uidA < uidB)
     const parts = conversationId.split('_');
     if (parts.length !== 2 || parts[0] >= parts[1] || !parts.includes(uid)) {
+      logSecurityEvent('livekit_room_forbidden', { uid });
       res.status(403).json({
         ok: false,
         error: 'You are not authorized to join this call room.',
@@ -929,7 +1044,7 @@ function extractOwnedR2Key(target: string): string | null {
 }
 
 // Authenticated cleanup for R2 objects or local files by key/URL (strict owner check)
-app.post('/api/media/delete', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+app.post('/api/media/delete', requireAuth, mediaOpLimiter, async (req: AuthenticatedRequest, res: Response) => {
   const rawTarget = typeof req.body?.target === 'string' ? req.body.target : '';
   const uid = req.user?.uid;
   if (!uid || !rawTarget) {
@@ -943,6 +1058,7 @@ app.post('/api/media/delete', requireAuth, async (req: AuthenticatedRequest, res
     // Format: veloreels/{mediaType}/{ownerUid}/{filename}
     const keyOwner = parts.length >= 4 && parts[0] === 'veloreels' ? parts[2] : uploadedOwners.get(r2Key);
     if (!keyOwner || keyOwner !== uid) {
+      logSecurityEvent('media_delete_forbidden', { uid, storage: 'r2' });
       res.status(403).json({ ok: false, error: 'Not authorized to remove this asset.' });
       return;
     }
@@ -1078,13 +1194,16 @@ app.get('/api/media/:filename', (req: Request, res: Response) => {
     '.heif': 'image/heif',
   };
   const contentType = contentTypeMap[ext] || 'application/octet-stream';
-  const forceDownload = req.query.download === '1';
+  const isDocument =
+    contentType.startsWith('application/') || contentType.startsWith('text/');
+  const forceDownload = req.query.download === '1' || isDocument;
   const range = req.headers.range;
 
   const baseHeaders: Record<string, string | number> = {
     'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=86400',
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': isDocument ? 'private, no-store' : 'public, max-age=86400',
     ...(forceDownload
       ? { 'Content-Disposition': `attachment; filename="${rawName.replace(/[^a-zA-Z0-9_.\-]/g, '_')}"` }
       : {}),
@@ -1393,14 +1512,22 @@ app.get('/api/payout/providers', (_req, res) => {
   });
 });
 
-// Multer & API error handler
-app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+// Multer, malformed JSON & safe API error handler (never leaks stack traces)
+app.use((err: Error & { type?: string; status?: number }, _req: Request, res: Response, _next: NextFunction) => {
+  if (err instanceof SyntaxError && err.type === 'entity.parse.failed') {
+    res.status(400).json({ ok: false, error: 'Malformed JSON request body.' });
+    return;
+  }
   if (err instanceof multer.MulterError) {
     res.status(400).json({ ok: false, error: `Upload error: ${err.message}` });
     return;
   }
+  const status = typeof err.status === 'number' && err.status >= 400 && err.status < 600 ? err.status : 400;
   console.error('Server API error:', err.message);
-  res.status(400).json({ ok: false, error: err.message || 'Request failed.' });
+  res.status(status).json({
+    ok: false,
+    error: isProduction && status >= 500 ? 'Internal server error.' : err.message || 'Request failed.',
+  });
 });
 
 // -----------------------------------------------------------------------------
@@ -1408,9 +1535,10 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 // -----------------------------------------------------------------------------
 async function startServer() {
   if (!isProduction) {
+    process.env.DISABLE_HMR = process.env.DISABLE_HMR || 'true';
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -1424,10 +1552,25 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`VeloReels server listening on http://localhost:${PORT}`);
+    const missing = getMissingEnvNames();
+    if (missing.r2.length > 0) {
+      console.warn(`[env] Optional/R2 storage vars unset: ${missing.r2.join(', ')}`);
+    }
+    if (missing.liveKit.length > 0) {
+      console.warn(`[env] LiveKit calling vars unset: ${missing.liveKit.join(', ')}`);
+    }
+    if (missing.gemini.length > 0) {
+      console.warn(`[env] Gemini AI vars unset: ${missing.gemini.join(', ')}`);
+    }
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start VeloReels server:', err);
-  process.exit(1);
-});
+// Export Express app for Vercel Serverless Functions; start HTTP listener only in standalone mode
+export default app;
+
+if (!envConfig.isVercel) {
+  startServer().catch((err) => {
+    console.error('Failed to start VeloReels server:', err);
+    process.exit(1);
+  });
+}

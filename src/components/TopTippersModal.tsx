@@ -16,21 +16,21 @@ interface TopTippersModalProps {
 
 const RANK_STYLE = [
   {
-    ring: 'border-[#D4AF37] bg-gradient-to-b from-[#FAF3DC] via-[#FFFDF7] to-[#12221B] shadow-[0_10px_28px_rgba(214,183,106,0.22)]',
-    badge: 'bg-gradient-to-br from-[#F5E0A3] via-[#D4AF37] to-[#B89124] text-[#F8FAFC]',
+    ring: 'border-[#D4AF37] bg-gradient-to-b from-[#FAF3DC] via-[#FFFDF7] to-[#F1F5F9] shadow-[0_10px_28px_rgba(214,183,106,0.22)]',
+    badge: 'bg-gradient-to-br from-[#F5E0A3] via-[#D4AF37] to-[#B89124] text-white',
     avatarRing: 'ring-[#D4AF37]',
     order: 'sm:order-2 sm:-translate-y-2',
     label: 'Champion',
   },
   {
-    ring: 'border-[#C5D1CC] bg-gradient-to-b from-[#F2F6F4] to-[#12221B]',
-    badge: 'bg-gradient-to-br from-[#E7ECEA] via-[#CBD5D1] to-[#98A6A0] text-[#F0FDF4]',
+    ring: 'border-[#C5D1CC] bg-gradient-to-b from-[#F2F6F4] to-[#F1F5F9]',
+    badge: 'bg-gradient-to-br from-[#E7ECEA] via-[#CBD5D1] to-[#98A6A0] text-[#0F172A]',
     avatarRing: 'ring-[#B4C1BC]',
     order: 'sm:order-1',
     label: 'Runner-Up',
   },
   {
-    ring: 'border-[#D9B69A] bg-gradient-to-b from-[#FAF1E8] to-[#12221B]',
+    ring: 'border-[#D9B69A] bg-gradient-to-b from-[#FAF1E8] to-[#F1F5F9]',
     badge: 'bg-gradient-to-br from-[#F2D5BC] via-[#CD966C] to-[#9E6A43] text-white',
     avatarRing: 'ring-[#CD966C]',
     order: 'sm:order-3',
@@ -87,11 +87,11 @@ export function TopTippersModal({
       zIndexClass="z-[115]"
     >
       <div
-        className="animate-sheet-up vr-shadow-modal flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#D4AF37]/55 bg-[#12221B]/90 text-[#F0FDF4] sm:max-h-[84dvh] sm:max-w-lg sm:rounded-2xl"
+        className="animate-sheet-up vr-shadow-modal flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#D4AF37]/55 bg-white text-[#0F172A] sm:max-h-[84dvh] sm:max-w-lg sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile drag handle */}
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#244438] sm:hidden" />
+        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#E2E8F0] sm:hidden" />
 
         {/* Header */}
         <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#175142] to-[#10B981] px-5 pb-5 pt-5 text-white sm:px-6">
@@ -101,7 +101,7 @@ export function TopTippersModal({
           />
           <div className="relative flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/70 bg-gradient-to-br from-[#F7E7B8] via-[#D4AF37] to-[#B89124] text-[#F8FAFC] shadow-md">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/70 bg-gradient-to-br from-[#F7E7B8] via-[#D4AF37] to-[#B89124] text-white shadow-md">
                 <Trophy className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -162,7 +162,7 @@ export function TopTippersModal({
             </div>
           ) : error ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-[#C94A4A]/25 bg-[#C94A4A]/5 px-6 py-10 text-center">
-              <p className="text-sm font-semibold text-[#FCA5A5]">{error}</p>
+              <p className="text-sm font-semibold text-[#DC2626]">{error}</p>
               <button
                 type="button"
                 onClick={() => void loadLeaderboard()}
@@ -172,14 +172,14 @@ export function TopTippersModal({
               </button>
             </div>
           ) : tippers.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#172B23]/85 px-6 py-12 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/65 bg-[#12221B]/90 text-[#D4AF37] shadow-xs">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-[#F1F5F9] px-6 py-12 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/65 bg-white text-[#D4AF37] shadow-xs">
                 <Trophy className="h-7 w-7" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-[#F8FAFC]">
+              <h3 className="mt-4 font-display text-lg font-bold text-[#0F172A]">
                 Be the first top tipper
               </h3>
-              <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#64748B]">
                 No coin tips have been sent yet. Tip your favorite creators on Reels or video posts to claim the #1 crown.
               </p>
               {onExploreReels && (
@@ -217,7 +217,7 @@ export function TopTippersModal({
                           className={`ring-2 ring-offset-2 ${style.avatarRing}`}
                         />
                         <span
-                          className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] font-bold shadow-sm ring-2 ring-[#0B1411] ${style.badge}`}
+                          className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] font-bold shadow-sm ring-2 ring-[#E2E8F0] ${style.badge}`}
                         >
                           {idx === 0 ? (
                             <Crown className="h-3.5 w-3.5" />
@@ -230,18 +230,18 @@ export function TopTippersModal({
                       </div>
 
                       <div className="min-w-0 flex-1 sm:w-full">
-                        <p className="truncate text-sm font-bold text-[#F8FAFC] group-hover:underline">
+                        <p className="truncate text-sm font-bold text-[#0F172A] group-hover:underline">
                           {tipper.displayName}
                           {isMe ? ' (You)' : ''}
                         </p>
-                        <p className="truncate text-[11px] text-[#94A3B8]">
+                        <p className="truncate text-[11px] text-[#64748B]">
                           @{tipper.username}
                         </p>
-                        <p className="mt-1 inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums text-[#F3D986] sm:mt-1.5">
+                        <p className="mt-1 inline-flex items-center gap-1 font-mono text-sm font-bold tabular-nums text-[#92400E] sm:mt-1.5">
                           <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                           {tipper.totalCoinsSent.toLocaleString()}
                         </p>
-                        <p className="text-[10px] font-medium text-[#94A3B8]">
+                        <p className="text-[10px] font-medium text-[#64748B]">
                           {tipper.tipsCount} {tipper.tipsCount === 1 ? 'tip' : 'tips'}
                         </p>
                       </div>
@@ -252,8 +252,8 @@ export function TopTippersModal({
 
               {/* Ranked List #4+ */}
               {rest.length > 0 && (
-                <div className="overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90">
-                  <ul className="divide-y divide-[#244438]">
+                <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+                  <ul className="divide-y divide-[#E2E8F0]">
                     {rest.map((tipper, i) => {
                       const rank = i + 4;
                       const isMe = tipper.uid === currentUid;
@@ -263,10 +263,10 @@ export function TopTippersModal({
                             type="button"
                             onClick={() => handleSelectCreator(tipper.uid)}
                             className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${
-                              isMe ? 'bg-[#172B23]/85' : 'hover:bg-[#0B1411]'
+                              isMe ? 'bg-[#F1F5F9]' : 'hover:bg-[#F8FAFC]'
                             }`}
                           >
-                            <span className="w-6 shrink-0 text-center font-mono text-xs font-bold tabular-nums text-[#94A3B8]">
+                            <span className="w-6 shrink-0 text-center font-mono text-xs font-bold tabular-nums text-[#64748B]">
                               #{rank}
                             </span>
                             <Avatar
@@ -275,16 +275,16 @@ export function TopTippersModal({
                               size="sm"
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-semibold text-[#F8FAFC]">
+                              <p className="truncate text-sm font-semibold text-[#0F172A]">
                                 {tipper.displayName}
                                 {isMe ? ' (You)' : ''}
                               </p>
-                              <p className="truncate text-[11px] text-[#94A3B8]">
+                              <p className="truncate text-[11px] text-[#64748B]">
                                 @{tipper.username} · {tipper.tipsCount}{' '}
                                 {tipper.tipsCount === 1 ? 'tip' : 'tips'}
                               </p>
                             </div>
-                            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-sm font-bold tabular-nums text-[#F3D986]">
+                            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-sm font-bold tabular-nums text-[#92400E]">
                               <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                               {tipper.totalCoinsSent.toLocaleString()}
                             </span>
@@ -300,7 +300,7 @@ export function TopTippersModal({
         </div>
 
         {/* Sticky Footer */}
-        <div className="pb-safe-modal shrink-0 border-t border-[#244438] bg-[#12221B]/90 px-5 pt-3 sm:px-6 sm:pb-4">
+        <div className="pb-safe-modal shrink-0 border-t border-[#E2E8F0] bg-white px-5 pt-3 sm:px-6 sm:pb-4">
           <button
             type="button"
             onClick={onClose}

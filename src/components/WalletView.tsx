@@ -99,8 +99,8 @@ const VIP_TIERS: TierSpec[] = [
     minEarned: 0,
     maxEarned: 249,
     tagline: 'Entry member tier with daily check-in and mission access.',
-    accentClass: 'text-[#34D399]',
-    ringClass: 'border-[#244438]',
+    accentClass: 'text-[#059669]',
+    ringClass: 'border-[#E2E8F0]',
   },
   {
     id: 'silver',
@@ -108,7 +108,7 @@ const VIP_TIERS: TierSpec[] = [
     minEarned: 250,
     maxEarned: 749,
     tagline: 'Consistent creator and active community contributor.',
-    accentClass: 'text-[#60A5FA]',
+    accentClass: 'text-[#2563EB]',
     ringClass: 'border-[#2563EB]/35',
   },
   {
@@ -117,7 +117,7 @@ const VIP_TIERS: TierSpec[] = [
     minEarned: 750,
     maxEarned: 1999,
     tagline: 'Established member with refined champagne gold recognition.',
-    accentClass: 'text-[#F3D986]',
+    accentClass: 'text-[#92400E]',
     ringClass: 'border-[#D4AF37]/65',
   },
   {
@@ -126,7 +126,7 @@ const VIP_TIERS: TierSpec[] = [
     minEarned: 2000,
     maxEarned: 4999,
     tagline: 'High-engagement creator approaching top club status.',
-    accentClass: 'text-[#93C5FD]',
+    accentClass: 'text-[#1D4ED8]',
     ringClass: 'border-[#2563EB]/55',
   },
   {
@@ -135,7 +135,7 @@ const VIP_TIERS: TierSpec[] = [
     minEarned: 5000,
     maxEarned: null,
     tagline: 'Highest club standing earned through sustained contribution.',
-    accentClass: 'text-[#F8FAFC]',
+    accentClass: 'text-[#0F172A]',
     ringClass: 'border-[#D4AF37]',
   },
 ];
@@ -627,13 +627,13 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
   if (!profile || !wallet) {
     return (
       <div className="animate-view-in mx-auto max-w-md px-4 py-20 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/55 bg-[#D4AF37]/14">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4AF37]/55 bg-[#FFFBEB]">
           <Crown className="h-6 w-6 text-[#D4AF37]" />
         </div>
-        <h1 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">
+        <h1 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
           VIP Rewards Club
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+        <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
           Sign in to track your membership tier, daily check-in streak, missions, achievements, referrals, and virtual coin ledger.
         </p>
         <button
@@ -696,12 +696,12 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       <div className="vr-reward-enter flex flex-wrap items-end justify-between gap-3 border-b border-[#D4AF37]/35 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
               Rewards
             </h1>
             <Sparkles className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
           </div>
-          <p className="mt-0.5 text-sm text-[#94A3B8]">
+          <p className="mt-0.5 text-sm text-[#64748B]">
             Membership status, daily missions, and verified coin activity
           </p>
         </div>
@@ -709,19 +709,19 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
           <button
             type="button"
             onClick={() => setTopTippersOpen(true)}
-            className="vr-reward-card inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-gradient-to-r from-[#FFF9E6] to-[#F5EBD0] px-4 text-xs font-bold text-[#F8FAFC] shadow-xs"
+            className="vr-reward-card inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-gradient-to-r from-[#FFF9E6] to-[#F5EBD0] px-4 text-xs font-bold text-white shadow-xs"
           >
             <Trophy className="h-3.5 w-3.5 text-[#D4AF37]" />
             Top Tippers
           </button>
-          <span className="text-xs font-medium text-[#F3D986]">
+          <span className="text-xs font-medium text-[#92400E]">
             Virtual promotional points
           </span>
         </div>
       </div>
 
       {loadError && (
-        <div className="flex items-center justify-between rounded-xl border border-[#C94A4A]/30 bg-[#C94A4A]/10 px-4 py-3 text-xs text-[#FCA5A5]">
+        <div className="flex items-center justify-between rounded-xl border border-[#C94A4A]/30 bg-[#C94A4A]/10 px-4 py-3 text-xs text-[#DC2626]">
           <span>{loadError}</span>
           <button
             type="button"
@@ -734,7 +734,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       )}
 
       {/* Rewards Hub Tab Switcher */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#244438] bg-[#12221B]/92 p-1.5 shadow-xs backdrop-blur-xs">
+      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-xs backdrop-blur-xs">
         {([
           { id: 'overview', label: 'Overview', icon: Crown },
           { id: 'achievements', label: 'Achievements', icon: Trophy },
@@ -752,7 +752,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               className={`vr-focus inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
                 active
                   ? 'bg-[#064E3B] text-white shadow-xs'
-                  : 'text-[#94A3B8] hover:bg-[#172B23] hover:text-[#F8FAFC]'
+                  : 'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
               }`}
             >
               <TabIcon className={`h-3.5 w-3.5 ${active ? 'text-[#D4AF37]' : ''}`} />
@@ -806,22 +806,22 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/65 bg-[#12221B]/90 shadow-xs">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/65 bg-white shadow-xs">
                 <TierBadge tier={evaluatedTier.current.id} tierConfigs={vipTierDefs} size="lg" interactive={false} />
               </div>
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#F3D986]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#92400E]">
                   <span className="font-bold">{evaluatedTier.current.name}</span>
                   <span>·</span>
                   <span>VIP Membership</span>
                 </div>
                 <h2
                   id="vip-membership-heading"
-                  className="font-display text-2xl font-bold tracking-tight text-[#F8FAFC]"
+                  className="font-display text-2xl font-bold tracking-tight text-[#0F172A]"
                 >
                   {profile.displayName}
                 </h2>
-                <p className="max-w-lg text-sm text-[#CBD5E1]">
+                <p className="max-w-lg text-sm text-[#334155]">
                   {evaluatedTier.current.description}
                 </p>
               </div>
@@ -830,7 +830,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
             <button
               type="button"
               onClick={() => setMembershipModalOpen(true)}
-              className="inline-flex min-h-[40px] w-fit shrink-0 items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#12221B]/90 px-5 text-xs font-semibold text-[#60A5FA] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-[#2563EB]/16"
+              className="inline-flex min-h-[40px] w-fit shrink-0 items-center gap-2 rounded-full border border-[#10B981]/35 bg-white px-5 text-xs font-semibold text-[#2563EB] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-[#EFF6FF]"
             >
               View Membership Details
             </button>
@@ -839,27 +839,27 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
           <div className="mt-6 border-t border-[#D4AF37]/35 pt-5">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold text-[#F8FAFC]">
+                <p className="text-xs font-semibold text-[#0F172A]">
                   {evaluatedTier.next
                     ? `VIP Progression — Next: ${evaluatedTier.next.name}`
                     : 'Maximum Legend Tier Unlocked!'}
                 </p>
-                <p className="mt-0.5 text-xs text-[#CBD5E1]">
+                <p className="mt-0.5 text-xs text-[#334155]">
                   {evaluatedTier.next ? (
                     <>
                       Earn{' '}
-                      <span className="font-mono font-bold tabular-nums text-[#F3D986]">
+                      <span className="font-mono font-bold tabular-nums text-[#92400E]">
                         {Math.max(0, evaluatedTier.next.minCoinsEarned - userTierMetrics.totalCoinsEarned).toLocaleString()}
                       </span>{' '}
                       more coins &amp; meet requirements to unlock{' '}
-                      <span className="font-semibold text-[#F8FAFC]">{evaluatedTier.next.shortName}</span>
+                      <span className="font-semibold text-[#0F172A]">{evaluatedTier.next.shortName}</span>
                     </>
                   ) : (
                     'You have reached the highest Legend standing on VeloReels.'
                   )}
                 </p>
               </div>
-              <span className="font-mono text-xs font-bold tabular-nums text-[#F8FAFC]">
+              <span className="font-mono text-xs font-bold tabular-nums text-[#0F172A]">
                 {evaluatedTier.progressPct}% to {evaluatedTier.next ? evaluatedTier.next.shortName : 'Max'}
               </span>
             </div>
@@ -876,26 +876,26 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       {/* SECTION 2 — My Coin Balance */}
       <section aria-labelledby="my-coins-heading" className="vr-reward-enter vr-delay-2">
         <div className="mb-4 flex items-center justify-between">
-          <h2 id="my-coins-heading" className="text-base font-bold text-[#F8FAFC]">
+          <h2 id="my-coins-heading" className="text-base font-bold text-[#0F172A]">
             My Coin Balance
           </h2>
           <button
             type="button"
             onClick={scrollToHistory}
-            className="text-xs font-semibold text-[#60A5FA] hover:underline"
+            className="text-xs font-semibold text-[#2563EB] hover:underline"
           >
             View History
           </button>
         </div>
 
         <div
-          className={`vr-shadow relative overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-[#12221B]/92 p-6 backdrop-blur-xs transition-shadow ${
+          className={`vr-shadow relative overflow-hidden rounded-2xl border border-[#D4AF37]/55 bg-white p-6 backdrop-blur-xs transition-shadow ${
             balanceBoost ? 'vr-balance-boost border-[#D4AF37]' : ''
           }`}
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none -right-12 -top-12 absolute h-40 w-40 rounded-full bg-[#D4AF37]/18 blur-2xl"
+            className="pointer-events-none -right-12 -top-12 absolute h-40 w-40 rounded-full bg-[#FFFBEB] blur-2xl"
           />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 sm:gap-5">
@@ -919,13 +919,13 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               </div>
 
               <div>
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
                   <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                   Available balance
                 </p>
-                <p className="mt-1 font-mono text-3xl font-bold tabular-nums tracking-tight text-[#F8FAFC] sm:text-[42px]">
+                <p className="mt-1 font-mono text-3xl font-bold tabular-nums tracking-tight text-[#0F172A] sm:text-[42px]">
                   {animatedBalance.toLocaleString()}
-                  <span className="ml-2 font-sans text-sm font-semibold text-[#F3D986]">
+                  <span className="ml-2 font-sans text-sm font-semibold text-[#92400E]">
                     coins
                   </span>
                 </p>
@@ -936,7 +936,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               <button
                 type="button"
                 onClick={() => setTopTippersOpen(true)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#172B23]/85 px-4 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#F5EBD0]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#F1F5F9] px-4 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#F5EBD0]"
               >
                 <Trophy className="h-3.5 w-3.5 text-[#D4AF37]" />
                 Leaderboard
@@ -944,7 +944,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               <button
                 type="button"
                 onClick={scrollToHistory}
-                className="min-h-[40px] rounded-full border border-[#244438] bg-[#14271F]/88 px-4 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
+                className="min-h-[40px] rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
               >
                 Transactions
               </button>
@@ -956,43 +956,43 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     'summary'
                   )
                 }
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#244438] bg-[#12221B]/90 px-4 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#172B23]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
               >
-                {copied === 'summary' ? <Check className="h-3.5 w-3.5 text-[#34D399]" /> : <Share2 className="h-3.5 w-3.5" />}
+                {copied === 'summary' ? <Check className="h-3.5 w-3.5 text-[#059669]" /> : <Share2 className="h-3.5 w-3.5" />}
                 Share summary
               </button>
             </div>
           </div>
 
-          <div className="relative mt-6 grid grid-cols-3 gap-4 border-t border-[#244438] pt-5">
+          <div className="relative mt-6 grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-5">
             <div>
-              <p className="text-xs text-[#94A3B8]">Total earned</p>
-              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#F8FAFC]">
+              <p className="text-xs text-[#64748B]">Total earned</p>
+              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#0F172A]">
                 {wallet.totalEarned.toLocaleString()}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#94A3B8]">Earned today</p>
-              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#34D399]">
+              <p className="text-xs text-[#64748B]">Earned today</p>
+              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#059669]">
                 +{dailyEarned.toLocaleString()}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#94A3B8]">Pending</p>
-              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#F3D986]">
+              <p className="text-xs text-[#64748B]">Pending</p>
+              <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-[#92400E]">
                 {wallet.pendingCoins.toLocaleString()}
               </p>
             </div>
           </div>
 
-          <div className="mt-5 border-t border-[#244438] pt-4">
-            <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+          <div className="mt-5 border-t border-[#E2E8F0] pt-4">
+            <div className="flex items-center justify-between text-xs text-[#64748B]">
               <span>Daily earning cap progress</span>
-              <span className="font-mono font-medium tabular-nums text-[#F8FAFC]">
+              <span className="font-mono font-medium tabular-nums text-[#0F172A]">
                 {dailyEarned} / {dailyLimit} ({dailyLimitPct}%)
               </span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#172B23]">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
               <div
                 className="h-full rounded-full bg-[#10B981] transition-all duration-500"
                 style={{ width: `${dailyLimitPct}%` }}
@@ -1006,11 +1006,11 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       <section aria-labelledby="checkin-heading" className="vr-reward-enter vr-delay-3">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="checkin-heading" className="text-base font-bold text-[#F8FAFC]">
+            <h2 id="checkin-heading" className="text-base font-bold text-[#0F172A]">
               Daily Check-in
             </h2>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">
-              Current streak: <span className="font-mono font-semibold tabular-nums text-[#F3D986]">{streak}</span> {streak === 1 ? 'day' : 'days'} · Server-verified once per UTC day
+            <p className="mt-0.5 text-xs text-[#64748B]">
+              Current streak: <span className="font-mono font-semibold tabular-nums text-[#92400E]">{streak}</span> {streak === 1 ? 'day' : 'days'} · Server-verified once per UTC day
             </p>
           </div>
 
@@ -1031,8 +1031,8 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               onClick={() => void handleDailyClaim()}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-xs font-bold whitespace-nowrap transition-all ${
                 dailyClaimedToday
-                  ? 'border border-[#10B981]/35 bg-[#172B23] text-[#34D399]'
-                  : 'vr-btn-gold-shimmer text-[#F8FAFC] disabled:opacity-70'
+                  ? 'border border-[#10B981]/35 bg-[#F1F5F9] text-[#059669]'
+                  : 'vr-btn-gold-shimmer text-[#0F172A] disabled:opacity-70'
               }`}
             >
               {dailyClaiming ? (
@@ -1071,10 +1071,10 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     ? 'border-[#D4AF37]/75 bg-gradient-to-b from-[#FAF3DC] to-[#D4AF37]/15'
                     : isCurrent
                     ? 'vr-day-glow border-[#D4AF37] bg-[#FFFDF7]'
-                    : 'border-[#244438] bg-[#12221B]/92'
+                    : 'border-[#E2E8F0] bg-white'
                 }`}
               >
-                <span className={`text-[10px] font-bold ${isDay7 ? 'text-[#F3D986]' : 'text-[#94A3B8]'}`}>
+                <span className={`text-[10px] font-bold ${isDay7 ? 'text-[#92400E]' : 'text-[#64748B]'}`}>
                   D{dayNum}
                 </span>
                 <div className="my-1.5 flex h-6 w-6 items-center justify-center">
@@ -1087,12 +1087,12 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                   ) : (
                     <Coins
                       className={`h-4 w-4 ${
-                        isCurrent ? 'text-[#D4AF37]' : 'text-[#7C9289]/65'
+                        isCurrent ? 'text-[#D4AF37]' : 'text-[#64748B]/65'
                       }`}
                     />
                   )}
                 </div>
-                <span className="font-mono text-[10px] font-bold tabular-nums text-[#F8FAFC]">
+                <span className="font-mono text-[10px] font-bold tabular-nums text-[#0F172A]">
                   +{dailyLoginReward}
                 </span>
               </div>
@@ -1105,14 +1105,14 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       <section aria-labelledby="daily-missions-heading" className="vr-reward-enter vr-delay-4">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 id="daily-missions-heading" className="text-base font-bold text-[#F8FAFC]">
+            <h2 id="daily-missions-heading" className="text-base font-bold text-[#0F172A]">
               Daily Missions
             </h2>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">
+            <p className="mt-0.5 text-xs text-[#64748B]">
               Verified repeatable tasks that reset daily
             </p>
           </div>
-          <span className="font-mono text-xs font-medium tabular-nums text-[#94A3B8]">
+          <span className="font-mono text-xs font-medium tabular-nums text-[#64748B]">
             {dailyMissions.filter(isTaskCompleted).length}/{dailyMissions.length} done
           </span>
         </div>
@@ -1124,26 +1124,26 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
             ))}
           </div>
         ) : dailyMissions.length === 0 ? (
-          <div className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 px-6 py-8 text-center">
-            <Target className="mx-auto h-5 w-5 text-[#34D399]" />
-            <p className="mt-2 text-sm font-semibold text-[#F8FAFC]">
+          <div className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white px-6 py-8 text-center">
+            <Target className="mx-auto h-5 w-5 text-[#059669]" />
+            <p className="mt-2 text-sm font-semibold text-[#0F172A]">
               No active daily missions
             </p>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#64748B]">
               Watch, like, and comment on reels in the feed to keep earning daily engagement rewards.
             </p>
             {onNavigate && (
               <button
                 type="button"
                 onClick={() => onNavigate('feed')}
-                className="mt-4 min-h-[38px] rounded-full border border-[#244438] px-5 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/16"
+                className="mt-4 min-h-[38px] rounded-full border border-[#E2E8F0] px-5 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
               >
                 Open feed
               </button>
             )}
           </div>
         ) : (
-          <div className="vr-shadow divide-y divide-[#244438] overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90">
+          <div className="vr-shadow divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
             {dailyMissions.map((task) => {
               const Icon = getCategoryIcon(task.category);
               const done = isTaskCompleted(task);
@@ -1153,7 +1153,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               return (
                 <div key={task.id} className="p-4 sm:p-5">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#244438] bg-[#172B23] text-[#F8FAFC]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A]">
                       <Icon className="h-4 w-4" />
                     </div>
 
@@ -1164,27 +1164,27 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                           onClick={() => setExpandedTaskId(expanded ? null : task.id)}
                           className="flex items-center gap-1.5 text-left"
                         >
-                          <span className="text-sm font-semibold text-[#F8FAFC]">
+                          <span className="text-sm font-semibold text-[#0F172A]">
                             {task.title}
                           </span>
                           {expanded ? (
-                            <ChevronUp className="h-3.5 w-3.5 text-[#94A3B8]" />
+                            <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" />
                           ) : (
-                            <ChevronDown className="h-3.5 w-3.5 text-[#94A3B8]" />
+                            <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
                           )}
                         </button>
-                        <span className="font-mono text-xs font-semibold tabular-nums text-[#F3D986]">
+                        <span className="font-mono text-xs font-semibold tabular-nums text-[#92400E]">
                           +{task.rewardCoins} coins
                         </span>
                       </div>
 
-                      <p className="mt-1 text-xs text-[#94A3B8]">
+                      <p className="mt-1 text-xs text-[#64748B]">
                         {task.description}
                       </p>
 
                       <div className="mt-3 flex items-center gap-3">
                         <div className="flex-1">
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#172B23]">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                             <div
                               className={`h-full rounded-full transition-all duration-500 ${
  done ? 'bg-[#10B981]' : 'bg-[#D4AF37]'
@@ -1192,7 +1192,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                               style={{ width: `${pct}%` }}
                             />
                           </div>
-                          <div className="mt-1 flex justify-between text-[11px] text-[#94A3B8]">
+                          <div className="mt-1 flex justify-between text-[11px] text-[#64748B]">
                             <span>{done ? 'Claimed' : progress >= task.targetCount ? 'Ready to claim' : 'In progress'}</span>
                             <span className="font-mono tabular-nums">
                               {progress} / {task.targetCount}
@@ -1201,7 +1201,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                         </div>
 
                         {done ? (
-                          <span className="inline-flex min-h-[34px] shrink-0 items-center gap-1 text-xs font-semibold text-[#34D399]">
+                          <span className="inline-flex min-h-[34px] shrink-0 items-center gap-1 text-xs font-semibold text-[#059669]">
                             <Check className="h-3.5 w-3.5" />
                             Done
                           </span>
@@ -1210,7 +1210,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                             type="button"
                             disabled={claimingId === task.id}
                             onClick={() => void handleClaimTask(task)}
-                            className="vr-btn-gold-shimmer inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
+                            className="vr-btn-gold-shimmer inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold text-[#0F172A] disabled:opacity-60"
                           >
                             {claimingId === task.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1223,7 +1223,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                           <button
                             type="button"
                             onClick={() => handleTaskContinue(task)}
-                            className="min-h-[34px] shrink-0 rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/25"
+                            className="min-h-[34px] shrink-0 rounded-full border border-[#2563EB]/30 bg-[#EFF6FF] px-4 text-xs font-semibold text-[#2563EB] hover:bg-[#DBEAFE]"
                           >
                             Continue
                           </button>
@@ -1231,7 +1231,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                       </div>
 
                       {expanded && (
-                        <div className="mt-3 border-t border-[#244438] pt-3 text-xs text-[#94A3B8]">
+                        <div className="mt-3 border-t border-[#E2E8F0] pt-3 text-xs text-[#64748B]">
                           Category: {task.category} · Valid through {task.endDate} · Verified against duplicate daily claims.
                         </div>
                       )}
@@ -1247,10 +1247,10 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       {/* SECTION 5 — VIP Benefits */}
       <section aria-labelledby="vip-benefits-heading" className="vr-reward-enter vr-delay-5">
         <div className="mb-4">
-          <h2 id="vip-benefits-heading" className="text-base font-bold text-[#F8FAFC]">
+          <h2 id="vip-benefits-heading" className="text-base font-bold text-[#0F172A]">
             VIP Benefits
           </h2>
-          <p className="mt-0.5 text-xs text-[#94A3B8]">
+          <p className="mt-0.5 text-xs text-[#64748B]">
             Active features and upcoming membership perks
           </p>
         </div>
@@ -1263,8 +1263,8 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                 key={benefit.title}
                 className={`vr-shadow vr-reward-card rounded-xl border p-4 backdrop-blur-xs ${
                   benefit.active
-                    ? 'border-[#D4AF37]/55 bg-[#14271F]/88'
-                    : 'border-[#244438] bg-[#12221B]/92'
+                    ? 'border-[#D4AF37]/55 bg-[#F8FAFC]'
+                    : 'border-[#E2E8F0] bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -1272,23 +1272,23 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     className={`h-4 w-4 ${
  benefit.active
  ? 'text-[#D4AF37]'
- : 'text-[#7C9289]'
+ : 'text-[#64748B]'
  }`}
                   />
                   <span
                     className={`text-[11px] font-semibold ${
  benefit.active
- ? 'text-[#34D399]'
- : 'text-[#7C9289]'
+ ? 'text-[#059669]'
+ : 'text-[#64748B]'
  }`}
                   >
                     {benefit.active ? 'Active' : 'Coming Soon'}
                   </span>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+                <h3 className="mt-3 text-sm font-semibold text-[#0F172A]">
                   {benefit.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                   {benefit.desc}
                 </p>
               </div>
@@ -1301,14 +1301,14 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       <section aria-labelledby="achievements-heading">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 id="achievements-heading" className="text-base font-bold text-[#F8FAFC]">
+            <h2 id="achievements-heading" className="text-base font-bold text-[#0F172A]">
               Achievements & Badges
             </h2>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">
+            <p className="mt-0.5 text-xs text-[#64748B]">
               Select any badge to inspect unlock criteria
             </p>
           </div>
-          <span className="font-mono text-xs font-medium tabular-nums text-[#94A3B8]">
+          <span className="font-mono text-xs font-medium tabular-nums text-[#64748B]">
             {achievements.filter((a) => a.unlocked).length} / {achievements.length} unlocked
           </span>
         </div>
@@ -1324,33 +1324,33 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                 onClick={() => setSelectedAchievement(item)}
                 className={`vr-shadow vr-reward-card rounded-xl border p-4 text-left backdrop-blur-xs ${
                   item.unlocked
-                    ? 'border-[#D4AF37]/70 bg-[#D4AF37]/14'
-                    : 'border-[#244438] bg-[#12221B]/92'
+                    ? 'border-[#D4AF37]/70 bg-[#FFFBEB]'
+                    : 'border-[#E2E8F0] bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-full border ${
  item.unlocked
- ? 'border-[#D4AF37]/65 bg-[#D4AF37]/14 text-[#D4AF37]'
- : 'border-[#244438] bg-[#172B23] text-[#94A3B8]'
+ ? 'border-[#D4AF37]/65 bg-[#FFFBEB] text-[#D4AF37]'
+ : 'border-[#E2E8F0] bg-[#F1F5F9] text-[#64748B]'
  }`}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                   {item.unlocked ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
                   ) : (
-                    <Lock className="h-3.5 w-3.5 text-[#7C9289]" />
+                    <Lock className="h-3.5 w-3.5 text-[#64748B]" />
                   )}
                 </div>
-                <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+                <p className="mt-3 text-sm font-semibold text-[#0F172A]">
                   {item.title}
                 </p>
-                <p className="mt-1 font-mono text-[11px] tabular-nums text-[#94A3B8]">
+                <p className="mt-1 font-mono text-[11px] tabular-nums text-[#64748B]">
                   {item.progress} / {item.target}
                 </p>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#172B23]">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                   <div
                     className={`h-full rounded-full ${item.unlocked ? 'bg-[#D4AF37]' : 'bg-[#10B981]/50'}`}
                     style={{ width: `${pct}%` }}
@@ -1366,20 +1366,20 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       <section aria-labelledby="weekly-challenges-heading">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 id="weekly-challenges-heading" className="text-base font-bold text-[#F8FAFC]">
+            <h2 id="weekly-challenges-heading" className="text-base font-bold text-[#0F172A]">
               Weekly Challenges
             </h2>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">
+            <p className="mt-0.5 text-xs text-[#64748B]">
               Milestone goals for higher coin rewards
             </p>
           </div>
-          <span className="font-mono text-xs font-medium tabular-nums text-[#94A3B8]">
+          <span className="font-mono text-xs font-medium tabular-nums text-[#64748B]">
             {weeklyChallenges.filter(isTaskCompleted).length}/{weeklyChallenges.length} done
           </span>
         </div>
 
         {weeklyChallenges.length === 0 ? (
-          <div className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 px-6 py-8 text-center text-xs text-[#94A3B8]">
+          <div className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white px-6 py-8 text-center text-xs text-[#64748B]">
             No weekly challenges are currently active. Administrators can publish challenges from the Admin Console.
           </div>
         ) : (
@@ -1392,7 +1392,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               return (
                 <div
                   key={ch.id}
-                  className="vr-shadow vr-reward-card rounded-2xl border border-[#244438] bg-[#12221B]/92 p-5 backdrop-blur-xs"
+                  className="vr-shadow vr-reward-card rounded-2xl border border-[#E2E8F0] bg-white p-5 backdrop-blur-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
@@ -1401,27 +1401,27 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                         onClick={() => setExpandedChallengeId(expanded ? null : ch.id)}
                         className="flex items-center gap-1.5 text-left"
                       >
-                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                        <h3 className="text-sm font-semibold text-[#0F172A]">
                           {ch.title}
                         </h3>
                         {expanded ? (
-                          <ChevronUp className="h-3.5 w-3.5 text-[#94A3B8]" />
+                          <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" />
                         ) : (
-                          <ChevronDown className="h-3.5 w-3.5 text-[#94A3B8]" />
+                          <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
                         )}
                       </button>
-                      <p className="mt-1 text-xs text-[#94A3B8]">
+                      <p className="mt-1 text-xs text-[#64748B]">
                         {ch.description}
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#F3D986]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#92400E]">
                       +{ch.rewardCoins} coins
                     </span>
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-4">
                     <div className="min-w-[160px] flex-1">
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#172B23]">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
  done ? 'bg-[#10B981]' : 'bg-[#D4AF37]'
@@ -1429,7 +1429,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <div className="mt-1.5 flex justify-between text-[11px] text-[#94A3B8]">
+                      <div className="mt-1.5 flex justify-between text-[11px] text-[#64748B]">
                         <span>Ends {ch.endDate}</span>
                         <span className="font-mono tabular-nums">
                           {progress} / {ch.targetCount}
@@ -1438,7 +1438,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     </div>
 
                     {done ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#059669]">
                         <Check className="h-3.5 w-3.5" />
                         Claimed
                       </span>
@@ -1447,7 +1447,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                         type="button"
                         disabled={claimingId === ch.id}
                         onClick={() => void handleClaimTask(ch)}
-                        className="vr-btn-gold-shimmer inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-5 text-xs font-bold text-[#F8FAFC] disabled:opacity-60"
+                        className="vr-btn-gold-shimmer inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-5 text-xs font-bold text-[#0F172A] disabled:opacity-60"
                       >
                         {claimingId === ch.id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1460,7 +1460,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                       <button
                         type="button"
                         onClick={() => handleTaskContinue(ch)}
-                        className="min-h-[36px] rounded-full border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/25"
+                        className="min-h-[36px] rounded-full border border-[#2563EB]/30 bg-[#EFF6FF] px-4 text-xs font-semibold text-[#2563EB] hover:bg-[#DBEAFE]"
                       >
                         Go to {ch.category === 'profile' ? 'Profile' : ch.category === 'follow' ? 'Explore' : ch.category === 'referral' ? 'Referrals' : 'Feed'}
                       </button>
@@ -1468,7 +1468,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                   </div>
 
                   {expanded && (
-                    <div className="mt-3 border-t border-[#244438] pt-3 text-xs leading-relaxed text-[#94A3B8]">
+                    <div className="mt-3 border-t border-[#E2E8F0] pt-3 text-xs leading-relaxed text-[#64748B]">
                       Window: {ch.startDate} to {ch.endDate} · One-time milestone reward · Verified server-side before crediting coins to your ledger.
                     </div>
                   )}
@@ -1482,20 +1482,20 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       {/* SECTION 8 — Referral Rewards */}
       <section aria-labelledby="referrals-heading">
         <div className="mb-4">
-          <h2 id="referrals-heading" className="text-base font-bold text-[#F8FAFC]">
+          <h2 id="referrals-heading" className="text-base font-bold text-[#0F172A]">
             Referral Rewards
           </h2>
-          <p className="mt-0.5 text-xs text-[#94A3B8]">
+          <p className="mt-0.5 text-xs text-[#64748B]">
             Invite creators using your unique code; self-referrals are blocked server-side
           </p>
         </div>
 
-        <div className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6">
+        <div className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-6">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="space-y-3 md:col-span-7">
-              <p className="text-xs font-medium text-[#94A3B8]">Personal referral code</p>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/55 bg-[#D4AF37]/14 px-4 py-3">
-                <span className="font-mono text-xl font-bold tracking-widest text-[#F8FAFC]">
+              <p className="text-xs font-medium text-[#64748B]">Personal referral code</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/55 bg-[#FFFBEB] px-4 py-3">
+                <span className="font-mono text-xl font-bold tracking-widest text-[#0F172A]">
                   {profile.referralCode}
                 </span>
                 <button
@@ -1514,42 +1514,42 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                   readOnly
                   value={inviteLink}
                   aria-label="Referral invite link"
-                  className="min-w-0 flex-1 rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2 font-mono text-xs text-[#CBD5E1]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 font-mono text-xs text-[#334155]"
                 />
                 <button
                   type="button"
                   onClick={() => void copyText(inviteLink, 'link')}
-                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-[#2563EB]/30 bg-[#2563EB]/16 px-4 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/25"
+                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-[#2563EB]/30 bg-[#EFF6FF] px-4 text-xs font-semibold text-[#2563EB] hover:bg-[#DBEAFE]"
                 >
-                  {copied === 'link' ? <Check className="h-3.5 w-3.5 text-[#34D399]" /> : <Share2 className="h-3.5 w-3.5" />}
+                  {copied === 'link' ? <Check className="h-3.5 w-3.5 text-[#059669]" /> : <Share2 className="h-3.5 w-3.5" />}
                   Share Link
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-4 border-t border-[#244438] pt-5 md:col-span-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+            <div className="flex flex-col justify-between gap-4 border-t border-[#E2E8F0] pt-5 md:col-span-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-[#94A3B8]">Invited</p>
-                  <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="text-xs text-[#64748B]">Invited</p>
+                  <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0F172A]">
                     {referrals.length}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#94A3B8]">Rewarded</p>
-                  <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#34D399]">
+                  <p className="text-xs text-[#64748B]">Rewarded</p>
+                  <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#059669]">
                     {rewardedReferrals}
                   </p>
                 </div>
               </div>
               <div>
-                <div className="flex justify-between text-[11px] text-[#94A3B8]">
+                <div className="flex justify-between text-[11px] text-[#64748B]">
                   <span>Conversion</span>
                   <span className="font-mono font-medium tabular-nums">
                     {referrals.length > 0 ? Math.round((rewardedReferrals / referrals.length) * 100) : 0}%
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#172B23]">
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                   <div
                     className="h-full rounded-full bg-[#10B981]"
                     style={{
@@ -1562,19 +1562,19 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
           </div>
 
           {referrals.length > 0 && (
-            <div className="mt-5 border-t border-[#244438] pt-4">
-              <p className="mb-2 text-xs font-semibold text-[#F8FAFC]">
+            <div className="mt-5 border-t border-[#E2E8F0] pt-4">
+              <p className="mb-2 text-xs font-semibold text-[#0F172A]">
                 Referral history
               </p>
-              <div className="divide-y divide-[#244438]">
+              <div className="divide-y divide-[#E2E8F0]">
                 {referrals.slice(0, 5).map((r) => (
                   <div key={r.referredUid} className="flex items-center justify-between py-2.5 text-xs">
-                    <span className="font-semibold text-[#F8FAFC]">
+                    <span className="font-semibold text-[#0F172A]">
                       @{r.referredUsername}
                     </span>
-                    <div className="flex items-center gap-3 text-[#94A3B8]">
+                    <div className="flex items-center gap-3 text-[#64748B]">
                       <span className="capitalize">{r.status}</span>
-                      <span className="font-mono font-semibold tabular-nums text-[#F3D986]">
+                      <span className="font-mono font-semibold tabular-nums text-[#92400E]">
                         +{r.rewardCoins}
                       </span>
                     </div>
@@ -1592,11 +1592,11 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       {(hubTab === 'overview' || hubTab === 'ledger') && (
       <section ref={historySectionRef} aria-labelledby="tx-history-heading">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="tx-history-heading" className="text-base font-bold text-[#F8FAFC]">
+          <h2 id="tx-history-heading" className="text-base font-bold text-[#0F172A]">
             Transaction History
           </h2>
 
-          <div className="flex items-center gap-1 rounded-full border border-[#244438] bg-[#12221B]/90 p-0.5">
+          <div className="flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white p-0.5">
             {([
               { id: 'all', label: 'All' },
               { id: 'earned', label: 'Earned' },
@@ -1612,7 +1612,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                 className={`min-h-[30px] rounded-full px-3.5 text-xs font-semibold transition-colors ${
  txTab === item.id
  ? 'bg-[#2563EB] text-white'
- : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+ : 'text-[#64748B] hover:text-[#0F172A]'
  }`}
               >
                 {item.label}
@@ -1621,14 +1621,14 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
           </div>
         </div>
 
-        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#244438] bg-[#12221B]/90">
+        <div className="vr-shadow overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
           {visibleTransactions.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <Clock className="mx-auto h-6 w-6 text-[#7C9289]" />
-              <p className="mt-2.5 text-sm font-semibold text-[#F8FAFC]">
+              <Clock className="mx-auto h-6 w-6 text-[#64748B]" />
+              <p className="mt-2.5 text-sm font-semibold text-[#0F172A]">
                 No transactions to display
               </p>
-              <p className="mt-1 text-xs text-[#94A3B8]">
+              <p className="mt-1 text-xs text-[#64748B]">
                 {txTab === 'spent'
                   ? 'No coin spending events recorded yet.'
                   : 'Complete your daily check-in or watch reels to see ledger activity.'}
@@ -1636,40 +1636,40 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
             </div>
           ) : (
             <>
-              <div className="divide-y divide-[#244438]">
+              <div className="divide-y divide-[#E2E8F0]">
                 {visibleTransactions.map((tx) => {
                   const isPositive = tx.amount >= 0;
                   return (
                     <div
                       key={tx.id}
-                      className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[#172B23]"
+                      className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[#F1F5F9]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
  isPositive
- ? 'border-[#10B981]/30 bg-[#172B23]'
+ ? 'border-[#10B981]/30 bg-[#F1F5F9]'
  : 'border-[#C94A4A]/30 bg-[#C94A4A]/10'
  }`}
                         >
                           {isPositive ? (
-                            <ArrowDownLeft className="h-3.5 w-3.5 text-[#34D399]" />
+                            <ArrowDownLeft className="h-3.5 w-3.5 text-[#059669]" />
                           ) : (
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[#FCA5A5]" />
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[#DC2626]" />
                           )}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-[#F8FAFC]">
+                          <p className="truncate text-sm font-medium text-[#0F172A]">
                             {tx.description}
                           </p>
-                          <p className="text-xs text-[#94A3B8]">
+                          <p className="text-xs text-[#64748B]">
                             {tx.type.replace(/_/g, ' ')} · {formatTimestamp(tx.createdAt)} · <span className="capitalize">{tx.status}</span>
                           </p>
                         </div>
                       </div>
                       <span
                         className={`shrink-0 font-mono text-sm font-semibold tabular-nums ${
- isPositive ? 'text-[#34D399]' : 'text-[#FCA5A5]'
+ isPositive ? 'text-[#059669]' : 'text-[#DC2626]'
  }`}
                       >
                         {isPositive ? `+${tx.amount}` : tx.amount}
@@ -1680,11 +1680,11 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               </div>
 
               {filteredTransactions.length > txVisibleCount && (
-                <div className="border-t border-[#244438] p-3 text-center">
+                <div className="border-t border-[#E2E8F0] p-3 text-center">
                   <button
                     type="button"
                     onClick={() => setTxVisibleCount((n) => n + 10)}
-                    className="min-h-[36px] rounded-full border border-[#244438] px-5 text-xs font-semibold text-[#60A5FA] hover:bg-[#2563EB]/16"
+                    className="min-h-[36px] rounded-full border border-[#E2E8F0] px-5 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
                   >
                     Load More ({filteredTransactions.length - txVisibleCount} remaining)
                   </button>
@@ -1697,7 +1697,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       )}
 
       {/* Promotional Points Disclosure */}
-      <footer className="flex items-start gap-3 border-t border-[#244438] pt-6 text-xs leading-relaxed text-[#94A3B8]">
+      <footer className="flex items-start gap-3 border-t border-[#E2E8F0] pt-6 text-xs leading-relaxed text-[#64748B]">
         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
         <p>
           Coins are virtual promotional points only. Cash withdrawals and guaranteed monetary value are not active in this release. All reward transactions are validated against duplicate claims.
@@ -1713,23 +1713,23 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
         zIndexClass="z-[100]"
       >
         <div
-          className="animate-sheet-up vr-shadow-modal flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] sm:max-h-[85dvh] sm:max-w-xl sm:rounded-2xl"
+          className="animate-sheet-up vr-shadow-modal flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white text-[#0F172A] sm:max-h-[85dvh] sm:max-w-xl sm:rounded-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Mobile sheet handle */}
-          <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#244438] sm:hidden" />
+          <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#E2E8F0] sm:hidden" />
 
           {/* Sticky Modal Header */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#244438] bg-[#14271F]/88 px-5 py-4 sm:px-6">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-[#D4AF37]/14">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-[#FFFBEB]">
                 <Crown className="h-4 w-4 text-[#D4AF37]" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-base font-bold tracking-tight text-[#F8FAFC]">
+                <h2 className="truncate text-base font-bold tracking-tight text-[#0F172A]">
                   Membership Details
                 </h2>
-                <p className="truncate text-[11px] font-medium text-[#94A3B8]">
+                <p className="truncate text-[11px] font-medium text-[#64748B]">
                   {evaluatedTier.current.name} · @{profile.username}
                 </p>
               </div>
@@ -1738,7 +1738,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               type="button"
               onClick={() => setMembershipModalOpen(false)}
               aria-label="Close membership details"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#172B23] hover:text-[#F8FAFC]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1747,24 +1747,24 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
           {/* Scrollable Body */}
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
             {/* Current Member Standing & 7-Tier Progression */}
-            <section className="rounded-xl border border-[#D4AF37]/65 bg-gradient-to-br from-[#D4AF37]/15 to-[#172B23] p-4 sm:p-5">
+            <section className="rounded-xl border border-[#D4AF37]/65 bg-gradient-to-br from-[#D4AF37]/15 to-[#E2E8F0] p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/60 bg-[#12221B]/90">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/60 bg-white">
                     <TierBadge tier={evaluatedTier.current.id} tierConfigs={vipTierDefs} size="lg" interactive={false} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#F3D986]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#92400E]">
                       Current Tier
                     </p>
-                    <p className="font-display text-xl font-bold text-[#F8FAFC]">
+                    <p className="font-display text-xl font-bold text-[#0F172A]">
                       {evaluatedTier.current.name}
                     </p>
                   </div>
                 </div>
                 <div className="text-left sm:text-right">
-                  <p className="text-[11px] text-[#94A3B8]">Total earned coins</p>
-                  <p className="mt-0.5 font-mono text-xl font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="text-[11px] text-[#64748B]">Total earned coins</p>
+                  <p className="mt-0.5 font-mono text-xl font-bold tabular-nums text-[#0F172A]">
                     {wallet.totalEarned.toLocaleString()}
                   </p>
                 </div>
@@ -1778,10 +1778,10 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
             {/* All 7 Membership Levels */}
             <section aria-labelledby="modal-levels-heading">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <h3 id="modal-levels-heading" className="text-sm font-bold text-[#F8FAFC]">
+                <h3 id="modal-levels-heading" className="text-sm font-bold text-[#0F172A]">
                   All Membership Levels
                 </h3>
-                <span className="text-[11px] text-[#94A3B8]">
+                <span className="text-[11px] text-[#64748B]">
                   {vipTierDefs.length} tiers
                 </span>
               </div>
@@ -1795,48 +1795,48 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                       key={tier.id}
                       className={`rounded-xl border p-3.5 sm:p-4 ${
                         isCurrent
-                          ? 'border-[#D4AF37]/80 bg-[#D4AF37]/14'
+                          ? 'border-[#D4AF37]/80 bg-[#FFFBEB]'
                           : isUnlocked
-                          ? 'border-[#10B981]/40 bg-[#172B23]'
-                          : 'border-[#244438] bg-[#12221B]/90'
+                          ? 'border-[#10B981]/40 bg-[#F1F5F9]'
+                          : 'border-[#E2E8F0] bg-white'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <TierBadge tier={tier.id} tierConfigs={vipTierDefs} size="md" interactive={false} />
-                          <span className="text-sm font-bold text-[#F8FAFC]">
+                          <span className="text-sm font-bold text-[#0F172A]">
                             {tier.name}
                           </span>
                           {isCurrent ? (
-                            <span className="rounded-md border border-[#D4AF37]/70 bg-[#12221B]/92 px-1.5 py-0.5 text-[10px] font-bold text-[#F3D986]">
+                            <span className="rounded-md border border-[#D4AF37]/70 bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#92400E]">
                               Current
                             </span>
                           ) : isUnlocked ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#34D399]">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#059669]">
                               <Check className="h-3 w-3" />
                               Unlocked
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] text-[#7C9289]">
+                            <span className="inline-flex items-center gap-1 text-[10px] text-[#64748B]">
                               <Lock className="h-2.5 w-2.5" />
                               Locked
                             </span>
                           )}
                         </div>
-                        <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
+                        <span className="font-mono text-[11px] tabular-nums text-[#64748B]">
                           {tier.minCoinsEarned.toLocaleString()}+ coins
                           {tier.minReferrals > 0 ? ` · ${tier.minReferrals} ref` : ''}
                           {tier.minPosts > 0 ? ` · ${tier.minPosts} posts` : ''}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
                         {tier.description}
                       </p>
                       {tier.benefits.length > 0 && (
-                        <ul className="mt-2 space-y-1 text-[11px] text-[#CBD5E1]">
+                        <ul className="mt-2 space-y-1 text-[11px] text-[#334155]">
                           {tier.benefits.map((b, bi) => (
                             <li key={bi} className="flex items-center gap-1.5">
-                              <Check className="h-3 w-3 shrink-0 text-[#34D399]" />
+                              <Check className="h-3 w-3 shrink-0 text-[#059669]" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -1850,7 +1850,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
 
             {/* Active Benefits */}
             <section aria-labelledby="modal-active-benefits-heading">
-              <h3 id="modal-active-benefits-heading" className="mb-3 text-sm font-bold text-[#F8FAFC]">
+              <h3 id="modal-active-benefits-heading" className="mb-3 text-sm font-bold text-[#0F172A]">
                 Active Benefits
               </h3>
               <div className="space-y-2">
@@ -1861,19 +1861,19 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     return (
                       <div
                         key={benefit.title}
-                        className="flex items-start gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#14271F]/88 p-3.5"
+                        className="flex items-start gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#F8FAFC] p-3.5"
                       >
                         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-semibold text-[#F8FAFC]">
+                            <p className="text-xs font-semibold text-[#0F172A]">
                               {benefit.title}
                             </p>
-                            <span className="shrink-0 text-[10px] font-semibold text-[#34D399]">
+                            <span className="shrink-0 text-[10px] font-semibold text-[#059669]">
                               Active
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+                          <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
                             {benefit.desc}
                           </p>
                         </div>
@@ -1885,7 +1885,7 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
 
             {/* Upcoming Benefits */}
             <section aria-labelledby="modal-upcoming-benefits-heading">
-              <h3 id="modal-upcoming-benefits-heading" className="mb-3 text-sm font-bold text-[#F8FAFC]">
+              <h3 id="modal-upcoming-benefits-heading" className="mb-3 text-sm font-bold text-[#0F172A]">
                 Upcoming Benefits
               </h3>
               <div className="space-y-2">
@@ -1896,19 +1896,19 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
                     return (
                       <div
                         key={benefit.title}
-                        className="flex items-start gap-3 rounded-xl border border-[#244438] p-3.5"
+                        className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] p-3.5"
                       >
-                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#7C9289]" />
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#64748B]" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-semibold text-[#F8FAFC]">
+                            <p className="text-xs font-semibold text-[#0F172A]">
                               {benefit.title}
                             </p>
-                            <span className="shrink-0 text-[10px] font-medium text-[#7C9289]">
+                            <span className="shrink-0 text-[10px] font-medium text-[#64748B]">
                               Coming Soon
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+                          <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
                             {benefit.desc}
                           </p>
                         </div>
@@ -1918,13 +1918,13 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
               </div>
             </section>
 
-            <p className="border-t border-[#244438] pt-4 text-[11px] leading-relaxed text-[#94A3B8]">
+            <p className="border-t border-[#E2E8F0] pt-4 text-[11px] leading-relaxed text-[#64748B]">
               Tiers are calculated strictly from total earned coins stored in your verified ledger. Coins are virtual promotional points with no cash withdrawal value.
             </p>
           </div>
 
           {/* Sticky Footer */}
-          <div className="pb-safe-modal shrink-0 border-t border-[#244438] bg-[#12221B]/90 px-5 pt-3.5 sm:px-6 sm:pb-4">
+          <div className="pb-safe-modal shrink-0 border-t border-[#E2E8F0] bg-white px-5 pt-3.5 sm:px-6 sm:pb-4">
             <button
               type="button"
               onClick={() => setMembershipModalOpen(false)}
@@ -1946,29 +1946,29 @@ export function WalletView({ onOpenAuth, onNavigate, onViewCreator }: WalletView
       >
         {selectedAchievement && (
           <div
-            className="animate-modal-pop vr-shadow-modal max-h-[85dvh] w-full max-w-sm overflow-y-auto overscroll-contain rounded-2xl border border-[#D4AF37]/60 bg-[#12221B]/90 p-6 text-center"
+            className="animate-modal-pop vr-shadow-modal max-h-[85dvh] w-full max-w-sm overflow-y-auto overscroll-contain rounded-2xl border border-[#D4AF37]/60 bg-white p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AF37]/65 bg-[#D4AF37]/14 text-[#D4AF37]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AF37]/65 bg-[#FFFBEB] text-[#D4AF37]">
               <selectedAchievement.icon className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 text-base font-bold text-[#F8FAFC]">
+            <h2 className="mt-4 text-base font-bold text-[#0F172A]">
               {selectedAchievement.title}
             </h2>
-            <p className={`mt-1 text-xs font-semibold ${selectedAchievement.unlocked ? 'text-[#34D399]' : 'text-[#94A3B8]'}`}>
+            <p className={`mt-1 text-xs font-semibold ${selectedAchievement.unlocked ? 'text-[#059669]' : 'text-[#64748B]'}`}>
               {selectedAchievement.unlocked ? 'Unlocked' : 'In progress'}
             </p>
-            <p className="mt-3 text-sm text-[#CBD5E1]">
+            <p className="mt-3 text-sm text-[#334155]">
               {selectedAchievement.criteria}
             </p>
             <div className="mt-5">
-              <div className="flex justify-between text-xs text-[#94A3B8]">
+              <div className="flex justify-between text-xs text-[#64748B]">
                 <span>Progress</span>
-                <span className="font-mono font-semibold tabular-nums text-[#F8FAFC]">
+                <span className="font-mono font-semibold tabular-nums text-[#0F172A]">
                   {selectedAchievement.progress} / {selectedAchievement.target}
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#172B23]">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#D4AF37]"
                   style={{

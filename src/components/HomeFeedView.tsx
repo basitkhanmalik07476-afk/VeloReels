@@ -658,12 +658,12 @@ export function HomeFeedView({
   }, [comments]);
 
   const navShortcuts: Array<{ view: AppView; label: string; icon: typeof Home; accent: string }> = [
-    { view: 'feed', label: 'Home Feed', icon: Home, accent: 'text-[#F8FAFC]' },
-    { view: 'reels', label: 'Reels', icon: Film, accent: 'text-[#34D399]' },
-    { view: 'discover', label: 'Explore', icon: Compass, accent: 'text-[#60A5FA]' },
-    { view: 'messages', label: 'Messages', icon: MessageCircle, accent: 'text-[#60A5FA]' },
+    { view: 'feed', label: 'Home Feed', icon: Home, accent: 'text-[#0F172A]' },
+    { view: 'reels', label: 'Reels', icon: Film, accent: 'text-[#059669]' },
+    { view: 'discover', label: 'Explore', icon: Compass, accent: 'text-[#2563EB]' },
+    { view: 'messages', label: 'Messages', icon: MessageCircle, accent: 'text-[#2563EB]' },
     { view: 'wallet', label: 'Rewards & VIP', icon: Crown, accent: 'text-[#D4AF37]' },
-    { view: 'tasks', label: 'Daily Tasks', icon: CheckSquare, accent: 'text-[#34D399]' },
+    { view: 'tasks', label: 'Daily Tasks', icon: CheckSquare, accent: 'text-[#059669]' },
   ];
 
   const renderCommentNode = (c: PostComment, isReply = false) => {
@@ -687,7 +687,7 @@ export function HomeFeedView({
           </button>
 
           <div className="min-w-0 flex-1">
-            <div className="rounded-2xl border border-[#244438] bg-[#0B1411] px-3 py-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
@@ -695,12 +695,12 @@ export function HomeFeedView({
                     setCommentPost(null);
                     onViewCreator(c.authorUid);
                   }}
-                  className="inline-flex min-w-0 items-center gap-1 text-left text-xs font-semibold text-[#F8FAFC] hover:underline"
+                  className="inline-flex min-w-0 items-center gap-1 text-left text-xs font-semibold text-[#0F172A] hover:underline"
                 >
                   <span className="truncate">{c.authorDisplayName}</span>
                   <TierBadge tier={getUserTier(c.authorUid)} tierConfigs={tiers} size="xs" interactive={false} />
                 </button>
-                <span className="shrink-0 text-[10px] text-[#7C9289]">
+                <span className="shrink-0 text-[10px] text-[#64748B]">
                   {formatTimestamp(c.createdAt)}
                   {c.edited ? ' · Edited' : ''}
                 </span>
@@ -719,14 +719,14 @@ export function HomeFeedView({
                         void handleSaveCommentEdit(c.id);
                       }
                     }}
-                    className="w-full rounded-lg border border-[#10B981]/40 bg-[#12221B]/90 px-2.5 py-1.5 text-xs text-[#F0FDF4] focus:outline-none"
+                    className="w-full rounded-lg border border-[#10B981]/40 bg-white px-2.5 py-1.5 text-xs text-[#0F172A] focus:outline-none"
                     autoFocus
                   />
                   <div className="flex justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={() => setEditingCommentId(null)}
-                      className="rounded-md px-2 py-1 text-[10px] font-semibold text-[#94A3B8] hover:bg-[#172B23]"
+                      className="rounded-md px-2 py-1 text-[10px] font-semibold text-[#64748B] hover:bg-[#F1F5F9]"
                     >
                       Cancel
                     </button>
@@ -740,18 +740,18 @@ export function HomeFeedView({
                   </div>
                 </div>
               ) : (
-                <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-relaxed text-[#F0FDF4]">
+                <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-relaxed text-[#0F172A]">
                   {c.body}
                 </p>
               )}
             </div>
 
-            <div className="mt-1 flex items-center gap-3 px-2 text-[11px] font-medium text-[#94A3B8]">
+            <div className="mt-1 flex items-center gap-3 px-2 text-[11px] font-medium text-[#64748B]">
               <button
                 type="button"
                 onClick={() => void handleReactComment(c.id)}
-                className={`inline-flex items-center gap-1 hover:text-[#60A5FA] ${
-                  isLiked ? 'font-semibold text-[#60A5FA]' : ''
+                className={`inline-flex items-center gap-1 hover:text-[#2563EB] ${
+                  isLiked ? 'font-semibold text-[#2563EB]' : ''
                 }`}
               >
                 <Heart className={`h-3 w-3 ${isLiked ? 'fill-[#2563EB]' : ''}`} />
@@ -765,7 +765,7 @@ export function HomeFeedView({
                     setReplyTo(c);
                     setCommentText('');
                   }}
-                  className="inline-flex items-center gap-1 hover:text-[#F8FAFC]"
+                  className="inline-flex items-center gap-1 hover:text-[#0F172A]"
                 >
                   <CornerDownRight className="h-3 w-3" />
                   Reply
@@ -780,14 +780,14 @@ export function HomeFeedView({
                       setEditingCommentId(c.id);
                       setEditingCommentBody(c.body);
                     }}
-                    className="hover:text-[#F8FAFC]"
+                    className="hover:text-[#0F172A]"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDeleteComment(c.id)}
-                    className="text-[#FCA5A5] hover:underline"
+                    className="text-[#DC2626] hover:underline"
                   >
                     Delete
                   </button>
@@ -803,7 +803,7 @@ export function HomeFeedView({
   };
 
   return (
-    <div className="text-[#F0FDF4]">
+    <div className="text-[#0F172A]">
       {/* Desktop Three-Column Layout */}
       <div className="mx-auto flex max-w-[1380px] justify-center gap-6 px-4 py-4 sm:px-6 lg:py-6">
         {/* LEFT SIDEBAR — Profile Summary, Shortcuts, Followed Creators */}
@@ -822,37 +822,37 @@ export function HomeFeedView({
                   storyRing={getUserStoryState(profile.uid)}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#F8FAFC]">
+                  <p className="truncate text-sm font-bold text-[#0F172A]">
                     {profile.displayName}
                   </p>
-                  <p className="truncate text-xs text-[#94A3B8]">@{profile.username}</p>
+                  <p className="truncate text-xs text-[#64748B]">@{profile.username}</p>
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#244438] pt-3 text-center">
+              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#E2E8F0] pt-3 text-center">
                 <div>
-                  <p className="font-mono text-xs font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[#0F172A]">
                     {formatCompactNumber(profile.postsCount)}
                   </p>
-                  <p className="text-[10px] text-[#94A3B8]">Posts</p>
+                  <p className="text-[10px] text-[#64748B]">Posts</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[#0F172A]">
                     {formatCompactNumber(profile.followersCount)}
                   </p>
-                  <p className="text-[10px] text-[#94A3B8]">Followers</p>
+                  <p className="text-[10px] text-[#64748B]">Followers</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs font-bold tabular-nums text-[#F8FAFC]">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[#0F172A]">
                     {formatCompactNumber(profile.followingCount)}
                   </p>
-                  <p className="text-[10px] text-[#94A3B8]">Following</p>
+                  <p className="text-[10px] text-[#64748B]">Following</p>
                 </div>
               </div>
             </button>
           ) : (
             <div className="vr-glass-l2 rounded-2xl p-4">
-              <p className="text-sm font-bold text-[#F8FAFC]">Welcome to VeloReels</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="text-sm font-bold text-[#0F172A]">Welcome to VeloReels</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                 Sign in to publish posts, react, comment, chat, and collect coins.
               </p>
               <button
@@ -867,7 +867,7 @@ export function HomeFeedView({
 
           <nav
             aria-label="Quick shortcuts"
-            className="vr-shadow space-y-1 rounded-2xl border border-[#244438] bg-[#12221B]/90 p-2.5"
+            className="vr-shadow space-y-1 rounded-2xl border border-[#E2E8F0] bg-white p-2.5"
           >
             {navShortcuts.map((item) => {
               const Icon = item.icon;
@@ -880,7 +880,7 @@ export function HomeFeedView({
                     else if (item.view === 'wallet') onOpenRewards();
                     else if (onNavigate) onNavigate(item.view);
                   }}
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[#F0FDF4] transition-colors hover:bg-[#172B23]"
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
                 >
                   <Icon className={`h-4 w-4 ${item.accent}`} />
                   <span>{item.label}</span>
@@ -890,8 +890,8 @@ export function HomeFeedView({
           </nav>
 
           {followedCreators.length > 0 && (
-            <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+            <section className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-4">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
                 Following
               </h2>
               <div className="mt-3 space-y-2.5">
@@ -900,7 +900,7 @@ export function HomeFeedView({
                     key={c.uid}
                     type="button"
                     onClick={() => onViewCreator(c.uid)}
-                    className="flex w-full items-center gap-2.5 rounded-xl p-1 text-left transition-colors hover:bg-[#0B1411]"
+                    className="flex w-full items-center gap-2.5 rounded-xl p-1 text-left transition-colors hover:bg-[#F8FAFC]"
                   >
                     <Avatar
                       src={c.avatarUrl}
@@ -909,10 +909,10 @@ export function HomeFeedView({
                       storyRing={getUserStoryState(c.uid)}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+                      <p className="truncate text-xs font-semibold text-[#0F172A]">
                         {c.displayName}
                       </p>
-                      <p className="truncate text-[10px] text-[#94A3B8]">@{c.username}</p>
+                      <p className="truncate text-[10px] text-[#64748B]">@{c.username}</p>
                     </div>
                   </button>
                 ))}
@@ -924,7 +924,7 @@ export function HomeFeedView({
         {/* CENTER COLUMN — Composer, Stories, Reels Strip, Feed */}
         <div className="w-full min-w-0 max-w-[600px] flex-1 space-y-4">
           {/* 1. Post Composer Card */}
-          <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
+          <section className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-4">
             <div className="flex items-center gap-3">
               <Avatar
                 src={profile?.avatarUrl}
@@ -935,7 +935,7 @@ export function HomeFeedView({
               <button
                 type="button"
                 onClick={() => (profile ? onLaunchCreate('post') : onOpenAuth())}
-                className="flex min-h-[42px] flex-1 items-center rounded-full border border-[#244438] bg-[#0B1411] px-4 text-left text-sm text-[#94A3B8] transition-colors hover:border-[#2F5A4A] hover:bg-[#172B23]"
+                className="flex min-h-[42px] flex-1 items-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-left text-sm text-[#64748B] transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F5F9]"
               >
                 {profile
                   ? `What's on your mind, ${profile.displayName.split(' ')[0]}?`
@@ -943,11 +943,11 @@ export function HomeFeedView({
               </button>
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-[#244438] pt-3 sm:gap-2">
+            <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-[#E2E8F0] pt-3 sm:gap-2">
               <button
                 type="button"
                 onClick={() => (profile ? onLaunchCreate('photo') : onOpenAuth())}
-                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#34D399] transition-colors hover:bg-[#172B23] sm:gap-1.5 sm:text-xs"
+                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#059669] transition-colors hover:bg-[#F1F5F9] sm:gap-1.5 sm:text-xs"
               >
                 <ImageIcon className="h-4 w-4 shrink-0" />
                 Photo
@@ -955,7 +955,7 @@ export function HomeFeedView({
               <button
                 type="button"
                 onClick={() => (profile ? onLaunchCreate('video') : onOpenAuth())}
-                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16 sm:gap-1.5 sm:text-xs"
+                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#2563EB] transition-colors hover:bg-[#EFF6FF] sm:gap-1.5 sm:text-xs"
               >
                 <Video className="h-4 w-4 shrink-0" />
                 Video
@@ -963,7 +963,7 @@ export function HomeFeedView({
               <button
                 type="button"
                 onClick={() => (profile ? onLaunchCreate('post') : onOpenAuth())}
-                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14 sm:gap-1.5 sm:text-xs"
+                className="flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 text-[11px] font-medium text-[#92400E] transition-colors hover:bg-[#FFFBEB] sm:gap-1.5 sm:text-xs"
               >
                 <PenSquare className="h-4 w-4 shrink-0" />
                 <span className="sm:hidden">Post</span>
@@ -979,7 +979,7 @@ export function HomeFeedView({
 
           {/* 3. Feed Filters & Quick Reels Switch */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1 rounded-full border border-[#244438] bg-[#12221B]/90 p-1">
+            <div className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -989,7 +989,7 @@ export function HomeFeedView({
                 className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 ${
                   feedTab === 'forYou'
                     ? 'bg-[#2563EB] text-white'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 For You
@@ -1007,7 +1007,7 @@ export function HomeFeedView({
                 className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 ${
                   feedTab === 'following'
                     ? 'bg-[#2563EB] text-white'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 Following
@@ -1017,25 +1017,25 @@ export function HomeFeedView({
             <button
               type="button"
               onClick={() => onOpenReels()}
-              className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#244438] bg-[#12221B]/90 px-3 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#10B981] hover:bg-[#172B23] sm:px-3.5"
+              className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#10B981] hover:bg-[#F1F5F9] sm:px-3.5"
             >
-              <Film className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
+              <Film className="h-3.5 w-3.5 shrink-0 text-[#059669]" />
               Watch Reels
             </button>
           </div>
 
           {/* 4. Connected Reels Discovery Strip */}
           {reelPreviews.length > 0 && (
-            <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
+            <section className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-                  <Film className="h-4 w-4 text-[#34D399]" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+                  <Film className="h-4 w-4 text-[#059669]" />
                   Reels
                 </h2>
                 <button
                   type="button"
                   onClick={() => onOpenReels()}
-                  className="text-xs font-medium text-[#60A5FA] hover:underline"
+                  className="text-xs font-medium text-[#2563EB] hover:underline"
                 >
                   Open full screen
                 </button>
@@ -1046,7 +1046,7 @@ export function HomeFeedView({
                     key={reel.id}
                     type="button"
                     onClick={() => onOpenReels(reel.id)}
-                    className="group relative aspect-[9/16] w-[112px] shrink-0 overflow-hidden rounded-xl border border-[#244438] bg-[#064E3B] text-left"
+                    className="group relative aspect-[9/16] w-[112px] shrink-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#064E3B] text-left"
                   >
                     {reel.thumbnailUrl?.trim() ? (
                       <img
@@ -1070,7 +1070,7 @@ export function HomeFeedView({
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A16]/85 via-transparent to-[#0B1A16]/20" />
-                    <span className="absolute bottom-2 left-2 right-2 flex items-center gap-1 font-mono text-[10px] tabular-nums text-[#F1F6F3]">
+                    <span className="absolute bottom-2 left-2 right-2 flex items-center gap-1 font-mono text-[10px] tabular-nums text-[#0F172A]">
                       <Play className="h-3 w-3 fill-[#D4AF37] text-[#D4AF37]" />
                       {formatCompactNumber(reel.viewsCount)}
                     </span>
@@ -1103,7 +1103,7 @@ export function HomeFeedView({
             </div>
           ) : error ? (
             <div className="vr-card px-6 py-12 text-center">
-              <p className="text-sm font-medium text-[#F8FAFC]">{error}</p>
+              <p className="text-sm font-medium text-[#0F172A]">{error}</p>
               <button
                 type="button"
                 onClick={() => void loadFeed()}
@@ -1120,7 +1120,7 @@ export function HomeFeedView({
                   ? 'No posts from people you follow yet'
                   : 'Your Home feed is quiet'}
               </h3>
-              <p className="mx-auto mt-1.5 max-w-xs text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mx-auto mt-1.5 max-w-xs text-xs leading-relaxed text-[#64748B]">
                 {feedTab === 'following'
                   ? 'Follow creators in Explore or switch to For You to see public community posts.'
                   : 'Create the first post with a heading, photo, or video to start the conversation.'}
@@ -1136,7 +1136,7 @@ export function HomeFeedView({
                 <button
                   type="button"
                   onClick={() => onSearchTag('')}
-                  className="vr-btn-outline vr-focus min-h-[40px] px-5 text-xs font-semibold text-[#60A5FA] hover:border-[#2563EB]/40 hover:bg-[#2563EB]/16"
+                  className="vr-btn-outline vr-focus min-h-[40px] px-5 text-xs font-semibold text-[#2563EB] hover:border-[#2563EB]/40 hover:bg-[#EFF6FF]"
                 >
                   Find Creators
                 </button>
@@ -1190,7 +1190,7 @@ export function HomeFeedView({
                           className="min-w-0 flex-1 text-left"
                         >
                           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                            <span className="truncate text-sm font-semibold text-[#F8FAFC] hover:underline">
+                            <span className="truncate text-sm font-semibold text-[#0F172A] hover:underline">
                               {post.authorDisplayName}
                             </span>
                             <TierBadge
@@ -1199,11 +1199,11 @@ export function HomeFeedView({
                               size="xs"
                               interactive={false}
                             />
-                            <span className="truncate text-xs text-[#94A3B8]">
+                            <span className="truncate text-xs text-[#64748B]">
                               @{post.authorUsername}
                             </span>
                           </div>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#7C9289]">
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#64748B]">
                             <span>{formatTimestamp(post.createdAt)}</span>
                             <span aria-hidden="true">·</span>
                             <VisIcon className="h-3 w-3" />
@@ -1232,13 +1232,13 @@ export function HomeFeedView({
                             setOpenMenuId((cur) => (cur === post.id ? null : post.id))
                           }
                           aria-label="Post options"
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-[#172B23] hover:text-[#F8FAFC]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                         >
                           <MoreHorizontal className="h-4 w-4" />
                         </button>
 
                         {openMenuId === post.id && (
-                          <div className="animate-view-in vr-shadow-md absolute right-0 top-9 z-20 w-48 overflow-hidden rounded-xl border border-[#244438] bg-[#12221B]/90 py-1 text-xs text-[#F0FDF4]">
+                          <div className="animate-view-in vr-shadow-md absolute right-0 top-9 z-20 w-48 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white py-1 text-xs text-[#0F172A]">
                             {isSelf && (
                               <>
                                 <button
@@ -1247,9 +1247,9 @@ export function HomeFeedView({
                                     setOpenMenuId(null);
                                     setEditPost(post);
                                   }}
-                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
+                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#F1F5F9]"
                                 >
-                                  <Edit3 className="h-3.5 w-3.5 text-[#F8FAFC]" />
+                                  <Edit3 className="h-3.5 w-3.5 text-[#0F172A]" />
                                   Edit post
                                 </button>
                                 <button
@@ -1258,7 +1258,7 @@ export function HomeFeedView({
                                     setOpenMenuId(null);
                                     setDeletingPost(post);
                                   }}
-                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#FCA5A5] hover:bg-[#C94A4A]/5"
+                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#DC2626] hover:bg-[#C94A4A]/5"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                   Delete post
@@ -1272,10 +1272,10 @@ export function HomeFeedView({
                                   setOpenMenuId(null);
                                   void handleFollow(post.authorUid);
                                 }}
-                                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
+                                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#F1F5F9]"
                               >
                                 {isFollowing ? (
-                                  <UserCheck className="h-3.5 w-3.5 text-[#34D399]" />
+                                  <UserCheck className="h-3.5 w-3.5 text-[#059669]" />
                                 ) : (
                                   <UserPlus className="h-3.5 w-3.5" />
                                 )}
@@ -1288,7 +1288,7 @@ export function HomeFeedView({
                                 setOpenMenuId(null);
                                 void handleCopyPostLink(post);
                               }}
-                              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
+                              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#F1F5F9]"
                             >
                               <Copy className="h-3.5 w-3.5" />
                               Copy link
@@ -1299,7 +1299,7 @@ export function HomeFeedView({
                                 setOpenMenuId(null);
                                 setSharePost(post);
                               }}
-                              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
+                              className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#F1F5F9]"
                             >
                               <Share2 className="h-3.5 w-3.5" />
                               Share
@@ -1312,7 +1312,7 @@ export function HomeFeedView({
                                   if (profile) setTipPost(post);
                                   else onOpenAuth();
                                 }}
-                                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#F3D986] hover:bg-[#172B23]/85"
+                                className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#92400E] hover:bg-[#F1F5F9]"
                               >
                                 <Coins className="h-3.5 w-3.5 text-[#D4AF37]" />
                                 Tip creator
@@ -1323,7 +1323,7 @@ export function HomeFeedView({
                                 <button
                                   type="button"
                                   onClick={() => handleHidePost(post.id)}
-                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#172B23]"
+                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 hover:bg-[#F1F5F9]"
                                 >
                                   <EyeOff className="h-3.5 w-3.5" />
                                   Hide post
@@ -1334,7 +1334,7 @@ export function HomeFeedView({
                                     setOpenMenuId(null);
                                     setReportPost(post);
                                   }}
-                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#FCA5A5] hover:bg-[#C94A4A]/5"
+                                  className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-[#DC2626] hover:bg-[#C94A4A]/5"
                                 >
                                   <Flag className="h-3.5 w-3.5" />
                                   Report post
@@ -1348,7 +1348,7 @@ export function HomeFeedView({
 
                     {/* 2. Clean Unmodified Media */}
                     {hasMedia && (
-                      <div className="w-full overflow-hidden border-y border-[#244438] bg-[#0B1A16]">
+                      <div className="w-full overflow-hidden border-y border-[#E2E8F0] bg-[#F8FAFC]">
                         {mediaFailed ? (
                           <div className="flex h-48 items-center justify-center bg-[#0E201B] text-xs text-[#9CB4A9]">
                             Media failed to load.
@@ -1381,7 +1381,7 @@ export function HomeFeedView({
                     {(post.overlayText || post.caption || post.hashtags.length > 0) && (
                       <div className="px-4 py-3.5">
                         {post.overlayText && (
-                          <h3 className="text-[15px] font-semibold leading-snug text-[#F8FAFC]">
+                          <h3 className="text-[15px] font-semibold leading-snug text-[#0F172A]">
                             {post.overlayText}
                           </h3>
                         )}
@@ -1389,7 +1389,7 @@ export function HomeFeedView({
                         {post.caption && (
                           <div className={post.overlayText ? 'mt-1.5' : ''}>
                             <p
-                              className={`whitespace-pre-wrap text-sm leading-relaxed text-[#E2E8F0] ${
+                              className={`whitespace-pre-wrap text-sm leading-relaxed text-[#334155] ${
                                 isExpanded || !hasLongCaption ? '' : 'line-clamp-3'
                               }`}
                             >
@@ -1406,7 +1406,7 @@ export function HomeFeedView({
                                     return next;
                                   })
                                 }
-                                className="mt-1 text-xs font-semibold text-[#60A5FA] hover:underline"
+                                className="mt-1 text-xs font-semibold text-[#2563EB] hover:underline"
                               >
                                 {isExpanded ? 'Show less' : 'See more'}
                               </button>
@@ -1421,7 +1421,7 @@ export function HomeFeedView({
                                 key={tag}
                                 type="button"
                                 onClick={() => onSearchTag(tag)}
-                                className="text-xs font-medium text-[#60A5FA] hover:underline"
+                                className="text-xs font-medium text-[#2563EB] hover:underline"
                               >
                                 {tag}
                               </button>
@@ -1436,7 +1436,7 @@ export function HomeFeedView({
                       post.commentsCount > 0 ||
                       post.sharesCount > 0 ||
                       (post.tipsTotalCoins || 0) > 0) && (
-                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#244438] px-4 py-2 text-xs text-[#94A3B8]">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#E2E8F0] px-4 py-2 text-xs text-[#64748B]">
                         <ReactionSummary
                           total={post.likesCount}
                           counts={post.reactionCounts}
@@ -1444,7 +1444,7 @@ export function HomeFeedView({
                         />
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           {(post.tipsTotalCoins || 0) > 0 && (
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tabular-nums text-[#F3D986]">
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tabular-nums text-[#92400E]">
                               <Coins className="h-3 w-3 text-[#D4AF37]" />
                               {formatCompactNumber(post.tipsTotalCoins || 0)} tipped
                             </span>
@@ -1478,7 +1478,7 @@ export function HomeFeedView({
 
                     {/* 5. Footer Actions */}
                     <div
-                      className={`grid border-t border-[#244438] px-1.5 py-1 sm:px-2 ${
+                      className={`grid border-t border-[#E2E8F0] px-1.5 py-1 sm:px-2 ${
                         !isSelf && isVideoPost(post) ? 'grid-cols-5' : 'grid-cols-4'
                       }`}
                     >
@@ -1494,7 +1494,7 @@ export function HomeFeedView({
                       <button
                         type="button"
                         onClick={() => void handleOpenComments(post)}
-                        className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#CBD5E1] transition-colors hover:bg-[#2563EB]/16 hover:text-[#60A5FA]"
+                        className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#334155] transition-colors hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                       >
                         <MessageCircle className="h-4 w-4" />
                         <span className={!isSelf && isVideoPost(post) ? 'hidden sm:inline' : ''}>
@@ -1507,7 +1507,7 @@ export function HomeFeedView({
                           type="button"
                           onClick={() => (profile ? setTipPost(post) : onOpenAuth())}
                           aria-label={`Tip @${post.authorUsername}`}
-                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#172B23]/85 hover:text-[#F8FAFC]"
+                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#92400E] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                         >
                           <Coins className="h-4 w-4 text-[#D4AF37]" />
                           <span>Tip</span>
@@ -1517,7 +1517,7 @@ export function HomeFeedView({
                       <button
                         type="button"
                         onClick={() => setSharePost(post)}
-                        className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#CBD5E1] transition-colors hover:bg-[#2563EB]/16 hover:text-[#60A5FA]"
+                        className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold text-[#334155] transition-colors hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                       >
                         <Share2 className="h-4 w-4" />
                         <span className={!isSelf && isVideoPost(post) ? 'hidden sm:inline' : ''}>
@@ -1528,8 +1528,8 @@ export function HomeFeedView({
                       <button
                         type="button"
                         onClick={() => void handleToggleSave(post)}
-                        className={`flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors hover:bg-[#D4AF37]/14 ${
-                          isSaved ? 'text-[#D4AF37]' : 'text-[#CBD5E1]'
+                        className={`flex min-h-[40px] items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors hover:bg-[#FFFBEB] ${
+                          isSaved ? 'text-[#D4AF37]' : 'text-[#334155]'
                         }`}
                       >
                         <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -1547,7 +1547,7 @@ export function HomeFeedView({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                    className="min-h-[40px] rounded-full border border-[#244438] bg-[#12221B]/90 px-6 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/16"
+                    className="min-h-[40px] rounded-full border border-[#E2E8F0] bg-white px-6 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
                   >
                     Load more posts
                   </button>
@@ -1566,12 +1566,12 @@ export function HomeFeedView({
               className="vr-glass-l4 vr-card-interactive flex w-full items-center justify-between rounded-2xl p-4 text-left"
             >
               <div>
-                <p className="text-xs font-semibold text-[#F3D986]">Coin Balance</p>
-                <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-[#F8FAFC]">
+                <p className="text-xs font-semibold text-[#92400E]">Coin Balance</p>
+                <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-[#0F172A]">
                   <AnimatedCounter value={wallet.availableCoins} formatter={formatCompactNumber} />
                 </p>
               </div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#F3D986] shadow-[0_0_16px_rgba(212,175,55,0.2)]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/45 bg-[#FFFBEB] text-[#92400E] shadow-[0_0_16px_rgba(212,175,55,0.2)]">
                 <Coins className="h-5 w-5" />
               </span>
             </button>
@@ -1579,21 +1579,21 @@ export function HomeFeedView({
 
           {/* Live Messenger Recent Chats */}
           {profile && (
-            <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
+            <section className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
                   Messenger
                 </h2>
                 <button
                   type="button"
                   onClick={() => onNavigate?.('messages')}
-                  className="text-[11px] font-semibold text-[#60A5FA] hover:underline"
+                  className="text-[11px] font-semibold text-[#2563EB] hover:underline"
                 >
                   Open all
                 </button>
               </div>
               {recentConvs.length === 0 ? (
-                <p className="mt-3 text-xs text-[#94A3B8]">
+                <p className="mt-3 text-xs text-[#64748B]">
                   No conversations yet. Visit a creator profile to start chatting.
                 </p>
               ) : (
@@ -1611,7 +1611,7 @@ export function HomeFeedView({
                           if (otherUid && onMessageCreator) onMessageCreator(otherUid);
                           else onNavigate?.('messages');
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[#172B23]"
+                        className="flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-[#F1F5F9]"
                       >
                         <Avatar
                           src={partner?.avatarUrl}
@@ -1620,10 +1620,10 @@ export function HomeFeedView({
                           storyRing={getUserStoryState(otherUid)}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+                          <p className="truncate text-xs font-semibold text-[#0F172A]">
                             {partner?.displayName || 'Creator'}
                           </p>
-                          <p className="truncate text-[10px] text-[#94A3B8]">
+                          <p className="truncate text-[10px] text-[#64748B]">
                             {conv.lastMessageText || 'Say hello'}
                           </p>
                         </div>
@@ -1641,8 +1641,8 @@ export function HomeFeedView({
           )}
 
           {creators.length > 0 && (
-            <section className="vr-shadow rounded-2xl border border-[#244438] bg-[#12221B]/90 p-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+            <section className="vr-shadow rounded-2xl border border-[#E2E8F0] bg-white p-4">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
                 Suggested Creators
               </h2>
               <div className="mt-3 space-y-3">
@@ -1662,10 +1662,10 @@ export function HomeFeedView({
                           storyRing={getUserStoryState(creator.uid)}
                         />
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-[#F8FAFC] hover:underline">
+                          <p className="truncate text-xs font-semibold text-[#0F172A] hover:underline">
                             {creator.displayName}
                           </p>
-                          <p className="truncate text-[11px] text-[#94A3B8]">
+                          <p className="truncate text-[11px] text-[#64748B]">
                             @{creator.username}
                           </p>
                         </div>
@@ -1675,7 +1675,7 @@ export function HomeFeedView({
                         onClick={() => void handleFollow(creator.uid)}
                         className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
                           isFollowing
-                            ? 'border-[#244438] bg-[#172B23] text-[#34D399]'
+                            ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#059669]'
                             : 'border-[#10B981]/35 bg-[#064E3B] text-white hover:bg-[#064E3B]'
                         }`}
                       >
@@ -1704,15 +1704,15 @@ export function HomeFeedView({
       >
         {commentPost && (
           <div
-            className="animate-sheet-up vr-shadow-modal flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#244438] bg-[#12221B]/90 text-[#F0FDF4] sm:max-w-md sm:rounded-2xl"
+            className="animate-sheet-up vr-shadow-modal flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#E2E8F0] bg-white text-[#0F172A] sm:max-w-md sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
-              <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#F8FAFC]">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
+              <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#0F172A]">
                 <span>Comments</span>
                 <span
                   key={`hdr_${commentPost.id}_${commentPopCounts[commentPost.id] || 0}`}
-                  className={`inline-flex min-w-[22px] items-center justify-center rounded-full border border-[#244438] bg-[#172B23] px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#F8FAFC] ${
+                  className={`inline-flex min-w-[22px] items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#0F172A] ${
                     commentPopCounts[commentPost.id] ? 'animate-comment-count-pop' : ''
                   }`}
                 >
@@ -1723,7 +1723,7 @@ export function HomeFeedView({
                 type="button"
                 onClick={() => setCommentPost(null)}
                 aria-label="Close comments"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] hover:bg-[#172B23]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1737,7 +1737,7 @@ export function HomeFeedView({
                   ))}
                 </div>
               ) : topLevelComments.length === 0 ? (
-                <p className="py-10 text-center text-xs text-[#94A3B8]">
+                <p className="py-10 text-center text-xs text-[#64748B]">
                   No comments yet. Be the first to reply.
                 </p>
               ) : (
@@ -1745,16 +1745,16 @@ export function HomeFeedView({
               )}
             </div>
 
-            <div className="border-t border-[#244438] px-4 py-3">
+            <div className="border-t border-[#E2E8F0] px-4 py-3">
               {replyTo && (
-                <div className="mb-2 flex items-center justify-between rounded-lg bg-[#172B23] px-3 py-1.5 text-[11px] text-[#F8FAFC]">
+                <div className="mb-2 flex items-center justify-between rounded-lg bg-[#F1F5F9] px-3 py-1.5 text-[11px] text-[#0F172A]">
                   <span className="truncate">
                     Replying to <strong>@{replyTo.authorUsername}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => setReplyTo(null)}
-                    className="ml-2 font-semibold text-[#94A3B8] hover:text-[#F8FAFC]"
+                    className="ml-2 font-semibold text-[#64748B] hover:text-[#0F172A]"
                   >
                     Cancel
                   </button>
@@ -1850,11 +1850,11 @@ export function HomeFeedView({
         zIndexClass="z-[110]"
       >
         <div
-          className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 text-[#F0FDF4]"
+          className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-5 text-[#0F172A]"
           onClick={(e) => e.stopPropagation()}
         >
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">Report Post</h3>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <h3 className="text-sm font-semibold text-[#0F172A]">Report Post</h3>
+          <p className="mt-1 text-xs text-[#64748B]">
             Help keep VeloReels safe by telling moderators why you are reporting this post.
           </p>
           <select

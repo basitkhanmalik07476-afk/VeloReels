@@ -1,78 +1,52 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
 
-export type VeloTheme = 'dark' | 'light';
-
-const THEME_STORAGE_KEY = 'veloreels_theme';
+export type VeloTheme = 'light';
 
 interface ThemeContextValue {
   theme: VeloTheme;
-  isDark: boolean;
-  setTheme: (next: VeloTheme) => void;
+  isDark: false;
+  setTheme: (next?: string) => void;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function readInitialTheme(): VeloTheme {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return 'dark';
-}
-
-function applyThemeToDocument(theme: VeloTheme) {
+function enforceLightTheme() {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  root.classList.toggle('dark', theme === 'dark');
-  root.classList.toggle('light', theme === 'light');
-  root.style.colorScheme = theme;
+  root.classList.remove('dark');
+  root.classList.add('light');
+  root.style.colorScheme = 'light';
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#064E3B' : '#F2F6F3');
+    metaTheme.setAttribute('content', '#064E3B');
+  }
+  try {
+    window.localStorage.removeItem('veloreels_theme');
+    window.localStorage.removeItem('veloreels_theme_v2');
+  } catch {
+    // ignore storage errors
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<VeloTheme>(readInitialTheme);
-
   useEffect(() => {
-    applyThemeToDocument(theme);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
-
-  const setTheme = useCallback((next: VeloTheme) => {
-    setThemeState(next);
+    enforceLightTheme();
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const noop = useCallback(() => {
+    enforceLightTheme();
   }, []);
 
-  const value = useMemo(
+  const value = useMemo<ThemeContextValue>(
     () => ({
-      theme,
-      isDark: theme === 'dark',
-      setTheme,
-      toggleTheme,
+      theme: 'light',
+      isDark: false,
+      setTheme: noop,
+      toggleTheme: noop,
     }),
-    [theme, setTheme, toggleTheme]
+    [noop]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -81,7 +55,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
   if (!ctx) {
-    throw new Error('useTheme must be used inside ThemeProvider');
+    return { theme: 'light', isDark: false, setTheme: () => undefined, toggleTheme: () => undefined };
   }
   return ctx;
 }

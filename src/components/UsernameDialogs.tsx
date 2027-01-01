@@ -20,7 +20,7 @@ export function ConfirmUsernameModal({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1A16]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-sm"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="confirm-username-title"
@@ -30,18 +30,18 @@ export function ConfirmUsernameModal({
       }}
     >
       <div
-        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4]"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/14">
-          <AlertCircle className="h-5 w-5 text-[#F3D986]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#FFFBEB]">
+          <AlertCircle className="h-5 w-5 text-[#92400E]" />
         </div>
-        <h3 id="confirm-username-title" className="mt-4 text-base font-semibold tracking-tight text-[#F8FAFC]">
+        <h3 id="confirm-username-title" className="mt-4 text-base font-semibold tracking-tight text-[#0F172A]">
           Change Your Username?
         </h3>
-        <p id="confirm-username-desc" className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+        <p id="confirm-username-desc" className="mt-2 text-sm leading-relaxed text-[#64748B]">
           Your username will be updated to{' '}
-          <span className="font-mono font-semibold text-[#F8FAFC]">@{newUsername}</span>. After
+          <span className="font-mono font-semibold text-[#0F172A]">@{newUsername}</span>. After
           changing it, you can change your username again only after 30 days.
         </p>
 
@@ -50,7 +50,7 @@ export function ConfirmUsernameModal({
             type="button"
             disabled={confirming}
             onClick={onCancel}
-            className="min-h-[42px] flex-1 rounded-lg border border-[#244438] px-4 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40 sm:flex-none"
+            className="min-h-[42px] flex-1 rounded-lg border border-[#E2E8F0] px-4 text-xs font-medium text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] disabled:opacity-40 sm:flex-none"
           >
             Cancel
           </button>
@@ -85,34 +85,34 @@ export function UsernameSuccessModal({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1A16]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="username-success-title"
       onClick={onDone}
     >
       <div
-        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4]"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#10B981]/35 bg-[#172B23]">
-          <CheckCircle2 className="h-5 w-5 text-[#34D399]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#10B981]/35 bg-[#F1F5F9]">
+          <CheckCircle2 className="h-5 w-5 text-[#059669]" />
         </div>
-        <h3 id="username-success-title" className="mt-4 text-base font-semibold tracking-tight text-[#F8FAFC]">
+        <h3 id="username-success-title" className="mt-4 text-base font-semibold tracking-tight text-[#0F172A]">
           Username Updated Successfully!
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+        <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
           Your new username is{' '}
-          <span className="font-mono font-semibold text-[#F8FAFC]">@{newUsername}</span>. You can
+          <span className="font-mono font-semibold text-[#0F172A]">@{newUsername}</span>. You can
           change it again after 30 days.
         </p>
 
         {nextEligibleDate && (
-          <div className="mt-4 flex items-center gap-2.5 rounded-lg border border-[#244438] bg-[#14271F]/88 px-3.5 py-2.5 text-xs">
-            <Calendar className="h-4 w-4 shrink-0 text-[#F3D986]" />
+          <div className="mt-4 flex items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
+            <Calendar className="h-4 w-4 shrink-0 text-[#92400E]" />
             <div>
-              <p className="text-[#94A3B8]">Next eligible change date</p>
-              <p className="mt-0.5 font-semibold text-[#F8FAFC]">
+              <p className="text-[#64748B]">Next eligible change date</p>
+              <p className="mt-0.5 font-semibold text-[#0F172A]">
                 {formatEligibleDate(nextEligibleDate)}
               </p>
             </div>
@@ -150,7 +150,7 @@ export function UsernameCooldownModal({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1A16]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-sm"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="username-cooldown-title"
@@ -158,33 +158,33 @@ export function UsernameCooldownModal({
       onClick={onClose}
     >
       <div
-        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#244438] bg-[#12221B]/90 p-6 text-[#F0FDF4]"
+        className="animate-modal-pop vr-shadow-modal w-full max-w-sm rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/14">
-          <Lock className="h-4 w-4 text-[#F3D986]" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#FFFBEB]">
+          <Lock className="h-4 w-4 text-[#92400E]" />
         </div>
-        <h3 id="username-cooldown-title" className="mt-4 text-base font-semibold tracking-tight text-[#F8FAFC]">
+        <h3 id="username-cooldown-title" className="mt-4 text-base font-semibold tracking-tight text-[#0F172A]">
           Username Change Not Available
         </h3>
-        <p id="username-cooldown-desc" className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+        <p id="username-cooldown-desc" className="mt-2 text-sm leading-relaxed text-[#64748B]">
           You recently changed your username. You can change it again after your 30-day waiting
           period.
         </p>
 
-        <dl className="mt-4 space-y-2.5 rounded-lg border border-[#244438] bg-[#14271F]/88 p-3.5 text-xs">
+        <dl className="mt-4 space-y-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs">
           <div className="flex items-center justify-between gap-3">
-            <dt className="text-[#94A3B8]">Current username</dt>
-            <dd className="font-mono font-semibold text-[#F8FAFC]">@{currentUsername}</dd>
+            <dt className="text-[#64748B]">Current username</dt>
+            <dd className="font-mono font-semibold text-[#0F172A]">@{currentUsername}</dd>
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-[#244438] pt-2.5">
-            <dt className="text-[#94A3B8]">Remaining time</dt>
-            <dd className="font-semibold text-[#F3D986]">{formatDaysLabel(remainingDays)}</dd>
+          <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-2.5">
+            <dt className="text-[#64748B]">Remaining time</dt>
+            <dd className="font-semibold text-[#92400E]">{formatDaysLabel(remainingDays)}</dd>
           </div>
           {nextEligibleDate && (
-            <div className="flex items-center justify-between gap-3 border-t border-[#244438] pt-2.5">
-              <dt className="text-[#94A3B8]">Next available date</dt>
-              <dd className="font-semibold text-[#F8FAFC]">
+            <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-2.5">
+              <dt className="text-[#64748B]">Next available date</dt>
+              <dd className="font-semibold text-[#0F172A]">
                 {formatEligibleDate(nextEligibleDate)}
               </dd>
             </div>

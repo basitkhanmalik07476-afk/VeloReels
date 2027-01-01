@@ -153,7 +153,7 @@ export function VoiceNoteButton({
 
   if (uploading) {
     return (
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#10B981]/30 bg-[#0B1411] text-[#10B981]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#10B981]/30 bg-[#F8FAFC] text-[#10B981]">
         <Loader2 className="h-4 w-4 animate-spin" />
       </span>
     );
@@ -161,7 +161,7 @@ export function VoiceNoteButton({
 
   if (recordedBlob && recordedUrl) {
     return (
-      <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#10B981]/40 bg-[#0B1411] px-1.5 py-1">
+      <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#10B981]/40 bg-[#F8FAFC] px-1.5 py-1">
         <audio
           ref={previewAudioRef}
           src={recordedUrl}
@@ -188,7 +188,7 @@ export function VoiceNoteButton({
             <Play className="h-3.5 w-3.5 translate-x-[0.5px] fill-current" />
           )}
         </button>
-        <span className="px-1 font-mono text-[10px] font-semibold text-[#F8FAFC]">
+        <span className="px-1 font-mono text-[10px] font-semibold text-[#0F172A]">
           {recordedDuration}s
         </span>
         <button
@@ -214,7 +214,7 @@ export function VoiceNoteButton({
       className={`flex h-10 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 text-xs font-semibold transition-colors disabled:opacity-40 ${
         recording
           ? 'animate-pulse bg-rose-600 text-white'
-          : 'border border-white/10 bg-[#0B1411] text-[#94A3B8] hover:border-[#10B981]/50 hover:text-[#10B981]'
+          : 'border border-white/10 bg-[#F8FAFC] text-[#64748B] hover:border-[#10B981]/50 hover:text-[#10B981]'
       }`}
     >
       {recording ? (

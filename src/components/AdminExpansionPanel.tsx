@@ -83,7 +83,7 @@ export function AdminExpansionPanel() {
             type="button"
             onClick={() => setSection(id)}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold ${
-              section === id ? 'bg-[#064E3B] text-white' : 'border border-[#244438] bg-[#12221B]/90 text-[#94A3B8]'
+              section === id ? 'bg-[#064E3B] text-white' : 'border border-[#E2E8F0] bg-white text-[#64748B]'
             }`}
           >
             <Icon className="h-3.5 w-3.5" /> {label}
@@ -92,14 +92,14 @@ export function AdminExpansionPanel() {
       </div>
 
       {section === 'flags' && (
-        <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#6EE7B7]">Platform Module Toggles</h3>
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3">
+          <h3 className="text-sm font-semibold text-[#064E3B]">Platform Module Toggles</h3>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {(Object.keys(DEFAULT_FEATURE_FLAGS) as Array<keyof FeatureFlagsConfig>)
               .filter((k) => typeof DEFAULT_FEATURE_FLAGS[k] === 'boolean')
               .map((key) => (
-                <label key={key} className="flex items-center justify-between rounded-xl border border-[#244438] px-3 py-2 text-xs">
-                  <span className="font-medium capitalize text-[#F0FDF4]">{key.replace(/Enabled$/, '').replace(/([A-Z])/g, ' $1')}</span>
+                <label key={key} className="flex items-center justify-between rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs">
+                  <span className="font-medium capitalize text-[#0F172A]">{key.replace(/Enabled$/, '').replace(/([A-Z])/g, ' $1')}</span>
                   <input
                     type="checkbox"
                     checked={Boolean(flags[key])}
@@ -116,23 +116,23 @@ export function AdminExpansionPanel() {
       )}
 
       {section === 'economy' && (
-        <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-[#6EE7B7]">Creator Earnings & Withdrawal Rules</h3>
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+          <h3 className="text-sm font-semibold text-[#064E3B]">Creator Earnings & Withdrawal Rules</h3>
           <div className="grid gap-3 sm:grid-cols-2 text-xs">
             <label className="space-y-1">
-              <span className="text-[#94A3B8]">Creator Revenue Share (%)</span>
+              <span className="text-[#64748B]">Creator Revenue Share (%)</span>
               <input type="number" min={10} max={95} value={economy.creatorSharePercent} onChange={(e) => setEconomy({ ...economy, creatorSharePercent: Number(e.target.value) })} className="vr-input w-full px-3 py-2" />
             </label>
             <label className="space-y-1">
-              <span className="text-[#94A3B8]">Coin to USD Rate</span>
+              <span className="text-[#64748B]">Coin to USD Rate</span>
               <input type="number" step="0.001" min={0.001} value={economy.coinToUsdRate} onChange={(e) => setEconomy({ ...economy, coinToUsdRate: Number(e.target.value) })} className="vr-input w-full px-3 py-2" />
             </label>
             <label className="space-y-1">
-              <span className="text-[#94A3B8]">Min Withdrawal (Coins)</span>
+              <span className="text-[#64748B]">Min Withdrawal (Coins)</span>
               <input type="number" min={100} value={economy.minWithdrawalCoins} onChange={(e) => setEconomy({ ...economy, minWithdrawalCoins: Number(e.target.value) })} className="vr-input w-full px-3 py-2" />
             </label>
             <label className="space-y-1">
-              <span className="text-[#94A3B8]">Withdrawal Fee (%)</span>
+              <span className="text-[#64748B]">Withdrawal Fee (%)</span>
               <input type="number" min={0} max={30} value={economy.withdrawalFeePercent} onChange={(e) => setEconomy({ ...economy, withdrawalFeePercent: Number(e.target.value) })} className="vr-input w-full px-3 py-2" />
             </label>
           </div>
@@ -143,16 +143,16 @@ export function AdminExpansionPanel() {
       )}
 
       {section === 'gifts' && (
-        <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#6EE7B7]">Virtual Gifts Catalog</h3>
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3">
+          <h3 className="text-sm font-semibold text-[#064E3B]">Virtual Gifts Catalog</h3>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {gifts.map((gift) => (
-              <div key={gift.id} className="flex items-center justify-between gap-2 rounded-xl border border-[#244438] p-3 text-xs">
+              <div key={gift.id} className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] p-3 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{gift.emoji}</span>
                   <div>
-                    <p className="font-semibold text-[#6EE7B7]">{gift.name}</p>
-                    <p className="text-[11px] text-[#94A3B8]">{gift.coinPrice} coins</p>
+                    <p className="font-semibold text-[#064E3B]">{gift.name}</p>
+                    <p className="text-[11px] text-[#64748B]">{gift.coinPrice} coins</p>
                   </div>
                 </div>
                 <button
@@ -164,7 +164,7 @@ export function AdminExpansionPanel() {
                     showToast(`${gift.name} ${updated.isActive ? 'enabled' : 'paused'}`, 'success');
                   }}
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
-                    gift.isActive ? 'bg-[#10B981]/18 text-[#6EE7B7]' : 'bg-[#172B23] text-[#94A3B8]'
+                    gift.isActive ? 'bg-[#ECFDF5] text-[#064E3B]' : 'bg-[#F1F5F9] text-[#64748B]'
                   }`}
                 >
                   {gift.isActive ? 'Active' : 'Paused'}
@@ -176,10 +176,10 @@ export function AdminExpansionPanel() {
       )}
 
       {section === 'integrations' && (
-        <div className="rounded-2xl border border-[#244438] bg-[#12221B]/90 p-5 space-y-3">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#6EE7B7]">Read-Only External Service Status</h3>
-            <p className="text-[11px] text-[#94A3B8]">API keys and secrets are configured exclusively via server environment variables.</p>
+            <h3 className="text-sm font-semibold text-[#064E3B]">Read-Only External Service Status</h3>
+            <p className="text-[11px] text-[#64748B]">API keys and secrets are configured exclusively via server environment variables.</p>
           </div>
           {integrations && (
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -191,9 +191,9 @@ export function AdminExpansionPanel() {
                 { label: 'Payout Provider', ok: integrations.payoutProviderConfigured },
                 { label: 'External Cron Scheduler', ok: integrations.schedulerWorkerConfigured },
               ].map((item) => (
-                <div key={item.label} className="flex items-center justify-between rounded-xl border border-[#244438] px-3.5 py-2.5 text-xs">
-                  <span className="font-medium text-[#F0FDF4]">{item.label}</span>
-                  <span className={`inline-flex items-center gap-1 font-semibold ${item.ok ? 'text-[#6EE7B7]' : 'text-amber-200'}`}>
+                <div key={item.label} className="flex items-center justify-between rounded-xl border border-[#E2E8F0] px-3.5 py-2.5 text-xs">
+                  <span className="font-medium text-[#0F172A]">{item.label}</span>
+                  <span className={`inline-flex items-center gap-1 font-semibold ${item.ok ? 'text-[#064E3B]' : 'text-amber-200'}`}>
                     {item.ok ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
                     {item.ok ? 'Configured' : 'Not set'}
                   </span>
@@ -201,9 +201,9 @@ export function AdminExpansionPanel() {
               ))}
             </div>
           )}
-          <div className="space-y-1.5 rounded-xl bg-[#0B1411] p-3 text-[11px] text-[#4E5C55]">
+          <div className="space-y-1.5 rounded-xl bg-[#F8FAFC] p-3 text-[11px] text-[#4E5C55]">
             {Object.entries(notes).map(([k, v]) => (
-              <p key={k}><strong className="capitalize text-[#6EE7B7]">{k}:</strong> {v}</p>
+              <p key={k}><strong className="capitalize text-[#064E3B]">{k}:</strong> {v}</p>
             ))}
           </div>
         </div>

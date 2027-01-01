@@ -237,25 +237,25 @@ export function CreatePostModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0B1A16]/70 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0F172A]/45 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="Create post"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-[#12221B]/90 text-[#F0FDF4] sm:h-auto sm:max-h-[90vh] sm:max-w-lg sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#244438]"
+        className="animate-modal-pop vr-shadow-modal flex h-full w-full flex-col bg-white text-[#0F172A] sm:h-auto sm:max-h-[90vh] sm:max-w-lg sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#E2E8F0]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-[#244438] px-5 py-4">
-          <h2 className="text-base font-semibold tracking-tight text-[#F8FAFC]">Create Post</h2>
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
+          <h2 className="text-base font-semibold tracking-tight text-[#0F172A]">Create Post</h2>
           <button
             type="button"
             onClick={handleClose}
             disabled={publishing}
             aria-label="Close composer"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#244438] text-[#94A3B8] transition-colors hover:bg-[#162821] hover:text-[#F8FAFC] disabled:opacity-40"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -269,14 +269,14 @@ export function CreatePostModal({
               <div className="flex items-center gap-3 min-w-0">
                 <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#F8FAFC]">
+                  <p className="truncate text-sm font-semibold text-[#0F172A]">
                     {profile.displayName}
                   </p>
-                  <p className="truncate text-xs text-[#94A3B8]">@{profile.username}</p>
+                  <p className="truncate text-xs text-[#64748B]">@{profile.username}</p>
                 </div>
               </div>
 
-              <div className="inline-flex flex-wrap rounded-xl border border-[#244438] bg-[#0B1411] p-0.5">
+              <div className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
                 {(
                   [
                     { value: 'public', label: 'Public', icon: Globe },
@@ -294,8 +294,8 @@ export function CreatePostModal({
                       onClick={() => setVisibility(opt.value)}
                       className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                         active
-                          ? 'bg-[#12221B]/90 text-[#F8FAFC] shadow-xs'
-                          : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                          ? 'bg-white text-[#0F172A] shadow-xs'
+                          : 'text-[#64748B] hover:text-[#0F172A]'
                       }`}
                     >
                       <Icon className="h-3 w-3" />
@@ -324,7 +324,7 @@ export function CreatePostModal({
           />
 
           {previewUrl && selectedFile && (
-            <div className="relative mt-4 overflow-hidden rounded-xl border border-[#244438] bg-[#0B1A16]">
+            <div className="relative mt-4 overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
               {isVideo ? (
                 <video
                   src={previewUrl}
@@ -344,11 +344,11 @@ export function CreatePostModal({
                 onClick={clearMedia}
                 disabled={publishing}
                 aria-label="Remove attachment"
-                className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1A16]/75 text-white transition-colors hover:bg-[#0B1A16]"
+                className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/75"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
-              <div className="border-t border-[#244438] bg-[#14271F]/88 px-3 py-1.5 text-[11px] text-[#94A3B8]">
+              <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[11px] text-[#64748B]">
                 {selectedFile.name} · {formatBytes(selectedFile.size)}
               </div>
             </div>
@@ -358,7 +358,7 @@ export function CreatePostModal({
           <div className="mt-4">
             <label
               htmlFor="composer-heading"
-              className="flex items-center justify-between text-xs font-medium text-[#94A3B8]"
+              className="flex items-center justify-between text-xs font-medium text-[#64748B]"
             >
               <span>Post Heading / Title</span>
               <span className="font-mono tabular-nums">{heading.length}/120</span>
@@ -371,7 +371,7 @@ export function CreatePostModal({
               value={heading}
               onChange={(e) => setHeading(e.target.value)}
               placeholder="e.g. My New Application (appears below media)"
-              className="mt-1.5 w-full rounded-lg border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-sm text-[#F0FDF4] placeholder:text-[#7C9289] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
+              className="mt-1.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
             />
           </div>
 
@@ -379,7 +379,7 @@ export function CreatePostModal({
           <div className="mt-3.5">
             <label
               htmlFor="composer-caption"
-              className="flex items-center justify-between text-xs font-medium text-[#94A3B8]"
+              className="flex items-center justify-between text-xs font-medium text-[#64748B]"
             >
               <span>Description / Caption</span>
               <span className="font-mono tabular-nums">{caption.length}/500</span>
@@ -392,7 +392,7 @@ export function CreatePostModal({
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="What's on your mind? Add #hashtags naturally..."
-              className="mt-1.5 w-full resize-none rounded-lg border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-sm leading-relaxed text-[#F0FDF4] placeholder:text-[#7C9289] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
+              className="mt-1.5 w-full resize-none rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
             />
           </div>
 
@@ -400,7 +400,7 @@ export function CreatePostModal({
           <div className="mt-3.5">
             <label
               htmlFor="composer-tags"
-              className="block text-xs font-medium text-[#94A3B8]"
+              className="block text-xs font-medium text-[#64748B]"
             >
               Hashtags (optional)
             </label>
@@ -411,14 +411,14 @@ export function CreatePostModal({
               value={hashtagsInput}
               onChange={(e) => setHashtagsInput(e.target.value)}
               placeholder="#Development #MyProject"
-              className="mt-1.5 w-full rounded-lg border border-[#244438] bg-[#0B1411] px-3.5 py-2 text-sm text-[#F0FDF4] placeholder:text-[#7C9289] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
+              className="mt-1.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none disabled:opacity-50"
             />
             {combinedHashtags.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {combinedHashtags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-[#2563EB]/25 bg-[#2563EB]/16 px-2 py-0.5 text-[11px] font-medium text-[#60A5FA]"
+                    className="rounded-md border border-[#2563EB]/25 bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-medium text-[#2563EB]"
                   >
                     {tag}
                   </span>
@@ -428,15 +428,15 @@ export function CreatePostModal({
           </div>
 
           {/* Attachment quick buttons */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#244438] bg-[#14271F]/88 px-3.5 py-2.5">
-            <span className="min-w-[120px] flex-1 text-xs font-medium text-[#94A3B8]">
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
+            <span className="min-w-[120px] flex-1 text-xs font-medium text-[#64748B]">
               {selectedFile ? 'Replace media' : 'Add to your post'}
             </span>
             <button
               type="button"
               disabled={publishing}
               onClick={() => imageInputRef.current?.click()}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#172B23] px-3 text-xs font-semibold text-[#34D399] transition-colors hover:bg-[#1C382C] disabled:opacity-40"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#F1F5F9] px-3 text-xs font-semibold text-[#059669] transition-colors hover:bg-[#ECFDF5] disabled:opacity-40"
             >
               <ImageIcon className="h-3.5 w-3.5" />
               Photo
@@ -445,7 +445,7 @@ export function CreatePostModal({
               type="button"
               disabled={publishing}
               onClick={() => videoInputRef.current?.click()}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#2563EB]/16 px-3 text-xs font-semibold text-[#60A5FA] transition-colors hover:bg-[#2563EB]/25 disabled:opacity-40"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#EFF6FF] px-3 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#DBEAFE] disabled:opacity-40"
             >
               <Video className="h-3.5 w-3.5" />
               Video
@@ -454,14 +454,14 @@ export function CreatePostModal({
 
           {/* Progress */}
           {publishing && (
-            <div className="mt-4 rounded-lg border border-[#244438] bg-[#14271F]/88 p-3">
+            <div className="mt-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#F8FAFC]">
+                <span className="text-[#0F172A]">
                   {selectedFile ? 'Uploading & publishing...' : 'Publishing post...'}
                 </span>
-                <span className="font-mono tabular-nums text-[#94A3B8]">{uploadProgress}%</span>
+                <span className="font-mono tabular-nums text-[#64748B]">{uploadProgress}%</span>
               </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#244438]">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#2563EB] transition-all duration-200"
                   style={{ width: `${uploadProgress}%` }}
@@ -475,15 +475,15 @@ export function CreatePostModal({
               role="alert"
               className="mt-4 flex items-start gap-2 rounded-lg border border-[#C94A4A]/40 bg-[#C94A4A]/10 px-3.5 py-2.5 text-xs text-[#8C2F2F]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FCA5A5]" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
               <span>{error}</span>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-[#244438] bg-[#14271F]/88 px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-5">
-          <span className="text-xs text-[#94A3B8]">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-5">
+          <span className="text-xs text-[#64748B]">
             {visibility === 'public'
               ? 'Publishes immediately to global feed'
               : visibility === 'followers'

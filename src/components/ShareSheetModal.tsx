@@ -306,7 +306,7 @@ export function ShareSheetModal({
       label: 'TikTok',
       icon: <TikTokIcon />,
       bgClass: 'bg-[#010101]',
-      hoverClass: 'hover:border-[#010101]/40 hover:bg-[#0B1411]',
+      hoverClass: 'hover:border-[#010101]/40 hover:bg-[#F8FAFC]',
       onClick: () => void handleNativeShare('Link copied — paste in TikTok to share'),
     },
     {
@@ -314,7 +314,7 @@ export function ShareSheetModal({
       label: 'X',
       icon: <XIcon />,
       bgClass: 'bg-[#000000]',
-      hoverClass: 'hover:border-black/40 hover:bg-[#0B1411]',
+      hoverClass: 'hover:border-black/40 hover:bg-[#F8FAFC]',
       href: xUrl,
     },
     {
@@ -346,7 +346,7 @@ export function ShareSheetModal({
       label: 'Email',
       icon: <Mail className="h-4.5 w-4.5 text-white" strokeWidth={2} />,
       bgClass: 'bg-[#064E3B]',
-      hoverClass: 'hover:border-[#10B981]/35 hover:bg-[#172B23]',
+      hoverClass: 'hover:border-[#10B981]/35 hover:bg-[#F1F5F9]',
       href: emailUrl,
     },
     {
@@ -358,7 +358,7 @@ export function ShareSheetModal({
         <Link2 className="h-4.5 w-4.5 text-white" strokeWidth={2} />
       ),
       bgClass: copied ? 'bg-[#10B981]' : 'bg-[#2563EB]',
-      hoverClass: 'hover:border-[#2563EB]/50 hover:bg-[#2563EB]/16',
+      hoverClass: 'hover:border-[#2563EB]/50 hover:bg-[#EFF6FF]',
       onClick: () => void handleCopyLink('Link copied successfully'),
     },
   ];
@@ -375,23 +375,23 @@ export function ShareSheetModal({
       zIndexClass="z-[110]"
     >
       <div
-        className="animate-sheet-up vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#244438] bg-[#12221B]/90 sm:rounded-2xl"
+        className="animate-sheet-up vr-shadow-modal w-full max-w-md rounded-t-2xl border border-[#E2E8F0] bg-white sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#244438] sm:hidden" />
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#E2E8F0] sm:hidden" />
 
-        <div className="flex items-center justify-between border-b border-[#244438] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
           <div>
-            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+            <h3 className="font-display text-base font-bold text-[#0F172A]">
               {headingLabel}
             </h3>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">{subLabel}</p>
+            <p className="mt-0.5 text-xs text-[#64748B]">{subLabel}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close share sheet"
-            className="vr-focus flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1411] text-[#CBD5E1] transition-colors hover:bg-[#172B23]"
+            className="vr-focus flex h-8 w-8 items-center justify-center rounded-full bg-[#F8FAFC] text-[#334155] transition-colors hover:bg-[#F1F5F9]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -399,35 +399,35 @@ export function ShareSheetModal({
 
         <div className="space-y-4 p-5 pb-7 sm:pb-5">
           {isPrivatePost ? (
-            <div className="rounded-2xl border border-[#D4AF37]/55 bg-[#172B23]/85 p-4 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#D4AF37]/14 text-[#F3D986]">
+            <div className="rounded-2xl border border-[#D4AF37]/55 bg-[#F1F5F9] p-4 text-center">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFBEB] text-[#92400E]">
                 <Lock className="h-5 w-5" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+              <p className="mt-3 text-sm font-semibold text-[#0F172A]">
                 This post is private
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                 Private posts cannot be shared externally to protect your privacy. Change visibility to Public or Followers first if you want to share it.
               </p>
             </div>
           ) : (
             <>
               {isFollowersPost && (
-                <div className="flex items-center gap-2 rounded-xl border border-[#2563EB]/20 bg-[#2563EB]/16 px-3 py-2 text-[11px] font-medium text-[#60A5FA]">
+                <div className="flex items-center gap-2 rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-2 text-[11px] font-medium text-[#2563EB]">
                   <Users className="h-3.5 w-3.5 shrink-0" />
                   <span>Only signed-in followers can view this post when opening the link.</span>
                 </div>
               )}
 
               {/* Copyable permanent link box */}
-              <div className="flex items-center gap-2 rounded-2xl border border-[#244438] bg-[#0B1411] px-3 py-2">
+              <div className="flex items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
                 <input
                   type="text"
                   readOnly
                   value={shareUrl}
                   aria-label="Share URL"
                   onFocus={(e) => e.currentTarget.select()}
-                  className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-[#F0FDF4] focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-[#0F172A] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -449,13 +449,13 @@ export function ShareSheetModal({
                       >
                         {btn.icon}
                       </span>
-                      <span className="line-clamp-1 text-[10px] font-semibold text-[#F0FDF4]">
+                      <span className="line-clamp-1 text-[10px] font-semibold text-[#0F172A]">
                         {btn.label}
                       </span>
                     </>
                   );
 
-                  const commonClass = `vr-focus group flex flex-col items-center gap-1.5 rounded-2xl border border-transparent bg-[#0B1411]/65 px-1.5 py-2.5 text-center transition-all duration-150 ${btn.hoverClass}`;
+                  const commonClass = `vr-focus group flex flex-col items-center gap-1.5 rounded-2xl border border-transparent bg-[#F8FAFC] px-1.5 py-2.5 text-center transition-all duration-150 ${btn.hoverClass}`;
 
                   if (btn.href) {
                     return (
@@ -492,7 +492,7 @@ export function ShareSheetModal({
                   <button
                     type="button"
                     onClick={() => void handleNativeShare()}
-                    className="vr-focus inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#D4AF37]/65 bg-[#172B23]/85 px-4 text-xs font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
+                    className="vr-focus inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#D4AF37]/65 bg-[#F1F5F9] px-4 text-xs font-semibold text-[#92400E] transition-colors hover:bg-[#FFFBEB]"
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     More share options
@@ -501,7 +501,7 @@ export function ShareSheetModal({
                 <a
                   href={shareUrl}
                   onClick={onClose}
-                  className="vr-focus inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#244438] bg-[#0B1411] px-4 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#172B23]"
+                  className="vr-focus inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open direct link

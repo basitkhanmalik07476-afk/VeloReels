@@ -63,31 +63,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className="vr-toast-enter vr-glass-l3 vr-shadow-md pointer-events-auto flex items-start gap-3 rounded-2xl border border-[var(--vr-border)] px-3.5 py-3 text-[var(--vr-text)]"
           >
             {toast.variant === 'success' && (
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22C55E]/15 text-[#22C55E]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
                 <CheckCircle2 className="h-4 w-4" strokeWidth={2} />
               </span>
             )}
             {toast.variant === 'error' && (
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EF4444]/15 text-[#EF4444]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DC2626]/12 text-[#DC2626]">
                 <AlertCircle className="h-4 w-4" strokeWidth={2} />
               </span>
             )}
             {toast.variant === 'info' && (
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/15 text-[#60A5FA]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/12 text-[#2563EB]">
                 <Info className="h-4 w-4" strokeWidth={2} />
               </span>
             )}
             <div className="min-w-0 flex-1 pt-0.5">
-              <p className="text-sm font-semibold leading-snug text-[var(--vr-text)]">{toast.title}</p>
+              <p className="text-sm font-semibold leading-snug text-[#0F172A]">{toast.title}</p>
               {toast.message && (
-                <p className="mt-0.5 text-xs leading-relaxed text-[var(--vr-muted)]">{toast.message}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">{toast.message}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="vr-focus flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--vr-muted)] transition-colors hover:bg-[#10B981]/15 hover:text-[var(--vr-text)]"
+              className="vr-focus flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
               <X className="h-3.5 w-3.5" strokeWidth={2} />
             </button>

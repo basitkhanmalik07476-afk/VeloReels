@@ -70,7 +70,7 @@ export function CoinSuccessModal({
       zIndexClass="z-[120]"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#D4AF37]/80 bg-[#12221B]/90"
+        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#D4AF37]/80 bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#175142] to-[#10B981] px-6 pb-8 pt-9 text-center text-white">
@@ -123,10 +123,10 @@ export function CoinSuccessModal({
 
         <div className="space-y-4 px-6 py-6 text-center">
           <div className="rounded-2xl border border-[#D4AF37]/60 bg-gradient-to-b from-[#FFF9E6] to-[#F7F0DB] px-4 py-4 shadow-inner">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D986]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#92400E]">
               Coins Collected
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8FAFC]">
+            <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#0F172A]">
               +{animatedAmount.toLocaleString()}
               <span className="ml-1.5 font-sans text-sm font-semibold text-[#D4AF37]">
                 coins
@@ -135,12 +135,12 @@ export function CoinSuccessModal({
           </div>
 
           {typeof newBalance === 'number' && (
-            <div className="flex items-center justify-between rounded-xl border border-[#244438] bg-[#0B1411] px-4 py-3 text-left">
-              <span className="flex items-center gap-2 text-xs font-medium text-[#CBD5E1]">
-                <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
+            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-left">
+              <span className="flex items-center gap-2 text-xs font-medium text-[#334155]">
+                <CheckCircle2 className="h-4 w-4 text-[#059669]" />
                 Updated total balance
               </span>
-              <span className="font-mono text-sm font-bold tabular-nums text-[#F8FAFC]">
+              <span className="font-mono text-sm font-bold tabular-nums text-[#0F172A]">
                 {animatedBalance.toLocaleString()} coins
               </span>
             </div>
@@ -149,7 +149,7 @@ export function CoinSuccessModal({
           <button
             type="button"
             onClick={onClose}
-            className="vr-btn-gold-shimmer min-h-[46px] w-full rounded-full text-sm font-bold text-[#F8FAFC]"
+            className="vr-btn-gold-shimmer min-h-[46px] w-full rounded-full text-sm font-bold text-[#0F172A]"
           >
             Close
           </button>

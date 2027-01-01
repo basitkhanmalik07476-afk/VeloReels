@@ -100,7 +100,7 @@ export function ModalPortal({
 
   return createPortal(
     <div
-      className={`animate-fade-in fixed inset-0 ${zIndexClass} flex overscroll-contain bg-[#0B1A16]/65 pt-safe ${
+      className={`animate-fade-in fixed inset-0 ${zIndexClass} flex overscroll-contain bg-[#0F172A]/45 pt-safe ${
         align === 'bottom-sheet'
           ? 'items-end justify-center sm:items-center sm:p-6'
           : 'items-center justify-center p-4 sm:p-6'

@@ -165,10 +165,10 @@ export function TipCreatorModal({
       zIndexClass="z-[115]"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#D4AF37]/65 bg-[#12221B]/90 sm:rounded-2xl"
+        className="animate-modal-pop vr-shadow-modal flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl border border-[#D4AF37]/65 bg-white sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#244438] sm:hidden" />
+        <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#E2E8F0] sm:hidden" />
 
         {success ? (
           <>
@@ -184,7 +184,7 @@ export function TipCreatorModal({
 
               <div className="relative mx-auto flex h-20 w-20 items-center justify-center">
                 <span className="absolute inset-0 animate-ping rounded-full bg-[#D4AF37]/30" />
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-br from-[#F7E7B8] via-[#D4AF37] to-[#B89124] text-[#F8FAFC] shadow-lg">
+                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-br from-[#F7E7B8] via-[#D4AF37] to-[#B89124] text-white shadow-lg">
                   <Coins className="h-9 w-9" />
                 </div>
                 <Sparkles className="absolute -right-1 -top-1 h-5 w-5 text-[#F7E7B8]" />
@@ -199,11 +199,11 @@ export function TipCreatorModal({
             </div>
 
             <div className="space-y-4 px-6 py-6 text-center">
-              <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#172B23]/85 px-4 py-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D986]">
+              <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#F1F5F9] px-4 py-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#92400E]">
                   Coins Tipped
                 </p>
-                <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8FAFC]">
+                <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#0F172A]">
                   {success.amount.toLocaleString()}
                   <span className="ml-1.5 font-sans text-sm font-semibold text-[#D4AF37]">
                     coins
@@ -211,12 +211,12 @@ export function TipCreatorModal({
                 </p>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#244438] bg-[#0B1411] px-4 py-3 text-left">
-                <span className="flex items-center gap-2 text-xs font-medium text-[#CBD5E1]">
-                  <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
+              <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-left">
+                <span className="flex items-center gap-2 text-xs font-medium text-[#334155]">
+                  <CheckCircle2 className="h-4 w-4 text-[#059669]" />
                   Updated wallet balance
                 </span>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#F8FAFC]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#0F172A]">
                   {success.newSenderBalance.toLocaleString()} coins
                 </span>
               </div>
@@ -235,7 +235,7 @@ export function TipCreatorModal({
             {/* Header */}
             <div className="relative flex items-center justify-between bg-gradient-to-r from-[#064E3B] to-[#1E5C4B] px-5 py-4 text-white">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-gradient-to-br from-[#F7E7B8] to-[#D4AF37] text-[#F8FAFC] shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-gradient-to-br from-[#F7E7B8] to-[#D4AF37] text-white shadow-sm">
                   <Coins className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -260,21 +260,21 @@ export function TipCreatorModal({
 
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               {/* Creator + Video Summary */}
-              <div className="flex items-center gap-3 rounded-2xl border border-[#244438] bg-[#0B1411] p-3">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                 <Avatar
                   src={post.authorAvatarUrl}
                   name={post.authorDisplayName}
                   size="md"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#F8FAFC]">
+                  <p className="truncate text-sm font-bold text-[#0F172A]">
                     {post.authorDisplayName}
                   </p>
-                  <p className="truncate text-xs text-[#94A3B8]">
+                  <p className="truncate text-xs text-[#64748B]">
                     @{post.authorUsername}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-[#CBD5E1]">
-                    <Film className="h-3 w-3 shrink-0 text-[#34D399]" />
+                  <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-[#334155]">
+                    <Film className="h-3 w-3 shrink-0 text-[#059669]" />
                     <span className="truncate">
                       {post.overlayText || post.caption || `Original ${postLabel}`}
                     </span>
@@ -283,14 +283,14 @@ export function TipCreatorModal({
               </div>
 
               {/* Balance Card */}
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D4AF37]/50 bg-[#172B23]/85 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D4AF37]/50 bg-[#F1F5F9] px-4 py-3">
                 <div className="flex items-center gap-2.5">
-                  <WalletIcon className="h-4 w-4 text-[#F3D986]" />
+                  <WalletIcon className="h-4 w-4 text-[#92400E]" />
                   <div>
-                    <p className="text-[11px] font-medium text-[#F3D986]">
+                    <p className="text-[11px] font-medium text-[#92400E]">
                       Your available balance
                     </p>
-                    <p className="font-mono text-base font-bold tabular-nums text-[#F8FAFC]">
+                    <p className="font-mono text-base font-bold tabular-nums text-[#0F172A]">
                       {profile ? `${availableCoins.toLocaleString()} coins` : 'Sign in to tip'}
                     </p>
                   </div>
@@ -302,7 +302,7 @@ export function TipCreatorModal({
                       onClose();
                       onOpenRewards();
                     }}
-                    className="shrink-0 rounded-full border border-[#D4AF37] bg-[#12221B]/90 px-3 py-1.5 text-[11px] font-semibold text-[#F3D986] transition-colors hover:bg-[#D4AF37]/14"
+                    className="shrink-0 rounded-full border border-[#D4AF37] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#92400E] transition-colors hover:bg-[#FFFBEB]"
                   >
                     Earn coins
                   </button>
@@ -312,10 +312,10 @@ export function TipCreatorModal({
               {/* Preset Amount Chips */}
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[#F8FAFC]">
+                  <label className="text-xs font-semibold text-[#0F172A]">
                     Choose tip amount
                   </label>
-                  <span className="text-[11px] text-[#94A3B8]">
+                  <span className="text-[11px] text-[#64748B]">
                     {MIN_TIP_COINS}–{MAX_TIP_COINS} coins
                   </span>
                 </div>
@@ -332,8 +332,8 @@ export function TipCreatorModal({
                           active
                             ? 'border-[#10B981]/35 bg-gradient-to-br from-[#064E3B] to-[#10B981] text-white shadow-sm'
                             : cantAfford
-                            ? 'border-[#244438] bg-[#0B1411] text-[#7C9289] hover:border-[#2F5A4A]'
-                            : 'border-[#244438] bg-[#12221B]/90 text-[#F8FAFC] hover:border-[#D4AF37] hover:bg-[#172B23]/85'
+                            ? 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:border-[#CBD5E1]'
+                            : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#D4AF37] hover:bg-[#F1F5F9]'
                         }`}
                       >
                         <span className="flex items-center gap-1 font-mono tabular-nums">
@@ -354,7 +354,7 @@ export function TipCreatorModal({
               <div>
                 <label
                   htmlFor="vr-custom-tip-amount"
-                  className="text-xs font-semibold text-[#F8FAFC]"
+                  className="text-xs font-semibold text-[#0F172A]"
                 >
                   Custom amount
                 </label>
@@ -367,9 +367,9 @@ export function TipCreatorModal({
                     value={customAmount}
                     onChange={(e) => handleCustomChange(e.target.value)}
                     placeholder="Enter coins (1 - 500)"
-                    className="vr-input w-full py-2.5 pl-10 pr-16 font-mono text-sm font-semibold tabular-nums text-[#F8FAFC] placeholder:font-sans placeholder:font-normal"
+                    className="vr-input w-full py-2.5 pl-10 pr-16 font-mono text-sm font-semibold tabular-nums text-[#0F172A] placeholder:font-sans placeholder:font-normal"
                   />
-                  <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#94A3B8]">
+                  <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#64748B]">
                     coins
                   </span>
                 </div>
@@ -380,11 +380,11 @@ export function TipCreatorModal({
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="vr-tip-message"
-                    className="text-xs font-semibold text-[#F8FAFC]"
+                    className="text-xs font-semibold text-[#0F172A]"
                   >
-                    Add a note <span className="font-normal text-[#7C9289]">(optional)</span>
+                    Add a note <span className="font-normal text-[#64748B]">(optional)</span>
                   </label>
-                  <span className="font-mono text-[10px] tabular-nums text-[#7C9289]">
+                  <span className="font-mono text-[10px] tabular-nums text-[#64748B]">
                     {message.length}/140
                   </span>
                 </div>
@@ -401,11 +401,11 @@ export function TipCreatorModal({
 
               {/* Balance Projection */}
               {profile && isAmountValid && (
-                <div className="flex items-center justify-between rounded-xl border border-[#244438] bg-[#0B1411] px-3.5 py-2.5 text-xs">
-                  <span className="text-[#CBD5E1]">Balance after tip</span>
+                <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
+                  <span className="text-[#334155]">Balance after tip</span>
                   <span
                     className={`font-mono font-bold tabular-nums ${
-                      hasEnoughBalance ? 'text-[#F8FAFC]' : 'text-[#FCA5A5]'
+                      hasEnoughBalance ? 'text-[#0F172A]' : 'text-[#DC2626]'
                     }`}
                   >
                     {hasEnoughBalance
@@ -419,7 +419,7 @@ export function TipCreatorModal({
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-[#C94A4A]/30 bg-[#EF4444]/16 px-3.5 py-2.5 text-xs text-[#A63535]"
+                  className="flex items-start gap-2 rounded-xl border border-[#C94A4A]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#A63535]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
@@ -428,7 +428,7 @@ export function TipCreatorModal({
             </div>
 
             {/* Footer CTA */}
-            <div className="border-t border-[#244438] bg-[#12221B]/90 px-5 py-4">
+            <div className="border-t border-[#E2E8F0] bg-white px-5 py-4">
               {!profile ? (
                 <button
                   type="button"

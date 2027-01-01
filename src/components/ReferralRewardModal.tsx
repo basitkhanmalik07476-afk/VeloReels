@@ -73,7 +73,7 @@ export function ReferralRewardModal({
       zIndexClass="z-[135]"
     >
       <div
-        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#D4AF37]/85 bg-[#12221B]/90"
+        className="animate-modal-pop vr-shadow-modal relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#D4AF37]/85 bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         {!reducedMotion && (
@@ -136,10 +136,10 @@ export function ReferralRewardModal({
 
         <div className="relative space-y-4 px-6 py-6 text-center">
           <div className="rounded-2xl border border-[#D4AF37]/65 bg-gradient-to-b from-[#FFF9E6] to-[#F7F0DB] px-4 py-4 shadow-inner">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D986]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#92400E]">
               {isInviter ? 'Referral Bonus Ready' : 'Welcome Coins Ready'}
             </p>
-            <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8FAFC]">
+            <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#0F172A]">
               +{animatedCoins.toLocaleString()}
               <span className="ml-1.5 font-sans text-sm font-semibold text-[#D4AF37]">
                 coins
@@ -151,7 +151,7 @@ export function ReferralRewardModal({
             type="button"
             disabled={claiming}
             onClick={() => void onCollect()}
-            className="vr-btn-gold-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-[#F8FAFC] disabled:opacity-70"
+            className="vr-btn-gold-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-[#0F172A] disabled:opacity-70"
           >
             {claiming ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -164,7 +164,7 @@ export function ReferralRewardModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC]"
+            className="text-xs font-medium text-[#64748B] hover:text-[#0F172A]"
           >
             Remind me later
           </button>

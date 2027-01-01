@@ -78,8 +78,8 @@ export function VirtualGiftsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#022C22]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Send Virtual Gift">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-t-2xl border border-[#D4AF37]/40 bg-[#0B1411] text-[#F8FAFC] shadow-2xl sm:rounded-2xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#0F172A]/45 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Send Virtual Gift">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-t-2xl border border-[#D4AF37]/40 bg-[#F8FAFC] text-[#0F172A] shadow-2xl sm:rounded-2xl">
         {celebrating && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#022C22]/90 backdrop-blur-xs">
             <span className="animate-bounce text-7xl">{celebrating.emoji}</span>
@@ -92,7 +92,7 @@ export function VirtualGiftsModal({
 
         <div className="flex items-center justify-between border-b border-white/10 bg-[#064E3B] px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4AF37]/20 text-[#D4AF37]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFBEB] text-[#D4AF37]">
               <Gift className="h-5 w-5" />
             </span>
             <div>
@@ -105,7 +105,7 @@ export function VirtualGiftsModal({
           </button>
         </div>
 
-        <div className="space-y-4 p-5">
+        <div className="space-y-4 bg-white p-5">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {gifts.map((gift) => {
               const active = selected?.id === gift.id;
@@ -116,26 +116,26 @@ export function VirtualGiftsModal({
                   onClick={() => setSelected(gift)}
                   className={`flex flex-col items-center rounded-2xl border p-3 text-center transition-all ${
                     active
-                      ? 'border-[#D4AF37] bg-[#064E3B] shadow-lg shadow-[#D4AF37]/15 scale-[1.03]'
-                      : 'border-white/10 bg-[#12221B] hover:border-[#10B981]/50'
+                      ? 'border-[#D4AF37] bg-[#064E3B] text-white shadow-lg shadow-[#D4AF37]/15 scale-[1.03]'
+                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#10B981]/50 hover:bg-[#ECFDF5]/60'
                   }`}
                 >
                   <span className="text-3xl">{gift.emoji}</span>
-                  <span className="mt-1.5 text-xs font-semibold text-white">{gift.name}</span>
-                  <span className="mt-0.5 font-mono text-[11px] font-bold text-[#D4AF37]">{gift.coinPrice} coins</span>
+                  <span className={`mt-1.5 text-xs font-semibold ${active ? 'text-white' : 'text-[#0F172A]'}`}>{gift.name}</span>
+                  <span className={`mt-0.5 font-mono text-[11px] font-bold ${active ? 'text-[#D4AF37]' : 'text-[#B45309]'}`}>{gift.coinPrice} coins</span>
                 </button>
               );
             })}
           </div>
 
           {selected && (
-            <div className="flex items-center gap-3 rounded-xl border border-[#10B981]/30 bg-[#12221B] px-3.5 py-2.5 text-xs">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#10B981]/30 bg-[#ECFDF5] px-3.5 py-2.5 text-xs">
+              <Sparkles className="h-4 w-4 shrink-0 text-[#D97706]" />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-white">{selected.name}</p>
-                <p className="text-[11px] text-[#94A3B8]">{selected.description}</p>
+                <p className="font-semibold text-[#0F172A]">{selected.name}</p>
+                <p className="text-[11px] text-[#64748B]">{selected.description}</p>
               </div>
-              <span className="font-mono text-xs font-bold text-[#D4AF37]">{selected.coinPrice}c</span>
+              <span className="font-mono text-xs font-bold text-[#92400E]">{selected.coinPrice}c</span>
             </div>
           )}
 
@@ -145,7 +145,7 @@ export function VirtualGiftsModal({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Optional appreciation note..."
-            className="w-full rounded-xl border border-white/15 bg-[#12221B] px-3.5 py-2.5 text-xs text-white placeholder:text-[#94A3B8] focus:border-[#D4AF37] focus:outline-none"
+            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#D4AF37] focus:bg-white focus:outline-none"
           />
 
           <button
